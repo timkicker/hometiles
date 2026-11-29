@@ -52,6 +52,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.Image
 import androidx.compose.material.icons.filled.Folder
 import dev.kicker.hometiles.data.Cell
+import dev.kicker.hometiles.tiles.GridTurn
 import dev.kicker.hometiles.tiles.FolderEdits
 import dev.kicker.hometiles.data.IconVisibility
 import dev.kicker.hometiles.data.LabelPosition
@@ -154,6 +155,14 @@ fun HomeScreenView(
                 }
             ),
     ) {
+        // issue #27: lying, an upright grid is drawn turned. from here on everything sees
+        // the turned one; what goes back out is turned back, so the editor and the long
+        // press reach the tile in the file.
+        val turned = GridTurn.turns(screen.cols, screen.rows, maxWidth.value, maxHeight.value)
+        val screen = if (turned) GridTurn.screen(screen) else screen
+        val onActivate: (Cell) -> Unit = { onActivate(if (turned) GridTurn.cell(it) else it) }
+        val onEdit: (Int, Int) -> Unit = { x, y -> if (turned) onEdit(y, x) else onEdit(x, y) }
+        val onMenu: (Int, Int) -> Unit = { x, y -> if (turned) onMenu(y, x) else onMenu(x, y) }
         val metrics = gridMetrics(
             availableWidth = maxWidth.value,
             availableHeight = maxHeight.value,
