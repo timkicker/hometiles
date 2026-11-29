@@ -128,6 +128,8 @@ No `INTERNET` and no `QUERY_ALL_PACKAGES`.
 
 Focused pull requests are welcome. Kotlin and Compose, no new dependency without a reason. New behaviour comes with a rule that fails without it.
 
+If HomeTiles is useful to you, you can [buy me a coffee](https://buymeacoffee.com/timkicker).
+
 ## License and credits
 
 HomeTiles is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
