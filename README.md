@@ -128,7 +128,7 @@ No `INTERNET` and no `QUERY_ALL_PACKAGES`.
 
 Focused pull requests are welcome. Kotlin and Compose, no new dependency without a reason. New behaviour comes with a rule that fails without it.
 
-If HomeTiles is useful to you, you can [buy me a coffee](https://buymeacoffee.com/timkicker).
+[![Buy me a coffee](https://raw.githubusercontent.com/pachadotdev/buymeacoffee-badges/main/bmc-donate-white.svg)](https://buymeacoffee.com/timkicker)
 
 ## License and credits
 
