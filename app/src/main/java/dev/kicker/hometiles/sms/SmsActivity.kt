@@ -106,6 +106,20 @@ import java.util.Locale
  */
 class SmsActivity : HomeTilesActivity() {
 
+    /**
+     * the screen woke for a message by itself (full screen notice). until somebody touches
+     * it, nobody has read anything: marking read at once cancelled the notice a second after
+     * it began, its sound broke off and the message counted as read on a phone lying alone
+     * on the table (issue #26, emulator api 35, 29.11.2026).
+     */
+    private var cameByItself = false
+    private val touched = mutableStateOf(false)
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        touched.value = true
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -121,6 +135,7 @@ class SmsActivity : HomeTilesActivity() {
         // different promise: then every conversation would lie over the lock screen.
         if (intent?.getBooleanExtra(EXTRA_FULL_SCREEN, false) == true) {
             showOverLockScreen()
+            cameByItself = true
         }
 
         setContent {
@@ -227,9 +242,11 @@ var granted by remember(resumes.intValue) { mutableStateOf(repository.hasReadPer
             // home screen would count as read without anybody having seen it.
             val openUnread = threads.firstOrNull { it.threadId == openThread }?.unreadCount ?: 0
             val inFront = lifecycle.currentStateFlow.collectAsState().value.isAtLeast(Lifecycle.State.RESUMED)
-            LaunchedEffect(openThread, openUnread, inFront) {
+            val someoneThere = !cameByItself || touched.value
+            LaunchedEffect(openThread, openUnread, inFront, someoneThere) {
                 val openId = openThread ?: return@LaunchedEffect
                 if (!inFront) return@LaunchedEffect
+                if (!someoneThere) return@LaunchedEffect
                 if (repository.markRead(openId)) SmsRepository.notifyChanged()
                 threads.firstOrNull { it.threadId == openId }?.let {
                     SmsNotifications.clear(this@SmsActivity, it.address)
@@ -264,7 +281,9 @@ var granted by remember(resumes.intValue) { mutableStateOf(repository.hasReadPer
                 }
                 if (match != null) {
                     openThread = match.threadId
-                    SmsNotifications.clear(this@SmsActivity, number)
+                    // tapped, the notice has done its work. woken by itself, it is still
+                    // ringing: the read effect takes it away once somebody touches the screen.
+                    if (!cameByItself) SmsNotifications.clear(this@SmsActivity, number)
                 } else {
                     // no conversation with this number yet, so a new one.
                     openAddress = number
