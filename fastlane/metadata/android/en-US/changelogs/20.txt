@@ -1,0 +1,1 @@
+Tapping a message now offers to open its links, copy the text or delete it. A new message that wakes the screen keeps ringing and stays unread until someone touches the phone. Turned sideways, an upright grid swaps rows and columns so the tiles keep their shape. The clock can show the weekday with the part of the day and the full date, as dementia clocks do.
