@@ -442,6 +442,12 @@
     <string name="sms_loading">Lettura dei messaggi…</string>
     <string name="sms_empty">Non ci sono ancora messaggi. Quelli che riceve compaiono qui.</string>
     <string name="sms_send">Inviare</string>
+    <string name="sms_open_link">Apri il link</string>
+    <string name="sms_copy">Copia il testo</string>
+    <string name="sms_copied">Testo copiato</string>
+    <string name="sms_delete">Elimina il messaggio</string>
+    <string name="sms_delete_confirm">Eliminare davvero? Tocca ancora</string>
+    <string name="sms_delete_failed">Non è stato possibile eliminare il messaggio</string>
     <string name="sms_send_confirm">Inviare davvero?</string>
     <string name="sms_send_confirm_hint">Tocchi di nuovo. Non si torna indietro.</string>
     <string name="sms_sent">Inviato.</string>

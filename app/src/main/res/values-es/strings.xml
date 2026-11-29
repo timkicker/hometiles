@@ -443,6 +443,12 @@
     <string name="sms_loading">Leyendo los mensajes…</string>
     <string name="sms_empty">Todavía no hay mensajes. Los que reciba aparecen aquí.</string>
     <string name="sms_send">Enviar</string>
+    <string name="sms_open_link">Abrir el enlace</string>
+    <string name="sms_copy">Copiar el texto</string>
+    <string name="sms_copied">Texto copiado</string>
+    <string name="sms_delete">Borrar el mensaje</string>
+    <string name="sms_delete_confirm">¿Borrar de verdad? Toque otra vez</string>
+    <string name="sms_delete_failed">No se pudo borrar el mensaje</string>
     <string name="sms_send_confirm">¿Enviar de verdad?</string>
     <string name="sms_send_confirm_hint">Toque otra vez. No hay vuelta atrás.</string>
     <string name="sms_sent">Enviado.</string>

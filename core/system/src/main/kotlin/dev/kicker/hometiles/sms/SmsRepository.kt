@@ -48,6 +48,22 @@ class SmsRepository(context: Context) {
     }
 
     /**
+     * deletes one message (issue #29). mms ids stand negative in the list, see [load].
+     *
+     * only the default sms app may delete; without the role the provider ignores it and the
+     * message would come back on the next load.
+     */
+    suspend fun delete(id: Long): Boolean = withContext(Dispatchers.IO) {
+        if (!isDefaultSmsApp()) return@withContext false
+        val row = if (id < 0) {
+            Telephony.Mms.CONTENT_URI.buildUpon().appendPath((-id).toString()).build()
+        } else {
+            Telephony.Sms.CONTENT_URI.buildUpon().appendPath(id.toString()).build()
+        }
+        runCatching { appContext.contentResolver.delete(row, null, null) > 0 }.getOrDefault(false)
+    }
+
+    /**
      * how many incoming messages are still unread.
      *
      * counted from the provider, not from notices: those need access to foreign notices,

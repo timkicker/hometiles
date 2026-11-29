@@ -437,6 +437,12 @@
     <string name="sms_loading">Nachrichten werden gelesen…</string>
     <string name="sms_empty">Noch keine Nachrichten. Was Sie bekommen, erscheint hier.</string>
     <string name="sms_send">Senden</string>
+    <string name="sms_open_link">Link öffnen</string>
+    <string name="sms_copy">Text kopieren</string>
+    <string name="sms_copied">Text kopiert</string>
+    <string name="sms_delete">Nachricht löschen</string>
+    <string name="sms_delete_confirm">Wirklich löschen? Nochmals tippen</string>
+    <string name="sms_delete_failed">Die Nachricht ließ sich nicht löschen</string>
     <string name="sms_send_confirm">Wirklich senden?</string>
     <string name="sms_send_confirm_hint">Nochmal tippen. Zurückholen geht nicht.</string>
     <string name="sms_sent">Gesendet.</string>

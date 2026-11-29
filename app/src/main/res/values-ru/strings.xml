@@ -438,6 +438,12 @@
     <string name="sms_loading">Загрузка сообщений...</string>
     <string name="sms_empty">Сообщений нет. Полученные сообщения отобразятся здесь.</string>
     <string name="sms_send">Отправить</string>
+    <string name="sms_open_link">Открыть ссылку</string>
+    <string name="sms_copy">Копировать текст</string>
+    <string name="sms_copied">Текст скопирован</string>
+    <string name="sms_delete">Удалить сообщение</string>
+    <string name="sms_delete_confirm">Точно удалить? Нажмите ещё раз</string>
+    <string name="sms_delete_failed">Не удалось удалить сообщение</string>
     <string name="sms_send_confirm">Действительно отправить?</string>
     <string name="sms_send_confirm_hint">Нажмите ещё раз. Отменить действие невозможно.</string>
     <string name="sms_sent">Отправлено.</string>

@@ -22,6 +22,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -594,6 +595,12 @@ private fun Conversation(
 ) {
     // the confirmation lives here and not in the config: it holds for this one draft.
     var asking by remember(draft) { mutableStateOf(false) }
+    // a tap on a message opens what can be done with it (issue #29).
+    var chosen by remember { mutableStateOf<SmsMessage?>(null) }
+    chosen?.let { picked ->
+        MessageChoice(message = picked, canDelete = isDefaultApp, onClose = { chosen = null })
+        return
+    }
     val scale = ConversationText.scale(conversationScale)
     val palette = LocalBigPalette.current
     val locale = currentLocale()
@@ -668,6 +675,8 @@ private fun Conversation(
                             end = if (message.incoming) 40.dp else 0.dp,
                         )
                         .clip(RoundedCornerShape(LocalCornerRadius.current))
+                        .focusBorder(RoundedCornerShape(LocalCornerRadius.current))
+                        .clickable { chosen = message }
                         .background(
                             when {
                                 // a message that did not arrive must not look like one that

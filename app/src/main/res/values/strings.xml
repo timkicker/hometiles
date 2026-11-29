@@ -438,6 +438,12 @@
     <string name="sms_loading">Reading messages…</string>
     <string name="sms_empty">No messages yet. Messages you receive appear here.</string>
     <string name="sms_send">Send</string>
+    <string name="sms_open_link">Open the link</string>
+    <string name="sms_copy">Copy the text</string>
+    <string name="sms_copied">Text copied</string>
+    <string name="sms_delete">Delete the message</string>
+    <string name="sms_delete_confirm">Really delete? Tap again</string>
+    <string name="sms_delete_failed">The message could not be deleted</string>
     <string name="sms_send_confirm">Really send?</string>
     <string name="sms_send_confirm_hint">Tap again. There is no taking it back.</string>
     <string name="sms_sent">Sent.</string>
