@@ -212,6 +212,11 @@
     <string name="clock_time">Ora</string>
     <string name="clock_time_date">Ora e data</string>
     <string name="clock_time_date_weekday">Ora, data e giorno</string>
+    <string name="clock_day_part">Giorno, momento della giornata e data completa</string>
+    <string name="day_part_morning">%1$s mattina</string>
+    <string name="day_part_afternoon">%1$s pomeriggio</string>
+    <string name="day_part_evening">%1$s sera</string>
+    <string name="day_part_night">%1$s notte</string>
     <string name="appearance_icons">Simboli sui riquadri</string>
     <string name="appearance_icons_always">Mostrare sempre i simboli</string>
     <string name="appearance_icons_if_room">Solo dove c’è posto</string>

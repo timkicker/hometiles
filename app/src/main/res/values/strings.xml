@@ -208,6 +208,11 @@
     <string name="clock_time">Time</string>
     <string name="clock_time_date">Time and date</string>
     <string name="clock_time_date_weekday">Time, date and weekday</string>
+    <string name="clock_day_part">Weekday, part of the day and full date</string>
+    <string name="day_part_morning">%1$s morning</string>
+    <string name="day_part_afternoon">%1$s afternoon</string>
+    <string name="day_part_evening">%1$s evening</string>
+    <string name="day_part_night">%1$s night</string>
     <string name="appearance_icons">Icons on the tiles</string>
     <string name="appearance_icons_always">Always show icons</string>
     <string name="appearance_icons_if_room">Only where there is room</string>

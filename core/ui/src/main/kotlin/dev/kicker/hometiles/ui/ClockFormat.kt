@@ -3,6 +3,8 @@ package dev.kicker.hometiles.ui
 import dev.kicker.hometiles.data.ClockDisplay
 
 /** what the clock shows. `PLAN.md` 4.2: off / time / time+date / time+date+weekday. */
+enum class DayPart { MORNING, AFTERNOON, EVENING, NIGHT }
+
 object ClockFormat {
 
     /** ask `is24HourFormat`; a hard-coded "HH:mm" shows 14:30 next to a header saying 2:30 PM. */
@@ -29,6 +31,22 @@ object ClockFormat {
         ClockDisplay.TIME_DATE -> if (onTile) listOf("dMMMM", "dMMM") else listOf("dMMM")
         ClockDisplay.TIME_DATE_WEEKDAY ->
             if (onTile) listOf("EEEEdMMMM", "EEEdMMM", "dMMM") else listOf("EEEdMMM")
+        // the weekday stands in its own line with the part of the day, see [dayPart].
+        ClockDisplay.DAY_PART -> if (onTile) listOf("dMMMMy", "dMMMy", "dMMM") else listOf("dMMM")
+    }
+
+    /** whether a line like "Sunday afternoon" goes with the time. */
+    fun showsDayPart(display: ClockDisplay): Boolean = display == ClockDisplay.DAY_PART
+
+    /**
+     * the part of the day by the hour. the bounds follow the usual dementia clocks: morning
+     * from five, afternoon from noon, evening from five, night from nine.
+     */
+    fun dayPart(hour: Int): DayPart = when (hour) {
+        in 5..11 -> DayPart.MORNING
+        in 12..16 -> DayPart.AFTERNOON
+        in 17..20 -> DayPart.EVENING
+        else -> DayPart.NIGHT
     }
 
     /**

@@ -79,6 +79,17 @@ fun ClockContent(
         // measured, not estimated: `singleLineSizeSp` works from an average character
         // width, and at 200 % with Hyperlegible this read "2:33" with the AM cut off.
         val timeStyle = tabularFigures().copy(fontWeight = FontWeight.Bold)
+        if (ClockFormat.showsDayPart(clock)) {
+            Text(
+                text = dayLine(now, locale),
+                color = palette.onTile,
+                fontSize = dpSp(dateSize),
+                fontWeight = FontWeight.Bold,
+                // on the same edge as the time and the date below it.
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = 2,
+            )
+        }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val timeSp = fittedSingleLineDp(
                 text = timeText,

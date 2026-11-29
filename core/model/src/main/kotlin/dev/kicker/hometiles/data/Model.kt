@@ -183,7 +183,19 @@ enum class Language { SYSTEM, GERMAN, ENGLISH, FRENCH, SPANISH, ITALIAN, RUSSIAN
 enum class ScreenOrientation { PORTRAIT, LANDSCAPE, AUTO, SYSTEM }
 
 @Serializable
-enum class ClockDisplay { OFF, TIME, TIME_DATE, TIME_DATE_WEEKDAY }
+enum class ClockDisplay {
+    OFF,
+    TIME,
+    TIME_DATE,
+    TIME_DATE_WEEKDAY,
+
+    /**
+     * the day clock made for dementia: weekday with the part of the day, the time, the full
+     * date with the year. it answers "is it morning or evening" too, which the time alone
+     * does not for everybody (issue #28).
+     */
+    DAY_PART,
+}
 
 /**
  * [IF_ROOM] is the interesting one: on a flat tile an icon pushes the label to the edge, and
@@ -238,7 +250,8 @@ data class Appearance(
     fun withClock(display: ClockDisplay): Appearance = copy(
         clockDisplay = display,
         clockShowsDate = display == ClockDisplay.TIME_DATE ||
-            display == ClockDisplay.TIME_DATE_WEEKDAY,
+            display == ClockDisplay.TIME_DATE_WEEKDAY ||
+            display == ClockDisplay.DAY_PART,
     )
 
     val icons: IconVisibility

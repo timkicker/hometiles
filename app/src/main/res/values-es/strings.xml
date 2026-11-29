@@ -213,6 +213,11 @@
     <string name="clock_time">Hora</string>
     <string name="clock_time_date">Hora y fecha</string>
     <string name="clock_time_date_weekday">Hora, fecha y día</string>
+    <string name="clock_day_part">Día, momento del día y fecha completa</string>
+    <string name="day_part_morning">%1$s por la mañana</string>
+    <string name="day_part_afternoon">%1$s por la tarde</string>
+    <string name="day_part_evening">%1$s al anochecer</string>
+    <string name="day_part_night">%1$s por la noche</string>
     <string name="appearance_icons">Símbolos en los mosaicos</string>
     <string name="appearance_icons_always">Mostrar siempre los símbolos</string>
     <string name="appearance_icons_if_room">Solo donde hay sitio</string>

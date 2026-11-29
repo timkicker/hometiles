@@ -207,6 +207,11 @@
     <string name="clock_time">Uhrzeit</string>
     <string name="clock_time_date">Uhrzeit und Datum</string>
     <string name="clock_time_date_weekday">Uhrzeit, Datum und Wochentag</string>
+    <string name="clock_day_part">Wochentag, Tageszeit und ganzes Datum</string>
+    <string name="day_part_morning">%1$smorgen</string>
+    <string name="day_part_afternoon">%1$snachmittag</string>
+    <string name="day_part_evening">%1$sabend</string>
+    <string name="day_part_night">%1$snacht</string>
     <string name="appearance_icons">Symbole auf den Kacheln</string>
     <string name="appearance_icons_always">Symbole immer zeigen</string>
     <string name="appearance_icons_if_room">Nur wo Platz ist</string>

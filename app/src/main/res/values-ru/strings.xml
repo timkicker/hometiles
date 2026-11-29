@@ -208,6 +208,11 @@
     <string name="clock_time">Время</string>
     <string name="clock_time_date">Время и дата</string>
     <string name="clock_time_date_weekday">Время, дата и день недели</string>
+    <string name="clock_day_part">День недели, время суток и полная дата</string>
+    <string name="day_part_morning">%1$s, утро</string>
+    <string name="day_part_afternoon">%1$s, день</string>
+    <string name="day_part_evening">%1$s, вечер</string>
+    <string name="day_part_night">%1$s, ночь</string>
     <string name="appearance_icons">Значки на плитках</string>
     <string name="appearance_icons_always">Всегда показывать значки</string>
     <string name="appearance_icons_if_room">Только там, где есть место</string>

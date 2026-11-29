@@ -1680,6 +1680,7 @@ private fun clockLabel(display: ClockDisplay): Int = when (display) {
     ClockDisplay.TIME -> R.string.clock_time
     ClockDisplay.TIME_DATE -> R.string.clock_time_date
     ClockDisplay.TIME_DATE_WEEKDAY -> R.string.clock_time_date_weekday
+    ClockDisplay.DAY_PART -> R.string.clock_day_part
 }
 
 /**

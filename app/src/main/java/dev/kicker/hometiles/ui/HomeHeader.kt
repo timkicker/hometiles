@@ -129,8 +129,10 @@ fun HomeHeader(
                 )
             }
             if (dateFormat != null) {
+                val date = dateFormat.format(Date(now))
                 Text(
-                    text = dateFormat.format(Date(now)),
+                    // the day clock puts "Sunday afternoon" before the short date.
+                    text = if (ClockFormat.showsDayPart(clock)) "${dayLine(now, locale)}, $date" else date,
                     color = palette.onBackground,
                     fontSize = dpSp(14f * scale * ClockFormat.scale(clockScale)),
                     maxLines = 1,
