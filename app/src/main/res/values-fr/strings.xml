@@ -424,6 +424,8 @@
     <string name="incall_keypad">Clavier</string>
     <string name="incall_switch">Basculer</string>
     <string name="incall_merge">Fusionner</string>
+    <string name="incall_members">Participants</string>
+    <string name="incall_member_hangup">Terminer l\'appel avec %1$s</string>
     <string name="incall_other_active">En communication avec %1$s</string>
     <string name="incall_keypad_hide">Fermer</string>
     <string name="incall_ringing">appelle</string>

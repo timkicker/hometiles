@@ -187,10 +187,7 @@ class BigInCallService : InCallService() {
                 ) ?: details?.callerDisplayName?.takeIf { it.isNotBlank() }
                     // a conference has no number of its own and stood there as "unknown"
                     // (emulator, 25.11.2026). its members say who is on the line.
-                    ?: ConferenceName.of(call.children.map { member ->
-                        val number = member.details?.handle?.schemeSpecificPart.orEmpty()
-                        CallerName.lookup(this, number) ?: number
-                    }),
+                    ?: ConferenceName.of(memberNames(call)),
                 photoUri = CallerName.photo(
                     this,
                     details?.handle?.schemeSpecificPart.orEmpty(),
@@ -210,9 +207,27 @@ class BigInCallService : InCallService() {
                     second in call.conferenceableCalls ||
                         call.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true
                     ),
+                members = removable(call).map(::nameOf),
             ),
             other = second,
+            members = removable(call),
         )
+    }
+
+    /** name, else number, for each member of a conference; empty for an ordinary call. */
+    private fun memberNames(call: Call): List<String> = call.children.map(::nameOf)
+
+    private fun nameOf(member: Call): String {
+        val number = member.details?.handle?.schemeSpecificPart.orEmpty()
+        return CallerName.lookup(this, number) ?: number
+    }
+
+    /**
+     * the members the network lets go one by one. where it does not, telecom ignores the
+     * request, and a row that ends nobody is worse than none.
+     */
+    private fun removable(call: Call): List<Call> = call.children.filter {
+        it.details?.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE) == true
     }
 
     /** the way back to a running call; ringing has its own notice, see [CallNotifications]. */

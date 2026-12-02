@@ -22,6 +22,9 @@ object InCallRepository {
     /** the second call, if there is one, for [switchCall]. */
     private var other: Call? = null
 
+    /** the members of a conference, in the order of [CallView.members]. */
+    private var members: List<Call> = emptyList()
+
     // `InCallService`, not `BigInCallService`: only `setMuted` and `setAudioRoute` are
     // needed, and both come from the system. the own class would tie this to the app module.
     private var service: InCallService? = null
@@ -34,12 +37,14 @@ object InCallRepository {
         service = null
         current = null
         other = null
+        members = emptyList()
         _call.value = null
     }
 
-    fun publish(call: Call?, view: CallView?, other: Call? = null) {
+    fun publish(call: Call?, view: CallView?, other: Call? = null, members: List<Call> = emptyList()) {
         current = call
         this.other = other
+        this.members = members
         _call.value = view
     }
 
@@ -74,6 +79,14 @@ object InCallRepository {
         val held = other
         if (held != null && held in running.conferenceableCalls) running.conference(held)
         else running.mergeConference()
+    }
+
+    /**
+     * one person out of a conference, the rest stay on the line. telecom passes it to the
+     * network, which may refuse; then the member stays and the screen says so.
+     */
+    fun hangUpMember(index: Int) = runCatching {
+        members.getOrNull(index)?.disconnect() ?: error("no member $index")
     }
 
     fun playDigit(digit: Char) = runCatching {

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Message
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SwapCalls
@@ -112,6 +113,7 @@ class InCallActivity : HomeTilesActivity() {
             // reachable only with bluetooth; otherwise the row toggles directly.
             var audioChoice by remember { mutableStateOf(false) }
             var replyChoice by remember { mutableStateOf(false) }
+            var memberChoice by remember { mutableStateOf(false) }
             var now by remember { mutableStateOf(System.currentTimeMillis()) }
 
             LaunchedEffect(Unit) {
@@ -173,6 +175,21 @@ class InCallActivity : HomeTilesActivity() {
                                 replyChoice = false
                             },
                             onClose = { replyChoice = false },
+                        )
+                        return@BoxWithConstraints
+                    }
+
+                    // gone with the conference: the list would offer people no longer there.
+                    if (memberChoice && current.members.size >= 2) {
+                        MemberChoice(
+                            members = current.members,
+                            onPick = { index ->
+                                if (InCallRepository.hangUpMember(index).isFailure) {
+                                    Notice.show(this@InCallActivity, R.string.call_action_failed)
+                                }
+                                memberChoice = false
+                            },
+                            onClose = { memberChoice = false },
                         )
                         return@BoxWithConstraints
                     }
@@ -312,6 +329,7 @@ class InCallActivity : HomeTilesActivity() {
                                         toggleKeypad = { showKeypad = !showKeypad },
                                         openAudio = { audioChoice = true },
                                         openReplies = { replyChoice = true },
+                                        openMembers = { memberChoice = true },
                                     )
                                 }
                             }
@@ -351,6 +369,7 @@ class InCallActivity : HomeTilesActivity() {
         toggleKeypad: () -> Unit,
         openAudio: () -> Unit = {},
         openReplies: () -> Unit = {},
+        openMembers: () -> Unit = {},
     ) {
         // any of these can fail: the call is gone by now, telecom took it from us.
         // `InCallRepository` catches that and returns a `Result`; throwing it away leaves a
@@ -368,6 +387,7 @@ class InCallActivity : HomeTilesActivity() {
             CallAction.SWITCH -> InCallRepository.switchCall()
             CallAction.MERGE -> InCallRepository.merge()
             CallAction.AUDIO -> { openAudio(); null }
+            CallAction.MEMBERS -> { openMembers(); null }
             CallAction.KEYPAD -> { toggleKeypad(); null }
             CallAction.REJECT_WITH_TEXT -> { openReplies(); null }
         }
@@ -412,6 +432,7 @@ private fun ActionRow(
             CallAction.UNHOLD -> Icons.Filled.PlayArrow
             CallAction.SWITCH -> Icons.Filled.SwapCalls
             CallAction.MERGE -> Icons.Filled.CallMerge
+            CallAction.MEMBERS -> Icons.Filled.People
             CallAction.AUDIO -> when (route) {
                 AudioRoute.SPEAKER -> Icons.Filled.VolumeUp
                 AudioRoute.BLUETOOTH -> Icons.Filled.Bluetooth
@@ -474,6 +495,45 @@ private fun ReplyChoice(
     }
 }
 
+/**
+ * the people in a merged call, one row each. a tap ends the call with that person only;
+ * the others stay on the line (user mail 02.12.2026).
+ */
+@Composable
+private fun MemberChoice(
+    members: List<String>,
+    onPick: (Int) -> Unit,
+    onClose: () -> Unit,
+) {
+    val palette = LocalBigPalette.current
+    BackHandler(onBack = onClose)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .safeDrawingPadding()
+            .padding(horizontal = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BigHeading(stringResource(R.string.incall_members))
+        members.forEachIndexed { index, member ->
+            BigRow(
+                label = stringResource(R.string.incall_member_hangup, member),
+                icon = Icons.Filled.CallEnd,
+                surface = palette.surfaceDanger,
+                modifier = Modifier.heightIn(min = 72.dp),
+                onClick = { onPick(index) },
+            )
+        }
+        BigRow(
+            label = stringResource(R.string.prev_screen),
+            icon = Icons.Filled.ArrowBack,
+            modifier = Modifier.height(72.dp),
+            onClick = onClose,
+        )
+    }
+}
+
 /** the text size setting acts on the call screen only up to here. see cappedTextScale. */
 const val INCALL_MAX_TEXT_SCALE = 1.25f
 
@@ -490,6 +550,7 @@ private fun actionLabel(action: CallAction) = when (action) {
     CallAction.UNHOLD -> R.string.incall_unhold
     CallAction.SWITCH -> R.string.incall_switch
     CallAction.MERGE -> R.string.incall_merge
+    CallAction.MEMBERS -> R.string.incall_members
     // the label hangs on the route, not on the action. see audioLabel.
     CallAction.AUDIO -> R.string.call_audio
     CallAction.KEYPAD -> R.string.incall_keypad

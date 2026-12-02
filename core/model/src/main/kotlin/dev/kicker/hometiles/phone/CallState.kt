@@ -36,6 +36,12 @@ enum class CallAction {
      * phone, and once merged the conference is one call and the keypad is back.
      */
     MERGE,
+
+    /**
+     * the people in a merged call, each with a way to end only their part (user mail
+     * 02.12.2026). it takes the place of [KEYPAD] the same way [MERGE] does.
+     */
+    MEMBERS,
     KEYPAD,
 
     /** turn the call down and say why in a short message. */
@@ -63,6 +69,8 @@ data class CallView(
     val otherHeld: Boolean = false,
     /** telecom says the two calls can become one; only the network knows, so it is asked. */
     val canMerge: Boolean = false,
+    /** who is in the conference, in telecom's order; empty without one. */
+    val members: List<String> = emptyList(),
 )
 
 /**
@@ -127,7 +135,11 @@ object CallActions {
             if (view.muted) CallAction.UNMUTE else CallAction.MUTE,
             audioRow(view),
             if (view.otherHeld) CallAction.SWITCH else CallAction.HOLD,
-            if (view.otherHeld && view.canMerge) CallAction.MERGE else CallAction.KEYPAD,
+            when {
+                view.otherHeld && view.canMerge -> CallAction.MERGE
+                view.members.size >= 2 -> CallAction.MEMBERS
+                else -> CallAction.KEYPAD
+            },
         )
 
         CallStatus.HOLDING -> listOf(CallAction.HANG_UP, CallAction.UNHOLD)

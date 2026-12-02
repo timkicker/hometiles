@@ -53,9 +53,11 @@ class ProbeConnectionService : ConnectionService() {
             // two probes may become one conference, the way gsm offers it: each names the
             // other as a partner and telecom calls onConference. until 25.11.2026 the
             // probe had no such thing and merging could not be tried anywhere.
+            // gsm lets each member of a conference go on its own; so does the probe.
             connectionCapabilities = Connection.CAPABILITY_MUTE or
                 Connection.CAPABILITY_HOLD or
-                Connection.CAPABILITY_SUPPORT_HOLD
+                Connection.CAPABILITY_SUPPORT_HOLD or
+                Connection.CAPABILITY_DISCONNECT_FROM_CONFERENCE
             audioModeIsVoip = true
             // two tries on 03.09.2026: `setDialing()` and `setActive()` at creation - both
             // without effect, because telecom puts a call placed through `addNewIncomingCall`
@@ -154,9 +156,17 @@ private class ProbeConnection(private val context: Context) : Connection() {
     }
 
     fun end(cause: Int) {
+        val conference = conference
         setDisconnected(DisconnectCause(cause))
         destroy()
         cleanUp()
+        // as gsm does: with one member left a conference is an ordinary call again.
+        val left = conference?.connections?.filter { it !== this && it.state != STATE_DISCONNECTED }
+        if (conference != null && left != null && left.size == 1) {
+            conference.removeConnection(left.first())
+            conference.setDisconnected(DisconnectCause(DisconnectCause.OTHER))
+            conference.destroy()
+        }
     }
 
     /**
