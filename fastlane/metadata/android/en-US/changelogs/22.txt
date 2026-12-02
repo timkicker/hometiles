@@ -1,0 +1,1 @@
+With the tiles on the whole screen, a new switch keeps the bottom bar, for example when another app draws its own navigation bar there. Contacts beside the keypad now also appear on tablets with the largest display size. The contact list has a Keypad row that leads straight to the keys.

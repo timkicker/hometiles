@@ -1,0 +1,1 @@
+Nutzen die Kacheln den ganzen Bildschirm, behält ein neuer Schalter die untere Leiste, etwa wenn eine andere App dort ihre eigene Navigationsleiste zeichnet. Kontakte neben dem Tastenfeld erscheinen jetzt auch auf Tablets mit der größten Anzeigegröße. Die Kontaktliste hat eine Zeile Tastenfeld, die direkt zu den Tasten führt.

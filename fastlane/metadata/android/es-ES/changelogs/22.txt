@@ -1,0 +1,1 @@
+Con los mosaicos a pantalla completa, un nuevo interruptor mantiene la barra de abajo, por ejemplo cuando otra aplicación dibuja ahí su propia barra de navegación. Los contactos junto al teclado aparecen ahora también en tabletas con el tamaño de pantalla más grande. La lista de contactos tiene una fila Teclado que lleva directamente a las teclas.

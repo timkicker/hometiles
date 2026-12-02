@@ -1,0 +1,1 @@
+Con i riquadri a tutto schermo, un nuovo interruttore tiene la barra in basso, per esempio quando un'altra app vi disegna la propria barra di navigazione. I contatti accanto alla tastiera ora compaiono anche sui tablet con la dimensione di visualizzazione più grande. L'elenco dei contatti ha una riga Tastiera che porta direttamente ai tasti.

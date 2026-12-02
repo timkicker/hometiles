@@ -1,0 +1,1 @@
+Quand les tuiles occupent tout l'écran, un nouvel interrupteur garde la barre du bas, par exemple quand une autre application y dessine sa propre barre de navigation. Les contacts à côté du clavier apparaissent désormais aussi sur les tablettes réglées sur la plus grande taille d'affichage. La liste des contacts a une ligne Clavier qui mène directement aux touches.
