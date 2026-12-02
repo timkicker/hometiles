@@ -1,5 +1,6 @@
 package dev.kicker.hometiles.contacts
 
+import android.content.Intent
 import android.Manifest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -23,6 +24,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
@@ -54,6 +56,7 @@ import dev.kicker.hometiles.actions.Intents
 import dev.kicker.hometiles.data.ConfigStore
 import dev.kicker.hometiles.search.TextSearch
 import dev.kicker.hometiles.phone.PhoneNumbers
+import dev.kicker.hometiles.phone.DialerActivity
 import dev.kicker.hometiles.ui.BigHeading
 import dev.kicker.hometiles.ui.BigIconButton
 import dev.kicker.hometiles.ui.Notice
@@ -241,6 +244,14 @@ var granted by remember(resumes.intValue) { mutableStateOf(repository.hasPermiss
                             },
                             onShowAll = { favouritesOnly = false },
                             onCreate = { Intents.open(this@ContactsActivity, repository.createIntent()) },
+                            // reorder: came the list from the keypad, back to that one
+                            // instead of a second keypad on top.
+                            onKeypad = {
+                                startActivity(
+                                    Intent(this@ContactsActivity, DialerActivity::class.java)
+                                        .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+                                )
+                            },
                             keyFirst = keyFirstOn(config.behaviour.keyFirst),
                         )
                     }
@@ -260,6 +271,7 @@ private fun ContactList(
     onToggleSort: () -> Unit,
     onPick: (PhoneContact) -> Unit,
     onCreate: () -> Unit,
+    onKeypad: () -> Unit,
     scrollButtons: Boolean,
     favouritesOnly: Boolean,
     onShowAll: () -> Unit,
@@ -327,6 +339,12 @@ private fun ContactList(
                 onClick = onShowAll,
             )
         } else if (query.isEmpty()) {
+            // the way to the keys without the home screen (issue #23).
+            BigRow(
+                label = stringResource(R.string.contacts_keypad),
+                icon = Icons.Filled.Dialpad,
+                onClick = onKeypad,
+            )
             // here and not at the end of the list: at 338 contacts it would have scrolled
             // out of reach.
             BigRow(

@@ -25,6 +25,14 @@ class KeypadContactsTest {
         assertEquals(KeypadSide.NONE, KeypadContacts.side(on = true, widthDp = 349, heightDp = 597))
         assertEquals(KeypadSide.NONE, KeypadContacts.side(on = true, widthDp = 597, heightDp = 349))
         assertEquals(KeypadSide.NONE, KeypadContacts.side(on = true, widthDp = 411, heightDp = 891))
+        assertEquals(KeypadSide.NONE, KeypadContacts.side(on = true, widthDp = 915, heightDp = 411))
+    }
+
+    /** issue #23: largest display size on a 10 inch tablet leaves about 533 dp. */
+    @Test
+    fun `a tablet at its largest display size keeps the contacts`() {
+        assertEquals(KeypadSide.BESIDE, KeypadContacts.side(on = true, widthDp = 853, heightDp = 533))
+        assertEquals(KeypadSide.ABOVE, KeypadContacts.side(on = true, widthDp = 533, heightDp = 853))
     }
 
     private val anna = PhoneContact(

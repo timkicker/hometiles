@@ -15,8 +15,13 @@ enum class KeypadSide { NONE, BESIDE, ABOVE }
  */
 object KeypadContacts {
 
-    /** android's own line for a tablet, the smaller side in dp. */
-    const val MIN_SIDE_DP = 600
+    /**
+     * the smaller side in dp. android draws the tablet line at 600, but a tablet with the
+     * display size on its largest step falls below it, and the switch then did nothing
+     * (issue #23, 29.11.2026). 480 still leaves each half a keypad wide enough; phones stand
+     * at 360 to 411.
+     */
+    const val MIN_SIDE_DP = 480
 
     /** fewer typed digits match half the phone book and only push the list around. */
     const val MIN_DIGITS = 3
