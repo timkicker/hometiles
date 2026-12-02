@@ -1,0 +1,1 @@
+In a merged call each caller can now be dropped on their own while the others stay on the line. Phone, messages, contacts and settings appear in recent apps, so you can switch away and come back. Settings protected by a PIN still close when you leave them.

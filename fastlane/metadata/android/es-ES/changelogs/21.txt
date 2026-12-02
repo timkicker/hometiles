@@ -1,0 +1,1 @@
+En una llamada unida ya se puede colgar a una sola persona y las demás siguen en línea. Teléfono, mensajes, contactos y ajustes aparecen en las aplicaciones recientes, así que se puede cambiar a otra y volver. Los ajustes protegidos con PIN se siguen cerrando al salir de ellos.

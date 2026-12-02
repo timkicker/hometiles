@@ -1,0 +1,1 @@
+Dans un appel fusionné, on peut désormais raccrocher avec une seule personne pendant que les autres restent en ligne. Téléphone, messages, contacts et paramètres figurent parmi les applications récentes, on peut donc passer à autre chose puis revenir. Les paramètres protégés par un code PIN se ferment toujours quand on les quitte.
