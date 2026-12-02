@@ -145,6 +145,8 @@
         <activity
             android:name=".sms.SmsActivity"
             android:exported="true"
+            android:label="@string/messages"
+            android:taskAffinity="${applicationId}.messages"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.HomeTiles">
             <intent-filter>
@@ -187,6 +189,9 @@
             </intent-filter>
         </service>
 
+        <!-- phone, messages, contacts and settings each have a task of their own, so they
+             stand in recent apps and one can switch away and back (user mail 02.12.2026).
+             in the home screen's task they were never listed and home cleared them. -->
         <activity
             android:name=".toggles.SosActivity"
             android:exported="false"
@@ -197,6 +202,8 @@
         <activity
             android:name=".phone.DialerActivity"
             android:exported="true"
+            android:label="@string/phone"
+            android:taskAffinity="${applicationId}.phone"
             android:theme="@style/Theme.HomeTiles">
             <intent-filter>
                 <action android:name="android.intent.action.DIAL" />
@@ -214,6 +221,8 @@
         <activity
             android:name=".contacts.ContactsActivity"
             android:exported="false"
+            android:label="@string/contacts"
+            android:taskAffinity="${applicationId}.contacts"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.HomeTiles" />
 
@@ -262,6 +271,8 @@
         <activity
             android:name=".settings.SettingsActivity"
             android:exported="false"
+            android:label="@string/settings"
+            android:taskAffinity="${applicationId}.settings"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.HomeTiles">

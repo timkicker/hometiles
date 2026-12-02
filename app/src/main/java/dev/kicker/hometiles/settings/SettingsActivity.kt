@@ -209,6 +209,25 @@ class SettingsActivity : HomeTilesActivity() {
         speedDialRequest.value = readSection(intent)
     }
 
+    /**
+     * with a pin, settings left for another task close, as they did in the home screen's
+     * task, where home cleared them. otherwise recent apps would lead past the pin. a file
+     * picker or a role dialog lies in this task on top of us; then nothing closes.
+     */
+    override fun onStop() {
+        super.onStop()
+        if (isChangingConfigurations || isFinishing) return
+        if (!Pin.usable(ConfigStore.get(this).current.security.pin)) return
+        if (SettingsLeave.taskLeft(topOfTask(), javaClass.name)) finish()
+    }
+
+    private fun topOfTask(): String? = runCatching {
+        getSystemService(android.app.ActivityManager::class.java).appTasks
+            .map { it.taskInfo }
+            .firstOrNull { it.id == taskId }
+            ?.topActivity?.className
+    }.getOrNull()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

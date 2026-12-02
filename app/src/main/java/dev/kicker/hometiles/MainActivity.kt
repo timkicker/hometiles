@@ -290,7 +290,7 @@ class MainActivity : HomeTilesActivity() {
                         crashes.clearCrash()
                         recreate()
                     },
-                    onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
+                    onSettings = { startActivity(Intent(this, SettingsActivity::class.java).ownTask()) },
                     onChooseOtherLauncher = { Intents.chooseHomeApp(this) },
                     onResetConfig = {
                         // free the widget ids first, then throw them away, as the reset in
@@ -888,13 +888,14 @@ class MainActivity : HomeTilesActivity() {
             is ButtonAction.Link -> Intents.openLink(this, action.url)
 
             is ButtonAction.Action -> when (action.builtin) {
-                Builtin.DIALER -> startActivity(Intent(this, DialerActivity::class.java))
+                Builtin.DIALER -> startActivity(Intent(this, DialerActivity::class.java).ownTask())
                 Builtin.MISSED_CALLS -> startActivity(
                     Intent(this, DialerActivity::class.java)
-                        .putExtra(DialerActivity.EXTRA_MISSED, true),
+                        .putExtra(DialerActivity.EXTRA_MISSED, true)
+                        .ownTask(),
                 )
-                Builtin.MESSAGES -> startActivity(Intent(this, SmsActivity::class.java))
-                Builtin.CONTACTS -> startActivity(Intent(this, ContactsActivity::class.java))
+                Builtin.MESSAGES -> startActivity(Intent(this, SmsActivity::class.java).ownTask())
+                Builtin.CONTACTS -> startActivity(Intent(this, ContactsActivity::class.java).ownTask())
                 Builtin.CAMERA -> Intents.openCamera(this)
                 Builtin.CLOCK -> Intents.openClock(this)
                 Builtin.CALCULATOR -> Intents.openCalculator(this)
@@ -914,7 +915,7 @@ class MainActivity : HomeTilesActivity() {
                 Builtin.RINGER -> ToggleActions.run(this, ToggleKind.RINGER)
                 Builtin.SOS -> startActivity(Intent(this, SosActivity::class.java))
                 Builtin.HOME_SCREEN -> switchScreen(ConfigStore.get(this).current.homeScreenId)
-                Builtin.SETTINGS -> startActivity(Intent(this, SettingsActivity::class.java))
+                Builtin.SETTINGS -> startActivity(Intent(this, SettingsActivity::class.java).ownTask())
                 Builtin.APP_LIST -> startActivity(Intent(this, AppDrawerActivity::class.java))
                 Builtin.MOBILE_DATA -> ToggleActions.run(this, ToggleKind.MOBILE_DATA)
                 Builtin.LOCATION -> ToggleActions.run(this, ToggleKind.LOCATION)
@@ -922,7 +923,8 @@ class MainActivity : HomeTilesActivity() {
                 Builtin.ANDROID_SETTINGS -> Intents.androidSettings(this)
                 Builtin.FAVOURITES -> startActivity(
                     Intent(this, ContactsActivity::class.java)
-                        .putExtra(ContactsActivity.EXTRA_FAVOURITES, true),
+                        .putExtra(ContactsActivity.EXTRA_FAVOURITES, true)
+                        .ownTask(),
                 )
                 Builtin.RECENT_APPS -> startActivity(
                     Intent(this, AppDrawerActivity::class.java)
@@ -930,7 +932,8 @@ class MainActivity : HomeTilesActivity() {
                 )
                 Builtin.CALL_LOG -> startActivity(
                     Intent(this, DialerActivity::class.java)
-                        .putExtra(DialerActivity.EXTRA_LOG, true),
+                        .putExtra(DialerActivity.EXTRA_LOG, true)
+                        .ownTask(),
                 )
                 // no else: a new entry must force a decision. next and previous screen sat
                 // silently in the else branch and reported coming soon.
@@ -1358,3 +1361,11 @@ private fun SignalPermissionExplainer(
         )
     }
 }
+
+/**
+ * phone, messages, contacts and settings in a task of their own, so they stand in recent apps
+ * (user mail 02.12.2026). clear top: a tile shows what it says, missed calls and not whatever
+ * the phone task was left on; recent apps is the way back to where one was.
+ */
+private fun Intent.ownTask(): Intent =
+    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
