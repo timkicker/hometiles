@@ -1571,6 +1571,19 @@ private fun AppearanceList(
                 onClick = { onChange(appearance.copy(fullScreen = !appearance.fullScreen)) },
             )
         }
+        // only beside full screen: without it both bars show anyway (issue #30).
+        if (appearance.fullScreen) {
+            item {
+                BigRow(
+                    label = stringResource(
+                        if (appearance.keepNavigationBar) R.string.appearance_keep_nav_on else R.string.appearance_keep_nav_off,
+                    ),
+                    secondary = stringResource(R.string.appearance_keep_nav_hint),
+                    checked = appearance.keepNavigationBar,
+                    onClick = { onChange(appearance.copy(keepNavigationBar = !appearance.keepNavigationBar)) },
+                )
+            }
+        }
         item { BigHeading(stringResource(R.string.appearance_icons)) }
         items(IconVisibility.entries.toList()) { entry ->
             BigRow(

@@ -227,6 +227,9 @@
     <string name="appearance_fullscreen_on">Tiles use the whole screen</string>
     <string name="appearance_fullscreen_off">Let tiles use the whole screen</string>
     <string name="appearance_fullscreen_hint">Hides the bars at the top and bottom. Swipe from the edge to get them back.</string>
+    <string name="appearance_keep_nav_on">The bottom bar stays</string>
+    <string name="appearance_keep_nav_off">Keep the bottom bar</string>
+    <string name="appearance_keep_nav_hint">Only the top bar goes. For a navigation bar of another app that lies over the bottom tiles.</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_contrast">High contrast</string>
     <string name="theme_light">Light</string>
@@ -310,6 +313,7 @@
     <string name="contacts_star_failed">That could not be saved.</string>
     <string name="contacts_edit">Edit in the phone book</string>
     <string name="contacts_new">New contact</string>
+    <string name="contacts_keypad">Keypad</string>
     <string name="settings_transfer">Backup</string>
     <string name="transfer_explainer">Save your setup to a file and load it back, on this phone or a new one. Widgets and recently used apps stay out, they belong to one phone.</string>
     <string name="transfer_export">Save to a file</string>

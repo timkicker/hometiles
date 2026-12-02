@@ -28,6 +28,19 @@ class SystemBarsTest {
     @Test
     fun `hidden always means swipe-to-show`() {
         assertEquals(SystemBars.Behaviour.HIDDEN_SWIPE_SHOWS, SystemBars.behaviourFor(true))
-        assertEquals(2, SystemBars.Behaviour.entries.size)
+        assertEquals(
+            SystemBars.Behaviour.STATUS_HIDDEN_SWIPE_SHOWS,
+            SystemBars.behaviourFor(true, keepNavigation = true),
+        )
+        // every hiding state names the swipe; a new one has to say how the bars come back.
+        SystemBars.Behaviour.entries.filter { it != SystemBars.Behaviour.VISIBLE }
+            .forEach { assertEquals("$it", true, it.name.endsWith("SWIPE_SHOWS")) }
+    }
+
+    /** issue #30: an overlay navigation bar of another app covered the bottom tile row. */
+    @Test
+    fun `keeping the bottom bar changes nothing without full screen`() {
+        assertEquals(false, Appearance().keepNavigationBar)
+        assertEquals(SystemBars.Behaviour.VISIBLE, SystemBars.behaviourFor(false, keepNavigation = true))
     }
 }

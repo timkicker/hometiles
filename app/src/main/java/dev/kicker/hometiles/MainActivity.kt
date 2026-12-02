@@ -319,7 +319,7 @@ class MainActivity : HomeTilesActivity() {
 
         setContent {
             val config by store.config.collectAsStateWithLifecycle()
-            SystemBarsEffect(config.appearance.fullScreen)
+            SystemBarsEffect(config.appearance.fullScreen, config.appearance.keepNavigationBar)
             // rebuild after the home question: android answers whether we hold the role
             // from a cache within the running process.
             val homeRoleAsk = rememberLauncherForActivityResult(

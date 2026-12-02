@@ -26,6 +26,7 @@ class SwitchSentenceTest {
         "config.alarmFlash" to "Lassen Sie das Licht blinken",
         "appearance.hideCutLabels" to "Abgeschnittene Beschriftungen weglassen",
         "appearance.fullScreen" to "Lassen Sie Kacheln den ganzen Bildschirm nutzen",
+        "appearance.keepNavigationBar" to "Untere Leiste behalten",
         "behaviour.accessibility.speakOnLongPress" to "Kachel vorlesen",
         "behaviour.accessibility.popupOnLongPress" to "Kachelnamen gross zeigen",
         "behaviour.accessibility.scrollButtons" to "Knoepfe fuer lange Listen",

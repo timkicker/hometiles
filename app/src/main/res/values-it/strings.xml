@@ -231,6 +231,9 @@
     <string name="appearance_fullscreen_on">I riquadri usano tutto lo schermo</string>
     <string name="appearance_fullscreen_off">Lasciare che i riquadri usino tutto lo schermo</string>
     <string name="appearance_fullscreen_hint">Nasconde le barre in alto e in basso. Scorra dal bordo per riaverle.</string>
+    <string name="appearance_keep_nav_on">La barra in basso resta</string>
+    <string name="appearance_keep_nav_off">Tenere la barra in basso</string>
+    <string name="appearance_keep_nav_hint">Sparisce solo la barra in alto. Per la barra di navigazione di un\'altra app che copre i riquadri in basso.</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_contrast">Contrasto alto</string>
     <string name="theme_light">Chiaro</string>
@@ -314,6 +317,7 @@
     <string name="contacts_star_failed">Non è stato possibile salvare.</string>
     <string name="contacts_edit">Modificare nella rubrica</string>
     <string name="contacts_new">Contatto nuovo</string>
+    <string name="contacts_keypad">Tastiera</string>
     <string name="settings_transfer">Copia di sicurezza</string>
     <string name="transfer_explainer">Salvi la sua configurazione in un file e la ricarichi, qui o su un altro telefono. Widget e app recenti restano fuori.</string>
     <string name="transfer_export">Salvare in un file</string>

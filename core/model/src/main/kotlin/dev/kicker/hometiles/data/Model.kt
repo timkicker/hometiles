@@ -234,6 +234,11 @@ data class Appearance(
     val safeBorderPercent: Int = 2,
     val cornerRadiusDp: Int = 12,
     val fullScreen: Boolean = false,
+    /**
+     * with [fullScreen], hide only the status bar. a navigation bar drawn by another app
+     * over the system's one covered the bottom tile row otherwise (issue #30).
+     */
+    val keepNavigationBar: Boolean = false,
     /** old with/without date. kept for the same reason; [clock] counts. */
     val clockShowsDate: Boolean = true,
     val clockDisplay: ClockDisplay? = null,

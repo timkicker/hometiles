@@ -226,6 +226,9 @@
     <string name="appearance_fullscreen_on">Kacheln nutzen den ganzen Bildschirm</string>
     <string name="appearance_fullscreen_off">Kacheln den ganzen Bildschirm nutzen lassen</string>
     <string name="appearance_fullscreen_hint">Versteckt die Leisten oben und unten. Vom Rand wischen holt sie zurück.</string>
+    <string name="appearance_keep_nav_on">Die untere Leiste bleibt</string>
+    <string name="appearance_keep_nav_off">Untere Leiste behalten</string>
+    <string name="appearance_keep_nav_hint">Nur die obere Leiste verschwindet. Für die Navigationsleiste einer anderen App, die sonst die unteren Kacheln verdeckt.</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_contrast">Hoher Kontrast</string>
     <string name="theme_light">Hell</string>
@@ -309,6 +312,7 @@
     <string name="contacts_star_failed">Das ließ sich nicht speichern.</string>
     <string name="contacts_edit">Im Telefonbuch bearbeiten</string>
     <string name="contacts_new">Neuer Kontakt</string>
+    <string name="contacts_keypad">Tastenfeld</string>
     <string name="settings_transfer">Sicherung</string>
     <string name="transfer_explainer">Die Einrichtung als Datei sichern und wieder einlesen, auch auf einem neuen Telefon. Widgets und zuletzt benutzte Apps bleiben außen vor, sie hängen am Telefon.</string>
     <string name="transfer_export">In eine Datei sichern</string>

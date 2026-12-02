@@ -17,20 +17,23 @@ import androidx.core.view.WindowInsetsControllerCompat
 object SystemBars {
 
     /** no hard hiding: locking the pull-down would lock away the notifications for good. */
-    enum class Behaviour { VISIBLE, HIDDEN_SWIPE_SHOWS }
+    enum class Behaviour { VISIBLE, HIDDEN_SWIPE_SHOWS, STATUS_HIDDEN_SWIPE_SHOWS }
 
-    fun behaviourFor(fullScreen: Boolean): Behaviour =
-        if (fullScreen) Behaviour.HIDDEN_SWIPE_SHOWS else Behaviour.VISIBLE
+    fun behaviourFor(fullScreen: Boolean, keepNavigation: Boolean = false): Behaviour = when {
+        !fullScreen -> Behaviour.VISIBLE
+        keepNavigation -> Behaviour.STATUS_HIDDEN_SWIPE_SHOWS
+        else -> Behaviour.HIDDEN_SWIPE_SHOWS
+    }
 }
 
 /** applies [SystemBars.behaviourFor] to the window. */
 @Composable
-fun SystemBarsEffect(fullScreen: Boolean) {
+fun SystemBarsEffect(fullScreen: Boolean, keepNavigation: Boolean = false) {
     val view = LocalView.current
-    LaunchedEffect(fullScreen, view) {
+    LaunchedEffect(fullScreen, keepNavigation, view) {
         val window = (view.context as? Activity)?.window ?: return@LaunchedEffect
         val controller = WindowCompat.getInsetsController(window, view)
-        when (SystemBars.behaviourFor(fullScreen)) {
+        when (SystemBars.behaviourFor(fullScreen, keepNavigation)) {
             SystemBars.Behaviour.VISIBLE -> {
                 controller.show(WindowInsetsCompat.Type.systemBars())
             }
@@ -39,6 +42,13 @@ fun SystemBarsEffect(fullScreen: Boolean) {
                 controller.systemBarsBehavior =
                     WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                 controller.hide(WindowInsetsCompat.Type.systemBars())
+            }
+
+            SystemBars.Behaviour.STATUS_HIDDEN_SWIPE_SHOWS -> {
+                controller.systemBarsBehavior =
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.show(WindowInsetsCompat.Type.navigationBars())
+                controller.hide(WindowInsetsCompat.Type.statusBars())
             }
         }
     }

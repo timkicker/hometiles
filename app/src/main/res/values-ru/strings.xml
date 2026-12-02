@@ -227,6 +227,9 @@
     <string name="appearance_fullscreen_on">Плитки занимают весь экран</string>
     <string name="appearance_fullscreen_off">Разрешить плиткам занимать весь экран</string>
     <string name="appearance_fullscreen_hint">Скрывает панели вверху и внизу. Проведите пальцем от края, чтобы вернуть их.</string>
+    <string name="appearance_keep_nav_on">Нижняя панель остаётся</string>
+    <string name="appearance_keep_nav_off">Оставить нижнюю панель</string>
+    <string name="appearance_keep_nav_hint">Скрывается только верхняя панель. Для панели навигации другого приложения, которая закрывает нижние плитки.</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_contrast">Высокая контрастность</string>
     <string name="theme_light">Светлая</string>
@@ -310,6 +313,7 @@
     <string name="contacts_star_failed">Не удалось сохранить</string>
     <string name="contacts_edit">Редактировать в телефонной книге</string>
     <string name="contacts_new">Новый контакт</string>
+    <string name="contacts_keypad">Клавиатура</string>
     <string name="settings_transfer">Резервное копирование</string>
     <string name="transfer_explainer">Сохраните настройки в файл и загрузите их обратно на этом или новом телефоне. Виджеты и недавние приложения не сохраняются: они привязаны к телефону.</string>
     <string name="transfer_export">Сохранить в файл</string>

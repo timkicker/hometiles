@@ -232,6 +232,9 @@
     <string name="appearance_fullscreen_on">Los mosaicos usan toda la pantalla</string>
     <string name="appearance_fullscreen_off">Dejar que los mosaicos usen toda la pantalla</string>
     <string name="appearance_fullscreen_hint">Oculta las barras de arriba y abajo. Deslice desde el borde para recuperarlas.</string>
+    <string name="appearance_keep_nav_on">La barra de abajo se queda</string>
+    <string name="appearance_keep_nav_off">Mantener la barra de abajo</string>
+    <string name="appearance_keep_nav_hint">Solo desaparece la barra de arriba. Para la barra de navegación de otra aplicación que tapa los mosaicos de abajo.</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_contrast">Contraste alto</string>
     <string name="theme_light">Claro</string>
@@ -315,6 +318,7 @@
     <string name="contacts_star_failed">No se ha podido guardar.</string>
     <string name="contacts_edit">Editar en la agenda</string>
     <string name="contacts_new">Contacto nuevo</string>
+    <string name="contacts_keypad">Teclado</string>
     <string name="settings_transfer">Copia de seguridad</string>
     <string name="transfer_explainer">Guarde su configuración en un archivo y vuelva a cargarla, aquí o en otro teléfono. Widgets y aplicaciones recientes se quedan fuera.</string>
     <string name="transfer_export">Guardar en un archivo</string>

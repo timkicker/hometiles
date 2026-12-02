@@ -231,6 +231,9 @@
     <string name="appearance_fullscreen_on">Les tuiles prennent tout l’écran</string>
     <string name="appearance_fullscreen_off">Laisser les tuiles prendre tout l’écran</string>
     <string name="appearance_fullscreen_hint">Masque les barres du haut et du bas. Balayez depuis le bord pour les retrouver.</string>
+    <string name="appearance_keep_nav_on">La barre du bas reste</string>
+    <string name="appearance_keep_nav_off">Garder la barre du bas</string>
+    <string name="appearance_keep_nav_hint">Seule la barre du haut disparaît. Pour la barre de navigation d\'une autre application qui recouvre les tuiles du bas.</string>
     <string name="theme_dark">Sombre</string>
     <string name="theme_contrast">Contraste élevé</string>
     <string name="theme_light">Clair</string>
@@ -314,6 +317,7 @@
     <string name="contacts_star_failed">Cela n’a pas pu être enregistré.</string>
     <string name="contacts_edit">Modifier dans le répertoire</string>
     <string name="contacts_new">Nouveau contact</string>
+    <string name="contacts_keypad">Clavier</string>
     <string name="settings_transfer">Sauvegarde</string>
     <string name="transfer_explainer">Enregistrez votre configuration dans un fichier et rechargez-la, ici ou ailleurs. Widgets et applications récentes restent dehors.</string>
     <string name="transfer_export">Enregistrer dans un fichier</string>
