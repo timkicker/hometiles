@@ -1,0 +1,1 @@
+HomeTiles now speaks Turkish and Czech. A new kind of tile shows a few lines of text, such as your own name and number. A tap on it does nothing. A contact tile that asks before calling no longer offers a message to a landline when messages go to mobile numbers only.

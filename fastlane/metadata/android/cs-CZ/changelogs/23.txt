@@ -1,0 +1,1 @@
+HomeTiles teď umí turecky a česky. Nový druh dlaždice ukazuje pár řádků textu, třeba vaše jméno a číslo. Klepnutí na ni nic neudělá. Dlaždice kontaktu, která se před voláním ptá, už nenabízí zprávu na pevnou linku, když zprávy chodí jen na mobilní čísla.
