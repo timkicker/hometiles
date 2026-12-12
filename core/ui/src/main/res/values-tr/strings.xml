@@ -68,9 +68,9 @@
     <string name="icons_group_everyday">Günlük</string>
     <string name="icons_group_health">Sağlık</string>
     <string name="icons_group_media">Müzik ve resimler</string>
-    <string name="icons_group_people">Kişiler</string>
+    <string name="icons_group_people">İnsanlar</string>
     <string name="icons_group_places">Yerler</string>
-    <string name="icons_group_system">Telefon</string>
+    <string name="icons_group_system">Telefonun kendisi</string>
     <string name="icons_group_time">Zaman</string>
     <string name="icons_group_weather">Hava durumu</string>
     <string name="icon_shoppingcart">Alışveriş</string>

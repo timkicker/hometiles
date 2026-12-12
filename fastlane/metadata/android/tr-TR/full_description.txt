@@ -1,0 +1,18 @@
+HomeTiles, açıkça etiketlenmiş büyük karolardan oluşan bir ana ekrandır. Aynı pakette bir telefon çeviricisi ve bir mesaj uygulaması da vardır. Küçük ekranlar, titreyen eller ve gözünü kısmak istemeyenler için yapılmıştır.
+
+Her karo istediğiniz şey olabilir: bir uygulama, bir kişi, bir kısayol, bir widget, el feneri ya da Wi-Fi gibi bir işlev veya başka bir ekrana geçiş. Izgara boyutunu, karo boyutunu, renkleri ve etiketleri siz belirlersiniz.
+
+Neler var:
+
+• Serbestçe atanan büyük karolardan bir ana ekran. İsterseniz üstte saat, tarih ve pil gösterilir.
+• Tuş takımlı bir çevirici, 2 ile 9 arasında hızlı arama, gruplanmış arama geçmişi ve kendi arama ekranı. Telefon rolünü üstlenmek önerilir, asla zorlanmaz.
+• Mesajlar: konuşma listesi, konuşma ve yazma.
+• Arama, ada ya da soyada göre sıralama ve favorilerle kişiler.
+• Geri sayımlı bir SOS düğmesi. Birkaç numarayı sırayla arar ve konumunuzla bir acil durum mesajı gönderebilir.
+• Okuma yardımı: bir karoyu basılı tutunca sesli okunur ya da büyük gösterilir. Uzun listelerde kaydırmak yerine düğmelerle sayfa çevrilir.
+• Kurulumunuzu bir dosyaya aktarın ve bir sonraki telefonunuzda geri yükleyin.
+• Başlatıcı bir gün açılmazsa siyah bir ekran yerine telefon, kişiler ve ayarlarla basit bir yedek ekran çıkar.
+
+Hesap yok, reklam yok, izleme yok ve internet izni hiç yok.
+
+HomeTiles, BIG Launcher’ın ücretsiz bir alternatifidir. Onun özellikleri artık üç ücretli uygulamaya dağılmış durumda.

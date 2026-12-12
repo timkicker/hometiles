@@ -178,6 +178,7 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_turkish">Türkçe</string>
     <string name="appearance_font">Yazı tipi</string>
     <string name="font_hyperlegible">Hyperlegible</string>
@@ -194,10 +195,10 @@
     <string name="orientation_auto">Telefonu nasıl tuttuğunuza uysun</string>
     <string name="orientation_system">Telefon ayarı</string>
     <string name="appearance_clock_size">Saatin boyutu</string>
-    <string name="appearance_clock">Saat</string>
+    <string name="appearance_clock">Saat görünümü</string>
     <string name="clock_off">Saat yok</string>
     <string name="clock_off_hint">Pil seviyesi üst çubukta kalır</string>
-    <string name="clock_time">Saat</string>
+    <string name="clock_time">Yalnızca saat</string>
     <string name="clock_time_date">Saat ve tarih</string>
     <string name="clock_time_date_weekday">Saat, tarih ve gün</string>
     <string name="appearance_icons">Karolardaki simgeler</string>
@@ -266,7 +267,7 @@
     <string name="app_gone">Bu uygulama artık bu telefonda yok. Karoyu yeniden atayın.</string>
     <string name="app_gone_list">Bu uygulama artık bu telefonda yok. Liste yenilendi.</string>
     <string name="app_in_work_profile">%1$s (İş)</string>
-    <string name="apps_view">Görünüm</string>
+    <string name="apps_view">Gösterim</string>
     <string name="apps_view_list">Liste</string>
     <string name="apps_view_grid">Izgara</string>
     <string name="app_in_paused_work_profile">%1$s (İş, duraklatıldı)</string>
@@ -298,7 +299,7 @@
     <string name="contacts_edit">Rehberde düzenle</string>
     <string name="contacts_new">Yeni kişi</string>
     <string name="settings_transfer">Yedek</string>
-    <string name="transfer_explainer">Kurulumunuzu bir dosyaya kaydedin ve bu telefona ya da yeni bir telefona geri yükleyin. Widget’lar ve son kullanılan uygulamalar dahil değildir, onlar tek bir telefona aittir.</string>
+    <string name="transfer_explainer">Kurulumu bir dosyaya kaydedip bu ya da yeni bir telefona geri yükleyin. Widget’lar ve son uygulamalar tek telefona ait olduğundan dahil değildir.</string>
     <string name="transfer_export">Dosyaya kaydet</string>
     <string name="transfer_export_hint">Ekranlar, karolar, renkler, ayarlar</string>
     <string name="transfer_import">Dosyadan yükle</string>
@@ -394,7 +395,7 @@
     <string name="sos_location_off">Konum eklenmez</string>
     <string name="incall_answer">Cevapla</string>
     <string name="incall_reject">Reddet</string>
-    <string name="incall_hangup">Kapat</string>
+    <string name="incall_hangup">Aramayı bitir</string>
     <string name="incall_mute">Sustur</string>
     <string name="incall_unmute">Sesi aç</string>
     <string name="incall_speaker">Hoparlör</string>
@@ -404,7 +405,7 @@
     <string name="incall_audio_bluetooth">Ses: Bluetooth</string>
     <string name="incall_hold">Beklet</string>
     <string name="incall_unhold">Devam</string>
-    <string name="incall_keypad">Tuşlar</string>
+    <string name="incall_keypad">Tuş takımı</string>
     <string name="incall_switch">Geçiş</string>
     <string name="incall_other_active">%1$s ile görüşülüyor</string>
     <string name="incall_keypad_hide">Kapat</string>
@@ -460,7 +461,7 @@
     <string name="wizard_done_title">Hepsi bu kadar</string>
     <string name="wizard_done_body">Ne yaptığını değiştirmek için bir karoya basılı tutun.</string>
     <string name="wizard_done_body_edit_mode">Bir karonun ne yaptığını değiştirmek için ayarları açıp “Karoları değiştir” seçeneğine dokunun.</string>
-    <string name="wizard_finish">Bitti</string>
+    <string name="wizard_finish">Tamam</string>
     <string name="wizard_again">Kurulumu yeniden çalıştır</string>
     <string name="edit_mode_banner">Düzenleme: bir karoya dokunun. Bitirmek için buraya dokunun.</string>
     <string name="settings_accessibility">Okuma yardımı</string>
@@ -488,7 +489,7 @@
     </string-array>
     <string name="sos_message_default">Yardıma ihtiyacım var.</string>
     <string name="sos_numbers_placeholder">Örneğin 0664 1234567, 0680 7654321</string>
-    <string name="screens_where_new">Yeni ekranlar karo düzenleyicide oluşturulur: bir karoya basılı tutun, sonra “Ekrana git”, ardından “Yeni ekran oluştur”. Böylece her yeni ekrana giden bir karo olur.</string>
+    <string name="screens_where_new">Yeni ekranı karo düzenleyicide oluşturun: bir karoya basılı tutun, “Ekrana git” ve “Yeni ekran oluştur”u seçin. Böylece her yeni ekrana bir karo gider.</string>
     <string name="screen_grid_heading">Bu ekrandaki alanlar</string>
     <string name="screen_grid_current">Şu anki bu</string>
     <string name="screen_grid_confirm">Değiştirip kaybetmek için yeniden dokunun</string>
@@ -575,7 +576,7 @@
     <string name="signal_no_permission">İzin vermek için dokunun</string>
     <string name="signal_permission_title">Bir sonraki soru hakkında</string>
     <string name="signal_permission_body">Çekim çubukları için telefon durumu gerekir. Android bu izin grubuna “telefon aramaları yapma ve yönetme” der. HomeTiles arama yapamaz: o izne sahip değil.</string>
-    <string name="signal_permission_body_may_call">Çekim çubukları için telefon durumu gerekir. Android bu izin grubuna “telefon aramaları yapma ve yönetme” der. Hiçbir şey kendiliğinden aranmaz: HomeTiles yalnızca sizin dokunduğunuzu arar.</string>
+    <string name="signal_permission_body_may_call">Çekim çubukları telefon durumunu bilmeli. Android bu izne “telefon aramaları yapma ve yönetme” der. Hiçbir şey kendiliğinden aranmaz, yalnızca dokunuşla.</string>
     <string name="signal_permission_ask">Şimdi sor</string>
     <string name="signal_permission_no">Şimdi değil</string>
     <string name="toggle_mobile_data">Mobil veri</string>
@@ -691,4 +692,35 @@
     <string name="incall_reply_busy">Şu an konuşamıyorum.</string>
     <string name="incall_reply_later">Sizi sonra arayacağım.</string>
     <string name="incall_reply_who">Kimsiniz, lütfen?</string>
+    <string name="sms_cost_on">Mesajın ücretini göster</string>
+    <string name="sms_cost_off">Ücreti gösterme</string>
+    <string name="sms_cost_hint">Gönder’in altındaki satır, örneğin “Bir SMS ücreti”</string>
+    <string name="keypad_contacts_on">Kişiler tuş takımının yanında</string>
+    <string name="keypad_contacts_off">Yalnızca tuş takımı</string>
+    <string name="keypad_contacts_hint">Yalnızca tablette. Bir dokunuş numarayı yazar</string>
+    <string name="contacts_texts_every_number">Her numaraya mesaj</string>
+    <string name="contacts_texts_mobile_only">Mesaj yalnızca cep numaralarına</string>
+    <string name="contacts_texts_hint">Ev, iş ve faks numaraları sabit hat sayılır</string>
+    <string name="clock_day_part">Gün, günün vakti ve tam tarih</string>
+    <string name="day_part_morning">%1$s sabahı</string>
+    <string name="day_part_afternoon">%1$s öğleden sonrası</string>
+    <string name="day_part_evening">%1$s akşamı</string>
+    <string name="day_part_night">%1$s gecesi</string>
+    <string name="appearance_keep_nav_on">Alt çubuk kalır</string>
+    <string name="appearance_keep_nav_off">Alt çubuğu koru</string>
+    <string name="appearance_keep_nav_hint">Yalnızca üst çubuk kaybolur. Alttaki karoların üstüne gelen başka bir uygulamanın gezinme çubuğu için.</string>
+    <string name="contacts_keypad">Tuş takımı</string>
+    <string name="incall_merge">Birleştir</string>
+    <string name="incall_members">Arayanlar</string>
+    <string name="incall_member_hangup">%1$s ile görüşmeyi bitir</string>
+    <string name="sms_open_link">Bağlantıyı aç</string>
+    <string name="sms_copy">Metni kopyala</string>
+    <string name="sms_copied">Metin kopyalandı</string>
+    <string name="sms_delete">Mesajı sil</string>
+    <string name="sms_delete_confirm">Gerçekten silinsin mi? Tekrar dokunun</string>
+    <string name="sms_delete_failed">Mesaj silinemedi</string>
+    <string name="editor_pick_note">Bir metin göster</string>
+    <string name="note_example">Numaram:\n+44 7700 900123</string>
+    <string name="note_hint">Bu karoya dokunmak hiçbir şey yapmaz, yanlışlıkla basmak zarar vermez.</string>
+    <string name="note_needs_text">Önce bir metin yazın</string>
 </resources>

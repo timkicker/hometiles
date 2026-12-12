@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_type_incoming">Přijaté hovory</string>
+    <string name="call_type_outgoing">Hovory, které jste uskutečnili</string>
+    <string name="call_type_missed">Zmeškané hovory</string>
+    <string name="call_type_rejected">Hovory, které jste odmítli</string>
+    <string name="call_type_blocked">Blokované hovory</string>
+    <string name="call_type_other">Všechno ostatní</string>
+    <string name="call_dir_incoming">přijatý</string>
+    <string name="call_dir_outgoing">volali jste</string>
+    <string name="call_dir_missed">zmeškaný</string>
+    <string name="call_dir_rejected">odmítnutý</string>
+    <string name="call_dir_blocked">blokovaný</string>
+    <string name="call_dir_other">směr neznámý</string>
+    <string name="mms_picture">Obrázek</string>
+</resources>

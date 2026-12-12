@@ -2,7 +2,7 @@
 <resources>
     <plurals name="sos_numbers_saved_n">
         <item quantity="one">%1$d numara kaydedildi.</item>
-        <item quantity="other">%1$d numara kaydedildi.</item>
+        <item quantity="other">Kaydedilen numara sayısı: %1$d.</item>
     </plurals>
     <plurals name="sos_counting_plural">
         <item quantity="one">Bir kişiye gönderilecek, kalan süre:</item>
@@ -18,7 +18,7 @@
     </plurals>
     <plurals name="screen_grid_loses">
         <item quantity="one">%1$d karo kaybolacak</item>
-        <item quantity="other">%1$d karo kaybolacak</item>
+        <item quantity="other">Kaybolacak karo sayısı: %1$d</item>
     </plurals>
     <plurals name="screens_unreachable">
         <item quantity="one">Hiçbir karo “%1$s” ekranına gitmiyor. Bir yere “Ekrana git” karosu koyun, yoksa bu ekranı bir daha bulamazsınız.</item>
@@ -30,19 +30,19 @@
     </plurals>
     <plurals name="folder_delete_body">
         <item quantity="one">İçindeki %1$d karo da silinir. Bu geri alınamaz.</item>
-        <item quantity="other">İçindeki %1$d karo da silinir. Bu geri alınamaz.</item>
+        <item quantity="other">İçindeki tüm karolar da silinir (%1$d). Bu geri alınamaz.</item>
     </plurals>
     <plurals name="move_target_folder">
         <item quantity="one">Klasör, %1$d boş yer</item>
-        <item quantity="other">Klasör, %1$d boş yer</item>
+        <item quantity="other">Klasör, boş yer sayısı: %1$d</item>
     </plurals>
     <plurals name="move_target_screen">
         <item quantity="one">Ekran, %1$d boş yer</item>
-        <item quantity="other">Ekran, %1$d boş yer</item>
+        <item quantity="other">Ekran, boş yer sayısı: %1$d</item>
     </plurals>
     <plurals name="apps_recent_count_value">
         <item quantity="one">%1$d uygulama</item>
-        <item quantity="other">%1$d uygulama</item>
+        <item quantity="other">Uygulama sayısı: %1$d</item>
     </plurals>
     <plurals name="calllog_deleted">
         <item quantity="one">Bir kayıt silindi.</item>

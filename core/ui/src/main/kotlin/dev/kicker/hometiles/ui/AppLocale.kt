@@ -26,6 +26,8 @@ object AppLocale {
         Language.SPANISH -> Locale.forLanguageTag("es")
         Language.ITALIAN -> Locale.ITALIAN
         Language.RUSSIAN -> Locale.forLanguageTag("ru")
+        Language.TURKISH -> Locale.forLanguageTag("tr")
+        Language.CZECH -> Locale.forLanguageTag("cs")
     }
 
     fun wrap(base: Context, language: Language): Context {

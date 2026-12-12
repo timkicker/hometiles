@@ -12,7 +12,7 @@
     <string name="sos">SOS</string>
     <string name="clock">Hodiny</string>
     <string name="calculator">Kalkulačka</string>
-    <string name="next_screen">Další</string>
+    <string name="next_screen">Více</string>
     <string name="prev_screen">Zpět</string>
     <string name="home_screen">Domů</string>
     <string name="set_as_home">Použít jako domovskou obrazovku</string>
@@ -187,6 +187,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="appearance_font">Písmo</string>
     <string name="font_hyperlegible">Hyperlegible</string>
     <string name="font_hyperlegible_hint">Lépe rozlišuje podobná písmena</string>
@@ -200,9 +202,9 @@
     <string name="orientation_landscape">Na šířku</string>
     <string name="orientation_landscape_hint">Na takto malé obrazovce budou řádky nízké</string>
     <string name="orientation_auto">Podle polohy telefonu</string>
-    <string name="orientation_system">Podle nastavení telefonu</string>
+    <string name="orientation_system">Dle systému</string>
     <string name="appearance_clock_size">Velikost hodin</string>
-    <string name="appearance_clock">Hodiny</string>
+    <string name="appearance_clock">Vzhled hodin</string>
     <string name="clock_off">Bez hodin</string>
     <string name="clock_off_hint">Stav baterie zůstane v horní liště</string>
     <string name="clock_time">Čas</string>
@@ -311,7 +313,7 @@
     <string name="contacts_edit">Upravit v Kontaktech</string>
     <string name="contacts_new">Nový kontakt</string>
     <string name="settings_transfer">Záloha</string>
-    <string name="transfer_explainer">Uložte své nastavení do souboru a načtěte ho zpět v tomto nebo novém telefonu. Widgety a nedávno použité aplikace se nezálohují, protože patří ke konkrétnímu telefonu.</string>
+    <string name="transfer_explainer">Uložte nastavení do souboru a načtěte ho v tomto nebo novém telefonu. Widgety a nedávné aplikace se neukládají, patří k jednomu telefonu.</string>
     <string name="transfer_export">Uložit do souboru</string>
     <string name="transfer_export_hint">Obrazovky, dlaždice, barvy a nastavení</string>
     <string name="transfer_import">Načíst ze souboru</string>
@@ -510,7 +512,7 @@
     </string-array>
     <string name="sos_message_default">Potřebuji pomoc.</string>
     <string name="sos_numbers_placeholder">Například 602 123 456, 777 765 432</string>
-    <string name="screens_where_new">Nové obrazovky se vytvářejí v editoru dlaždic: podržte dlaždici, vyberte „Přejít na obrazovku“ a potom „Vytvořit novou obrazovku“. Každá nová obrazovka tak má dlaždici, která na ni vede.</string>
+    <string name="screens_where_new">Novou obrazovku vytvoříte v editoru dlaždic: podržte dlaždici, vyberte „Přejít na obrazovku“ a „Vytvořit novou obrazovku“. Tak na ni vždy vede dlaždice.</string>
     <string name="screen_grid_heading">Pole na této obrazovce</string>
     <string name="screen_grid_current">Toto je aktuální rozložení</string>
     <string name="screen_grid_confirm">Dalším klepnutím rozložení změníte a dlaždice ztratíte</string>
@@ -596,8 +598,8 @@
     <string name="signal_weak">Slabý</string>
     <string name="signal_no_permission">Klepnutím povolíte</string>
     <string name="signal_permission_title">K následující otázce</string>
-    <string name="signal_permission_body">Indikátor signálu potřebuje znát stav telefonu. Android toto oprávnění nazývá „volat a spravovat telefonní hovory“. HomeTiles volat nemůže, protože k tomu nemá oprávnění.</string>
-    <string name="signal_permission_body_may_call">Indikátor signálu potřebuje znát stav telefonu. Android toto oprávnění nazývá „volat a spravovat telefonní hovory“. Nic se nevytočí samo: HomeTiles volá jen na základě vašeho klepnutí.</string>
+    <string name="signal_permission_body">Indikátor signálu potřebuje stav telefonu. Android toto oprávnění nazývá „volat a spravovat telefonní hovory“. HomeTiles volat nemůže, nemá k tomu oprávnění.</string>
+    <string name="signal_permission_body_may_call">Indikátor signálu potřebuje stav telefonu. Android oprávnění nazývá „volat a spravovat telefonní hovory“. Nic se nevytočí samo, HomeTiles volá jen po klepnutí.</string>
     <string name="signal_permission_ask">Zeptat se nyní</string>
     <string name="signal_permission_no">Teď ne</string>
     <string name="toggle_mobile_data">Mobilní data</string>
@@ -675,23 +677,33 @@
     <string name="editor_long_press_hint">Klepnutí bude nadále dělat to co nyní</string>
     <plurals name="reset_screens">
         <item quantity="one">%d obrazovka</item>
-        <item quantity="other">Obrazovek: %d</item>
+        <item quantity="few">%d obrazovky</item>
+        <item quantity="many">%d obrazovky</item>
+        <item quantity="other">%d obrazovek</item>
     </plurals>
     <plurals name="reset_tiles">
         <item quantity="one">%d dlaždice</item>
-        <item quantity="other">Dlaždic: %d</item>
+        <item quantity="few">%d dlaždice</item>
+        <item quantity="many">%d dlaždice</item>
+        <item quantity="other">%d dlaždic</item>
     </plurals>
     <plurals name="reset_folders">
         <item quantity="one">%d složka</item>
-        <item quantity="other">Složek: %d</item>
+        <item quantity="few">%d složky</item>
+        <item quantity="many">%d složky</item>
+        <item quantity="other">%d složek</item>
     </plurals>
     <plurals name="screen_columns_n">
         <item quantity="one">%d sloupec</item>
-        <item quantity="other">Sloupců: %d</item>
+        <item quantity="few">%d sloupce</item>
+        <item quantity="many">%d sloupce</item>
+        <item quantity="other">%d sloupců</item>
     </plurals>
     <plurals name="screen_rows_n">
         <item quantity="one">%d řádek</item>
-        <item quantity="other">Řádků: %d</item>
+        <item quantity="few">%d řádky</item>
+        <item quantity="many">%d řádku</item>
+        <item quantity="other">%d řádků</item>
     </plurals>
     <string name="diag_number_format">Formát telefonních čísel</string>
     <string name="diag_number_plain">Běžné trojice číslic</string>
@@ -702,9 +714,9 @@
     <string name="diag_battery_saving_on">Pro HomeTiles je zapnutá. Krátké intervaly připomenutí se mohou zpozdit.</string>
     <string name="diag_battery_saving_off">Pro HomeTiles je vypnutá</string>
     <string name="sms_no_mms">Obrázkové a skupinové zprávy (MMS) vyžadují přístup k síti, který HomeTiles nemá. Stále je může otevřít systémová aplikace pro zprávy.</string>
-    <string name="sms_no_mms_default">Obrázkové a skupinové zprávy (MMS) vyžadují přístup k síti, který HomeTiles nemá. Dokud je HomeTiles vaší aplikací pro zprávy, nemůže je stáhnout žádná jiná aplikace.</string>
+    <string name="sms_no_mms_default">Obrázkové a skupinové zprávy (MMS) potřebují síť, ke které HomeTiles nemá přístup. Dokud je HomeTiles aplikací pro zprávy, nestáhne je ani jiná aplikace.</string>
     <string name="mms_arrived_title">Obrázková zpráva</string>
-    <string name="mms_arrived_body">HomeTiles nemůže stáhnout obrázkové ani skupinové zprávy. Dokud je vaší aplikací pro zprávy, nemůže je stáhnout ani jiná aplikace. Pro tyto zprávy předejte roli zpět v nastavení.</string>
+    <string name="mms_arrived_body">HomeTiles nestáhne obrázkové ani skupinové zprávy a dokud je aplikací pro zprávy, nestáhne je ani jiná. Pro tyto zprávy vraťte roli v nastavení.</string>
     <string name="screens_add_jump">Umístit dlaždici vedoucí na „%1$s“ na úvodní obrazovku</string>
     <string name="screens_add_jump_full">Úvodní obrazovka je plná. Nejprve na ní uvolněte dlaždici; poté se tato nabídka zobrazí znovu.</string>
     <string name="sos_call_now">Volat %1$s</string>
@@ -713,4 +725,12 @@
     <string name="incall_reply_busy">Teď nemohu mluvit.</string>
     <string name="incall_reply_later">Zavolám vám později.</string>
     <string name="incall_reply_who">Kdo volá, prosím?</string>
+    <string name="appearance_keep_nav_on">Dolní lišta zůstává</string>
+    <string name="appearance_keep_nav_off">Ponechat dolní lištu</string>
+    <string name="appearance_keep_nav_hint">Zmizí jen horní lišta. Pro navigační lištu jiné aplikace, která překrývá spodní dlaždice.</string>
+    <string name="contacts_keypad">Číselník</string>
+    <string name="editor_pick_note">Zobrazit text</string>
+    <string name="note_example">Moje číslo:\n+44 7700 900123</string>
+    <string name="note_hint">Klepnutí na tuto dlaždici nic neudělá, takže omylem stisknout ji nevadí.</string>
+    <string name="note_needs_text">Nejdřív napište text</string>
 </resources>

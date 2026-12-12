@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a11y_pin_digits">
+        <item quantity="one">Zadána jedna číslice</item>
+        <item quantity="few">Zadány %1$d číslice</item>
+        <item quantity="many">Zadáno %1$d číslice</item>
+        <item quantity="other">Zadáno %1$d číslic</item>
+    </plurals>
+</resources>

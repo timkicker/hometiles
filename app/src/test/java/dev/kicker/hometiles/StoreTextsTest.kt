@@ -42,6 +42,8 @@ class StoreTextsTest {
         "es" -> "es-ES"
         "it" -> "it-IT"
         "ru" -> "ru-RU"
+        "tr" -> "tr-TR"
+        "cs" -> "cs-CZ"
         else -> throw AssertionError(
             "the language \"$code\" stands in the build, but nothing here says what its " +
                 "directory under fastlane is called. f-droid wants language and country.",
@@ -70,7 +72,7 @@ class StoreTextsTest {
         )
         assertEquals(
             "the store's languages are not the build's.",
-            listOf("en-US", "de-DE", "fr-FR", "es-ES", "it-IT", "ru-RU").sorted(),
+            listOf("en-US", "de-DE", "fr-FR", "es-ES", "it-IT", "ru-RU", "tr-TR", "cs-CZ").sorted(),
             languages.sorted(),
         )
     }
