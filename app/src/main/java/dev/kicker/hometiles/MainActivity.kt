@@ -885,13 +885,23 @@ class MainActivity : HomeTilesActivity() {
                 ContactMode.SMS -> Intents.sms(this, action.number)
                 // not ACTION_DIAL: that passed the question to the system, which asks
                 // something else entirely, namely which app takes over dialling.
-                ContactMode.ASK -> contactChoice.value = action
+                ContactMode.ASK -> {
+                    // the tile keeps only the number, so its kind is looked up at the tap.
+                    // without this the question offered a message to a landline although
+                    // the contact page had long stopped doing so (issue #22, 05.12.2026).
+                    contactTakesTexts.value =
+                        !ConfigStore.get(this).current.contacts.messagesToMobileOnly ||
+                        NumberKind.takesTexts(CallerName.type(this, action.number))
+                    contactChoice.value = action
+                }
             }
 
             is ButtonAction.GoToScreen -> switchScreen(action.screenId)
             // a folder does not change the screen, it lies over it, so a state of its own.
             is ButtonAction.Folder -> openFolder.value = action.screenId
             is ButtonAction.Link -> Intents.openLink(this, action.url)
+            // nothing, on purpose (issue #33).
+            is ButtonAction.Note -> Unit
 
             is ButtonAction.Action -> when (action.builtin) {
                 Builtin.DIALER -> startActivity(Intent(this, DialerActivity::class.java).ownTask())

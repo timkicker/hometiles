@@ -134,7 +134,7 @@ class EditorDoneTest {
             .toList()
 
     /** here one sets something and must be able to say one is done. */
-    private val withDone = setOf("MENU", "RESIZE", "EDIT_NUMBER", "EDIT_LINK")
+    private val withDone = setOf("MENU", "RESIZE", "EDIT_NUMBER", "EDIT_LINK", "EDIT_NOTE")
 
     /** here one picks; every row is already an answer. */
     private val onlyAnswers = setOf(

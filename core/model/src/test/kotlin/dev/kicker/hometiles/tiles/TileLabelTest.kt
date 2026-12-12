@@ -89,6 +89,11 @@ class TileLabelTest {
     }
 
     @Test
+    fun `a note is read out as its text`() {
+        assertEquals("My number:\n+44 7700 900123", label(Button(action = ButtonAction.Note("My number:\n+44 7700 900123"))))
+    }
+
+    @Test
     fun `an empty tile says that it is empty`() {
         assertEquals("Empty", label(Button()))
     }
@@ -112,6 +117,7 @@ class TileLabelTest {
             ButtonAction.GoToScreen("more"),
             ButtonAction.Folder("more"),
             ButtonAction.Link("orf.at"),
+            ButtonAction.Note("My number"),
         )
         val without = all.filter { label(Button(action = it)).isBlank() }
         assertEquals(emptyList<ButtonAction>(), without)

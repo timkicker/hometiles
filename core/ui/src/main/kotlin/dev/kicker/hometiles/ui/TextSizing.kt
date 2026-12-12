@@ -119,3 +119,32 @@ internal fun largestFitting(desiredDp: Float, minDp: Float, fits: (Float) -> Boo
     }
     return low.toFloat().coerceAtLeast(minDp)
 }
+
+/** the largest size up to [desiredDp] at which [text] fits the box, lines wrapped. */
+@Composable
+fun fittedBlockDp(
+    text: String,
+    style: TextStyle,
+    desiredDp: Float,
+    maxWidth: Dp,
+    maxHeight: Dp,
+    minDp: Float = 10f,
+): Float {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(text, style, desiredDp, maxWidth, maxHeight, minDp) {
+        val width = with(density) { maxWidth.toPx() }.toInt().coerceAtLeast(1)
+        val height = with(density) { maxHeight.toPx() }.toInt().coerceAtLeast(1)
+        val word = longestWord(text)
+        largestFitting(desiredDp, minDp) { size ->
+            val sized = style.copy(fontSize = with(density) { size.dp.toSp() })
+            // the longest word alone as well: wrapped inside a word reads as two words.
+            !measurer.measure(
+                text = text,
+                style = sized,
+                constraints = Constraints(maxWidth = width, maxHeight = height),
+            ).hasVisualOverflow &&
+                measurer.measure(text = word, style = sized, maxLines = 1, softWrap = false).size.width <= width
+        }
+    }
+}

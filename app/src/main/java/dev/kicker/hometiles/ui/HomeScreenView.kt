@@ -578,6 +578,18 @@ private fun TileFor(
             onLongClick = onLongClick,
         )
 
+        is ButtonAction.Note -> BigTile(
+            label = button.label ?: action.text,
+            background = color,
+            cellHeight = cellHeight,
+            cellWidth = cellWidth,
+            content = { NoteContent(action.text) },
+            contentDescription = action.text,
+            modifier = modifier,
+            onClick = onClick,
+            onLongClick = onLongClick,
+        )
+
         ButtonAction.None -> EmptyTile(
             appearance = appearance,
             cellWidth = cellWidth,

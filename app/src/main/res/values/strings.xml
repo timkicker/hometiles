@@ -614,6 +614,10 @@
     <string name="favourites_none">No favourites yet. Open a contact and tap the star.</string>
     <string name="favourites_show_all">Show all contacts</string>
     <string name="editor_pick_link">Choose a web page</string>
+    <string name="editor_pick_note">Show a text</string>
+    <string name="note_example">My number:\n+44 7700 900123</string>
+    <string name="note_hint">A tap on this tile does nothing, so pressing it by accident is harmless.</string>
+    <string name="note_needs_text">Type a text first</string>
     <string name="editor_pick_icon">Choose a symbol</string>
     <string name="editor_pick_icon_off">Symbols are switched off right now. Your choice applies once they are back on.</string>
     <string name="icon_automatic">Automatic</string>

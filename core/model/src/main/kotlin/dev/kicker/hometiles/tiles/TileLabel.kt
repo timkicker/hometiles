@@ -41,6 +41,7 @@ object TileLabel {
             is ButtonAction.GoToScreen -> screenName(action.screenId) ?: words.nextScreen
             is ButtonAction.Folder -> screenName(action.screenId) ?: words.folder
             is ButtonAction.Link -> LinkTarget.labelFor(action.url)
+            is ButtonAction.Note -> action.text
             ButtonAction.None -> words.emptyTile
         }
     }

@@ -50,6 +50,14 @@ class ConfigSerializationTest {
     }
 
     @Test
+    fun `a note tile keeps its lines`() {
+        val note = Button(ButtonAction.Note("Anna Muster\n+44 7700 900123"))
+        val text = json.encodeToString(Button.serializer(), note)
+        assertTrue("\"note\"" in text)
+        assertEquals(note, json.decodeFromString<Button>(text))
+    }
+
+    @Test
     fun `unknown fields are ignored instead of failing`() {
         val withExtra = """
             {

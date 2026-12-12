@@ -85,6 +85,14 @@ sealed interface ButtonAction {
     @Serializable
     @SerialName("builtin")
     data class Action(val builtin: Builtin) : ButtonAction
+
+    /**
+     * a few lines of text and nothing behind them, such as the owner's own number (issue #33).
+     * a tap does nothing on purpose, so pressing it by accident is harmless.
+     */
+    @Serializable
+    @SerialName("note")
+    data class Note(val text: String) : ButtonAction
 }
 
 @Serializable
