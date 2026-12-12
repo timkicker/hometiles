@@ -92,6 +92,14 @@ jobs:
       - name: Debug build
         run: ./gradlew assembleDebug
 
+      - name: Keep the installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hometiles-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Release build (unsigned)
         run: ./gradlew assembleRelease
 

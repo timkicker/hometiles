@@ -1,0 +1,18 @@
+HomeTiles to ekran główny z dużymi, czytelnie podpisanymi kafelkami. Zawiera też aplikację do dzwonienia i obsługę wiadomości. Sprawdza się na małych ekranach i ułatwia korzystanie z telefonu osobom, którym trudno precyzyjnie dotykać ekranu lub czytać mały tekst.
+
+Na kafelku możesz umieścić aplikację, kontakt, skrót, widżet, funkcję taką jak latarka lub Wi-Fi albo przejście do innego ekranu. Samodzielnie ustawisz układ, rozmiary kafelków, kolory i podpisy.
+
+Funkcje:
+
+• Ekran główny z dużymi kafelkami i opcjonalnym paskiem z godziną, datą i poziomem baterii.
+• Klawiatura telefonu, szybkie wybieranie pod klawiszami od 2 do 9, grupowanie historii połączeń i własny ekran rozmowy. Możesz ustawić HomeTiles jako domyślną aplikację Telefon.
+• Lista rozmów, czytanie i pisanie wiadomości.
+• Wyszukiwanie kontaktów, sortowanie według imienia lub nazwiska i lista ulubionych.
+• Kafelek SOS z odliczaniem i możliwością wysłania wiadomości alarmowej z lokalizacją do wybranych osób.
+• Ułatwienia czytania. Przytrzymaj kafelek, aby usłyszeć jego nazwę lub zobaczyć ją w powiększeniu. Długie listy możesz przewijać przyciskami.
+• Kopia zapasowa ustawień do zapisania w pliku i przywrócenia na nowym telefonie.
+• Zapasowy ekran z telefonem, kontaktami i ustawieniami na wypadek błędu uruchamiania.
+
+Bez konta, reklam, śledzenia i uprawnień dostępu do Internetu.
+
+HomeTiles jest bezpłatną alternatywą dla BIG Launcher.

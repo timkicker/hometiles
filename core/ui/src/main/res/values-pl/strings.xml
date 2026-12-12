@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Die Texte des Design-Systems. Sie liegen hier und nicht in :app, weil der Quelltext, der
+  sie nennt, hier liegt: eine Ressource, die woanders wohnt als ihr Aufrufer, faellt beim
+  naechsten Umzug lautlos weg.
+-->
+<resources>
+    <string name="intent_no_app">Żadna aplikacja na tym telefonie nie może tego zrobić</string>
+    <string name="intent_no_permission">HomeTiles nie ma uprawnień do tej czynności</string>
+    <string name="keypad_backspace">Usuń ostatnią cyfrę</string>
+    <string name="search_clear">Wyczyść wyszukiwanie</string>
+    <string name="permission_allow">Zezwól na dostęp</string>
+    <string name="permission_blocked">Android nie pyta już o dostęp. Nadal możesz go przyznać w ustawieniach systemu.</string>
+    <string name="permission_open_settings">Otwórz ustawienia systemu</string>
+    <string name="scroll_down">Strona w dół</string>
+    <string name="scroll_up">Strona w górę</string>
+
+    <!--
+      Die Namen der mitgelieferten Icons und ihre Gruppen. Am 04.09.2026 aus :app
+      hierher gezogen, zusammen mit IconCatalogue: der Katalog ist Teil des
+      Design-Systems, und eine Ressource gehoert dorthin, wo ihr Aufrufer wohnt.
+    -->
+    <string name="icon_accessalarm">Alarm</string>
+    <string name="icon_acunit">Śnieg</string>
+    <string name="icon_air">Wiatr</string>
+    <string name="icon_apartment">Budynek</string>
+    <string name="icon_apps">Aplikacje</string>
+    <string name="icon_batteryfull">Bateria</string>
+    <string name="icon_book">Książka</string>
+    <string name="icon_calendarmonth">Kalendarz</string>
+    <string name="icon_call">Telefon</string>
+    <string name="icon_chat">Czat</string>
+    <string name="icon_childcare">Dziecko</string>
+    <string name="icon_church">Kościół</string>
+    <string name="icon_cloud">Chmura</string>
+    <string name="icon_directionsbus">Autobus</string>
+    <string name="icon_directionscar">Samochód</string>
+    <string name="icon_elderly">Laska</string>
+    <string name="icon_email">E-mail</string>
+    <string name="icon_emergency">Pomoc</string>
+    <string name="icon_favorite">Serce</string>
+    <string name="icon_group">Grupa</string>
+    <string name="icon_headphones">Słuchawki</string>
+    <string name="icon_history">Historia</string>
+    <string name="icon_home">Dom</string>
+    <string name="icon_key">Klucz</string>
+    <string name="icon_localhospital">Szpital</string>
+    <string name="icon_localpharmacy">Apteka</string>
+    <string name="icon_localtaxi">Taksówka</string>
+    <string name="icon_locationon">Miejsce</string>
+    <string name="icon_lock">Kłódka</string>
+    <string name="icon_map">Mapa</string>
+    <string name="icon_medicalservices">Lekarz</string>
+    <string name="icon_medication">Tabletki</string>
+    <string name="icon_message">Wiadomość</string>
+    <string name="icon_monitorheart">Puls</string>
+    <string name="icon_movie">Film</string>
+    <string name="icon_musicnote">Muzyka</string>
+    <string name="icon_newspaper">Gazeta</string>
+    <string name="icon_person">Osoba</string>
+    <string name="icon_photo">Zdjęcie</string>
+    <string name="icon_photocamera">Aparat</string>
+    <string name="icon_powersettingsnew">Zasilanie</string>
+    <string name="icon_radio">Radio</string>
+    <string name="icon_restaurant">Jedzenie</string>
+    <string name="icon_schedule">Zegar</string>
+    <string name="icon_settings">Ustawienia</string>
+    <string name="icons_group_communication">Komunikacja</string>
+    <string name="icons_group_everyday">Codzienność</string>
+    <string name="icons_group_health">Zdrowie</string>
+    <string name="icons_group_media">Muzyka i obrazy</string>
+    <string name="icons_group_people">Ludzie</string>
+    <string name="icons_group_places">Miejsca</string>
+    <string name="icons_group_system">Telefon</string>
+    <string name="icons_group_time">Czas</string>
+    <string name="icons_group_weather">Pogoda</string>
+    <string name="icon_shoppingcart">Zakupy</string>
+    <string name="icon_star">Gwiazdka</string>
+    <string name="icon_store">Sklep</string>
+    <string name="icon_thunderstorm">Burza</string>
+    <string name="icon_timer">Minutnik</string>
+    <string name="icon_today">Dzisiaj</string>
+    <string name="icon_umbrella">Parasol</string>
+    <string name="icon_videocam">Połączenie wideo</string>
+    <string name="icon_voicemail">Poczta głosowa</string>
+    <string name="icon_wbsunny">Słońce</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="a11y_chosen">Wybrano: %1$s</string>
+    <string name="a11y_on">Włączone: %1$s</string>
+    <string name="a11y_off">Wyłączone: %1$s</string>
+    <string name="a11y_state">%1$s, %2$s</string>
+    <string name="a11y_pin_empty">Nie wpisano jeszcze żadnej cyfry</string>
+</resources>

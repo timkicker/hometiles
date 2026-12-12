@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="sos_numbers_saved_n">
+        <item quantity="one">Zapisano %1$d numer.</item>
+        <item quantity="few">Zapisano %1$d numery.</item>
+        <item quantity="many">Zapisano %1$d numerów.</item>
+        <item quantity="other">Zapisano %1$d numerów.</item>
+    </plurals>
+    <plurals name="sos_counting_plural">
+        <item quantity="one">Wysyłanie do jednego kontaktu za</item>
+        <item quantity="few">Wysyłanie do %1$d kontaktów za</item>
+        <item quantity="many">Wysyłanie do %1$d kontaktów za</item>
+        <item quantity="other">Wysyłanie do %1$d kontaktów za</item>
+    </plurals>
+    <plurals name="sos_sent_location_plural">
+        <item quantity="one">Wysłano do jednego kontaktu wraz z Twoją lokalizacją.</item>
+        <item quantity="few">Wysłano do %1$d kontaktów wraz z Twoją lokalizacją.</item>
+        <item quantity="many">Wysłano do %1$d kontaktów wraz z Twoją lokalizacją.</item>
+        <item quantity="other">Wysłano do %1$d kontaktów wraz z Twoją lokalizacją.</item>
+    </plurals>
+    <plurals name="sos_sent_plain_plural">
+        <item quantity="one">Wysłano do jednego kontaktu. Lokalizacja była niedostępna.</item>
+        <item quantity="few">Wysłano do %1$d kontaktów. Lokalizacja była niedostępna.</item>
+        <item quantity="many">Wysłano do %1$d kontaktów. Lokalizacja była niedostępna.</item>
+        <item quantity="other">Wysłano do %1$d kontaktów. Lokalizacja była niedostępna.</item>
+    </plurals>
+    <plurals name="screen_grid_loses">
+        <item quantity="one">Zniknie %1$d kafelek</item>
+        <item quantity="few">Znikną %1$d kafelki</item>
+        <item quantity="many">Zniknie %1$d kafelków</item>
+        <item quantity="other">Zniknie %1$d kafelków</item>
+    </plurals>
+    <plurals name="screens_unreachable">
+        <item quantity="one">Żaden kafelek nie prowadzi do ekranu „%1$s”. Dodaj gdzieś kafelek „Przejdź do ekranu”, aby móc go ponownie otworzyć.</item>
+        <item quantity="few">Do tych ekranów nie prowadzi żaden kafelek: %1$s. Dodaj gdzieś kafelek „Przejdź do ekranu”, aby móc je ponownie otworzyć.</item>
+        <item quantity="many">Do tych ekranów nie prowadzi żaden kafelek: %1$s. Dodaj gdzieś kafelek „Przejdź do ekranu”, aby móc je ponownie otworzyć.</item>
+        <item quantity="other">Do tych ekranów nie prowadzi żaden kafelek: %1$s. Dodaj gdzieś kafelek „Przejdź do ekranu”, aby móc je ponownie otworzyć.</item>
+    </plurals>
+    <plurals name="search_matches">
+        <item quantity="one">%1$d wynik. Otworzysz go klawiszem z lupą.</item>
+        <item quantity="few">%1$d wyniki</item>
+        <item quantity="many">%1$d wyników</item>
+        <item quantity="other">%1$d wyników</item>
+    </plurals>
+    <plurals name="folder_delete_body">
+        <item quantity="one">Wraz z folderem zniknie %1$d kafelek. Tej czynności nie można cofnąć.</item>
+        <item quantity="few">Wraz z folderem znikną %1$d kafelki. Tej czynności nie można cofnąć.</item>
+        <item quantity="many">Wraz z folderem zniknie %1$d kafelków. Tej czynności nie można cofnąć.</item>
+        <item quantity="other">Wraz z folderem zniknie %1$d kafelków. Tej czynności nie można cofnąć.</item>
+    </plurals>
+    <plurals name="move_target_folder">
+        <item quantity="one">Folder, %1$d wolne pole</item>
+        <item quantity="few">Folder, %1$d wolne pola</item>
+        <item quantity="many">Folder, %1$d wolnych pól</item>
+        <item quantity="other">Folder, %1$d wolnych pól</item>
+    </plurals>
+    <plurals name="move_target_screen">
+        <item quantity="one">Ekran, %1$d wolne pole</item>
+        <item quantity="few">Ekran, %1$d wolne pola</item>
+        <item quantity="many">Ekran, %1$d wolnych pól</item>
+        <item quantity="other">Ekran, %1$d wolnych pól</item>
+    </plurals>
+    <plurals name="apps_recent_count_value">
+        <item quantity="one">%1$d aplikacja</item>
+        <item quantity="few">%1$d aplikacje</item>
+        <item quantity="many">%1$d aplikacji</item>
+        <item quantity="other">%1$d aplikacji</item>
+    </plurals>
+    <!-- "Deleted 1 entries" was what stood there before, in the case that happens most:
+         one entry, held down, gone. -->
+    <plurals name="calllog_deleted">
+        <item quantity="one">Usunięto jeden wpis.</item>
+        <item quantity="few">Usunięto %1$d wpisy.</item>
+        <item quantity="many">Usunięto %1$d wpisów.</item>
+        <item quantity="other">Usunięto %1$d wpisów.</item>
+    </plurals>
+    <plurals name="security_applock_would_allow">
+        <item quantity="one">Jedna aplikacja pozostałaby dostępna bez PIN-u</item>
+        <item quantity="few">%1$d aplikacje pozostałyby dostępne bez PIN-u</item>
+        <item quantity="many">%1$d aplikacji pozostałoby dostępnych bez PIN-u</item>
+        <item quantity="other">%1$d aplikacji pozostałoby dostępnych bez PIN-u</item>
+    </plurals>
+    <plurals name="security_applock_allowed">
+        <item quantity="one">Jedna aplikacja otwiera się bez PIN-u</item>
+        <item quantity="few">%1$d aplikacje otwierają się bez PIN-u</item>
+        <item quantity="many">%1$d aplikacji otwiera się bez PIN-u</item>
+        <item quantity="other">%1$d aplikacji otwiera się bez PIN-u</item>
+    </plurals>
+    <plurals name="screen_delete_tiles">
+        <item quantity="one">Zniknie też jeden kafelek.</item>
+        <item quantity="few">Znikną też %1$d kafelki.</item>
+        <item quantity="many">Zniknie też %1$d kafelków.</item>
+        <item quantity="other">Zniknie też %1$d kafelków.</item>
+    </plurals>
+    <plurals name="screen_delete_folders">
+        <item quantity="one">Zniknie też jeden folder z całą zawartością.</item>
+        <item quantity="few">Znikną też %1$d foldery z całą zawartością.</item>
+        <item quantity="many">Zniknie też %1$d folderów z całą zawartością.</item>
+        <item quantity="other">Zniknie też %1$d folderów z całą zawartością.</item>
+    </plurals>
+    <plurals name="sms_parts">
+        <item quantity="one">Koszt jednego SMS-a</item>
+        <item quantity="few">Koszt %1$d SMS-ów</item>
+        <item quantity="many">Koszt %1$d SMS-ów</item>
+        <item quantity="other">Koszt %1$d SMS-ów</item>
+    </plurals>
+    <plurals name="sos_message_parts">
+        <item quantity="one">Z lokalizacją kosztuje najwyżej tyle, co jeden SMS</item>
+        <item quantity="few">Z lokalizacją kosztuje najwyżej tyle, co %1$d SMS-y</item>
+        <item quantity="many">Z lokalizacją kosztuje najwyżej tyle, co %1$d SMS-ów</item>
+        <item quantity="other">Z lokalizacją kosztuje najwyżej tyle, co %1$d SMS-ów</item>
+    </plurals>
+    <plurals name="sos_countdown_seconds">
+        <item quantity="one">jedną sekundę</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekund</item>
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
+    <plurals name="screen_copy_done">
+        <item quantity="one">Ekran „%1$s” jest gotowy i ma jeden kafelek. Prowadzi do niego kafelek na tym ekranie.</item>
+        <item quantity="few">Ekran „%1$s” jest gotowy i ma %2$d kafelki. Prowadzi do niego kafelek na tym ekranie.</item>
+        <item quantity="many">Ekran „%1$s” jest gotowy i ma %2$d kafelków. Prowadzi do niego kafelek na tym ekranie.</item>
+        <item quantity="other">Ekran „%1$s” jest gotowy i ma %2$d kafelków. Prowadzi do niego kafelek na tym ekranie.</item>
+    </plurals>
+    <plurals name="screen_copy_done_partial">
+        <item quantity="one">Ekran „%1$s” jest gotowy i ma jeden kafelek. Liczba pól pozostawionych pustych: %3$d. Widżety i foldery pozostają w jednym miejscu.</item>
+        <item quantity="few">Ekran „%1$s” jest gotowy i ma %2$d kafelki. Liczba pól pozostawionych pustych: %3$d. Widżety i foldery pozostają w jednym miejscu.</item>
+        <item quantity="many">Ekran „%1$s” jest gotowy i ma %2$d kafelków. Liczba pól pozostawionych pustych: %3$d. Widżety i foldery pozostają w jednym miejscu.</item>
+        <item quantity="other">Ekran „%1$s” jest gotowy i ma %2$d kafelków. Liczba pól pozostawionych pustych: %3$d. Widżety i foldery pozostają w jednym miejscu.</item>
+    </plurals>
+    <plurals name="a11y_new_calls">
+        <item quantity="one">Jedno nowe</item>
+        <item quantity="few">%1$d nowe</item>
+        <item quantity="many">%1$d nowych</item>
+        <item quantity="other">%1$d nowych</item>
+    </plurals>
+    <plurals name="a11y_unread">
+        <item quantity="one">Jedna nieprzeczytana</item>
+        <item quantity="few">%1$d nieprzeczytane</item>
+        <item quantity="many">%1$d nieprzeczytanych</item>
+        <item quantity="other">%1$d nieprzeczytanych</item>
+    </plurals>
+    <plurals name="sos_location_age_minutes">
+        <item quantity="one">Położenie sprzed minuty</item>
+        <item quantity="few">Położenie sprzed %1$d minut</item>
+        <item quantity="many">Położenie sprzed %1$d minut</item>
+        <item quantity="other">Położenie sprzed %1$d minut</item>
+    </plurals>
+    <plurals name="sos_location_age_hours">
+        <item quantity="one">Położenie sprzed godziny</item>
+        <item quantity="few">Położenie sprzed %1$d godzin</item>
+        <item quantity="many">Położenie sprzed %1$d godzin</item>
+        <item quantity="other">Położenie sprzed %1$d godzin</item>
+    </plurals>
+    <plurals name="a11y_badge">
+        <item quantity="one">Jedno nowe powiadomienie</item>
+        <item quantity="few">%1$d nowe powiadomienia</item>
+        <item quantity="many">%1$d nowych powiadomień</item>
+        <item quantity="other">%1$d nowych powiadomień</item>
+    </plurals>
+    <plurals name="sms_repeat_minutes">
+        <item quantity="one">Co minutę aż do odczytania</item>
+        <item quantity="few">Co %1$d minuty aż do odczytania</item>
+        <item quantity="many">Co %1$d minut aż do odczytania</item>
+        <item quantity="other">Co %1$d minut aż do odczytania</item>
+    </plurals>
+    <plurals name="apps_hidden_count">
+        <item quantity="one">Jedna ukryta aplikacja</item>
+        <item quantity="few">%1$d ukryte aplikacje</item>
+        <item quantity="many">%1$d ukrytych aplikacji</item>
+        <item quantity="other">%1$d ukrytych aplikacji</item>
+    </plurals>
+    <plurals name="apps_hidden_match">
+        <item quantity="one">Pasuje jedna ukryta aplikacja</item>
+        <item quantity="few">Pasują %1$d ukryte aplikacje</item>
+        <item quantity="many">Pasuje %1$d ukrytych aplikacji</item>
+        <item quantity="other">Pasuje %1$d ukrytych aplikacji</item>
+    </plurals>
+</resources>
