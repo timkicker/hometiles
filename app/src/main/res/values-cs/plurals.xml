@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="sos_numbers_saved_n">
+        <item quantity="one">Uloženo %1$d číslo.</item>
+        <item quantity="other">Uložených čísel: %1$d.</item>
+    </plurals>
+    <plurals name="sos_counting_plural">
+        <item quantity="one">Odeslání jednomu kontaktu za</item>
+        <item quantity="other">Odeslání kontaktům (%1$d) za</item>
+    </plurals>
+    <plurals name="sos_sent_location_plural">
+        <item quantity="one">Odesláno jednomu kontaktu včetně vaší polohy.</item>
+        <item quantity="other">Odesláno (%1$d) kontaktům včetně vaší polohy.</item>
+    </plurals>
+    <plurals name="sos_sent_plain_plural">
+        <item quantity="one">Odesláno jednomu kontaktu. Poloha nebyla dostupná.</item>
+        <item quantity="other">Odesláno (%1$d) kontaktům. Poloha nebyla dostupná.</item>
+    </plurals>
+    <plurals name="screen_grid_loses">
+        <item quantity="one">%1$d dlaždice by se ztratila</item>
+        <item quantity="other">Ztracených dlaždic: %1$d</item>
+    </plurals>
+    <plurals name="screens_unreachable">
+        <item quantity="one">Na „%1$s“ nevede žádná dlaždice. Umístěte někam dlaždici „Přejít na obrazovku“, jinak tuto obrazovku znovu nenajdete.</item>
+        <item quantity="other">Na tyto obrazovky nevede žádná dlaždice: %1$s. Umístěte někam dlaždici „Přejít na obrazovku“, jinak je znovu nenajdete.</item>
+    </plurals>
+    <plurals name="search_matches">
+        <item quantity="one">%1$d shoda, otevřete ji tlačítkem lupy</item>
+        <item quantity="other">Počet shod: %1$d</item>
+    </plurals>
+    <plurals name="folder_delete_body">
+        <item quantity="one">Spolu se složkou se odstraní %1$d dlaždice. Tuto akci nelze vrátit zpět.</item>
+        <item quantity="other">Spolu se složkou se odstraní dlaždice (%1$d). Tuto akci nelze vrátit zpět.</item>
+    </plurals>
+    <plurals name="move_target_folder">
+        <item quantity="one">Složka, %1$d volné místo</item>
+        <item quantity="other">Složka, volných míst: %1$d</item>
+    </plurals>
+    <plurals name="move_target_screen">
+        <item quantity="one">Obrazovka, %1$d volné místo</item>
+        <item quantity="other">Obrazovka, volných míst: %1$d</item>
+    </plurals>
+    <plurals name="apps_recent_count_value">
+        <item quantity="one">%1$d aplikace</item>
+        <item quantity="other">Aplikací: %1$d</item>
+    </plurals>
+    <!-- "Deleted 1 entries" was what stood there before, in the case that happens most:
+         one entry, held down, gone. -->
+    <plurals name="calllog_deleted">
+        <item quantity="one">Jeden záznam odstraněn.</item>
+        <item quantity="other">Odstraněných záznamů: %1$d.</item>
+    </plurals>
+    <plurals name="security_applock_would_allow">
+        <item quantity="one">Jedna aplikace by zůstala přístupná bez PINu</item>
+        <item quantity="other">Aplikací přístupných bez PINu by bylo: %1$d</item>
+    </plurals>
+    <plurals name="security_applock_allowed">
+        <item quantity="one">Jedna aplikace se otevírá bez PINu</item>
+        <item quantity="other">Aplikací otevíraných bez PINu: %1$d</item>
+    </plurals>
+    <plurals name="screen_delete_tiles">
+        <item quantity="one">Spolu s ní se odstraní jedna dlaždice.</item>
+        <item quantity="other">Spolu s ní se odstraní dlaždice (%1$d).</item>
+    </plurals>
+    <plurals name="screen_delete_folders">
+        <item quantity="one">A také jedna složka se vším, co obsahuje.</item>
+        <item quantity="other">A také složky (%1$d) se vším, co obsahují.</item>
+    </plurals>
+    <plurals name="sms_parts">
+        <item quantity="one">Cena jedné SMS</item>
+        <item quantity="other">Počet zpoplatněných SMS: %1$d</item>
+    </plurals>
+    <plurals name="sos_message_parts">
+        <item quantity="one">S polohou to bude stát nejvýše jednu SMS</item>
+        <item quantity="other">S polohou bude počet zpoplatněných SMS nejvýše: %1$d</item>
+    </plurals>
+    <plurals name="sos_countdown_seconds">
+        <item quantity="one">jedna sekunda</item>
+        <item quantity="other">sekund: %1$d</item>
+    </plurals>
+    <plurals name="screen_copy_done">
+        <item quantity="one">„%1$s“ je připravena s jednou dlaždicí. Dlaždice, která na ni vede, je na této obrazovce.</item>
+        <item quantity="other">„%1$s“ je připravena. Počet dlaždic: %2$d. Dlaždice, která na ni vede, je na této obrazovce.</item>
+    </plurals>
+    <plurals name="screen_copy_done_partial">
+        <item quantity="one">„%1$s“ je připravena s jednou dlaždicí. Některá pole (%3$d) zůstala prázdná: widgety a složky mohou být jen na jednom místě.</item>
+        <item quantity="other">„%1$s“ je připravena. Počet dlaždic: %2$d. Některá pole (%3$d) zůstala prázdná: widgety a složky mohou být jen na jednom místě.</item>
+    </plurals>
+    <plurals name="a11y_new_calls">
+        <item quantity="one">Jeden je nový</item>
+        <item quantity="other">Nových: %1$d</item>
+    </plurals>
+    <plurals name="a11y_unread">
+        <item quantity="one">Jeden je nepřečtený</item>
+        <item quantity="other">Nepřečtených: %1$d</item>
+    </plurals>
+    <plurals name="sos_location_age_minutes">
+        <item quantity="one">Poloha před jednou minutou</item>
+        <item quantity="other">Poloha před %1$d minutami</item>
+    </plurals>
+    <plurals name="sos_location_age_hours">
+        <item quantity="one">Poloha před jednou hodinou</item>
+        <item quantity="other">Poloha před %1$d hodinami</item>
+    </plurals>
+    <plurals name="a11y_badge">
+        <item quantity="one">Jedno nové oznámení</item>
+        <item quantity="other">Nových oznámení: %1$d</item>
+    </plurals>
+    <plurals name="sms_repeat_minutes">
+        <item quantity="one">Každou minutu, dokud nebude přečtena</item>
+        <item quantity="other">Každých %1$d minut, dokud nebude přečtena</item>
+    </plurals>
+    <plurals name="apps_hidden_count">
+        <item quantity="one">Jedna skrytá aplikace</item>
+        <item quantity="other">Skrytých aplikací: %1$d</item>
+    </plurals>
+    <plurals name="apps_hidden_match">
+        <item quantity="one">Odpovídá jedna skrytá aplikace</item>
+        <item quantity="other">Odpovídajících skrytých aplikací: %1$d</item>
+    </plurals>
+</resources>
