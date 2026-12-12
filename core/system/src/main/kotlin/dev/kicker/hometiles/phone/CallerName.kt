@@ -16,6 +16,10 @@ object CallerName {
     fun photo(context: Context, number: String): String? =
         column(context, number, ContactsContract.PhoneLookup.PHOTO_URI)
 
+    /** `Phone.TYPE` of the number as saved in the phone book, null when unknown (issue #22). */
+    fun type(context: Context, number: String): Int? =
+        column(context, number, ContactsContract.PhoneLookup.TYPE)?.toIntOrNull()
+
     private fun column(context: Context, number: String, column: String): String? {
         if (number.isBlank()) return null
         val allowed = context.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==

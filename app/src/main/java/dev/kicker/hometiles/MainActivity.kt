@@ -94,11 +94,13 @@ import dev.kicker.hometiles.safety.CrashRecorder
 import dev.kicker.hometiles.safety.EmergencyScreen
 import dev.kicker.hometiles.safety.StartMode
 import dev.kicker.hometiles.contacts.ContactsActivity
+import dev.kicker.hometiles.contacts.NumberKind
 import dev.kicker.hometiles.data.ContactMode
 import dev.kicker.hometiles.info.BatteryRepository
 import dev.kicker.hometiles.info.SignalRepository
 import dev.kicker.hometiles.notify.NotificationRepository
 import dev.kicker.hometiles.phone.CallLogRepository
+import dev.kicker.hometiles.phone.CallerName
 import dev.kicker.hometiles.phone.DialerActivity
 import dev.kicker.hometiles.toggles.SosActivity
 import dev.kicker.hometiles.ui.Notice
@@ -175,6 +177,9 @@ class MainActivity : HomeTilesActivity() {
 
     /** the contact whose call-or-write question is open. */
     private val contactChoice = mutableStateOf<ButtonAction.Contact?>(null)
+
+    /** false hides the message row of [contactChoice]: a landline with mobile-only texts. */
+    private val contactTakesTexts = mutableStateOf(true)
 
     /** the folder currently open, or `null`. */
     private val openFolder = mutableStateOf<String?>(null)
@@ -751,6 +756,7 @@ class MainActivity : HomeTilesActivity() {
                 if (asking != null) {
                     ContactChoice(
                         name = asking.name,
+                        offerSms = contactTakesTexts.value,
                         onCall = {
                             contactChoice.value = null
                             Intents.call(this@MainActivity, asking.number)
@@ -1067,6 +1073,7 @@ private fun LabelPopup(label: String, onDismiss: () -> Unit) {
 @Composable
 private fun ContactChoice(
     name: String,
+    offerSms: Boolean,
     onCall: () -> Unit,
     onSms: () -> Unit,
     onDismiss: () -> Unit,
@@ -1078,7 +1085,7 @@ private fun ContactChoice(
     //
     // unlike the enlarged label, *not* every key closes here: this is a question with two
     // answers, and reading it by key means being able to choose between them.
-    val anchors = remember { List(2) { FocusRequester() } }
+    val anchors = remember(offerSms) { List(if (offerSms) 2 else 1) { FocusRequester() } }
     var at by remember(name) { mutableStateOf(0) }
     LaunchedEffect(name) { runCatching { anchors.first().requestFocus() } }
 
@@ -1148,14 +1155,16 @@ private fun ContactChoice(
                     .onFocusChanged { if (it.isFocused) at = 0 },
                 onClick = onCall,
             )
-            BigRow(
-                label = stringResource(R.string.contacts_action_sms),
-                icon = Icons.AutoMirrored.Filled.Message,
-                modifier = Modifier
-                    .focusRequester(anchors[1])
-                    .onFocusChanged { if (it.isFocused) at = 1 },
-                onClick = onSms,
-            )
+            if (offerSms) {
+                BigRow(
+                    label = stringResource(R.string.contacts_action_sms),
+                    icon = Icons.AutoMirrored.Filled.Message,
+                    modifier = Modifier
+                        .focusRequester(anchors[1])
+                        .onFocusChanged { if (it.isFocused) at = 1 },
+                    onClick = onSms,
+                )
+            }
             Text(
                 text = stringResource(R.string.tap_to_close),
                 color = palette.onBackground.copy(alpha = 0.75f),
