@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">HomeTiles</string>
     <string name="settings">Ustawienia</string>
     <string name="empty_tile">Pusty</string>
     <string name="apps">Aplikacje</string>
@@ -120,7 +121,7 @@
     <string name="sms_vibration_medium">Średni</string>
     <string name="sms_vibration_long">Długi</string>
     <string name="sms_confirm_on">Pytaj przed wysłaniem</string>
-    <string name="sms_confirm_off">Wysyłaj od razu</string>
+    <string name="sms_confirm_off">Wyślij od razu</string>
     <string name="sms_confirm_hint">Wysłanej wiadomości nie można cofnąć</string>
     <string name="sms_send_below">Przycisk pod tekstem</string>
     <string name="sms_send_above">Przycisk nad tekstem</string>
@@ -202,7 +203,7 @@
     <string name="orientation_auto">Obracaj razem z urządzeniem</string>
     <string name="orientation_system">Jak w systemie</string>
     <string name="appearance_clock_size">Rozmiar zegara</string>
-    <string name="appearance_clock">Zegar</string>
+    <string name="appearance_clock">Ustawienia zegara</string>
     <string name="clock_off">Bez zegara</string>
     <string name="clock_off_hint">Poziom baterii pozostaje na górnym pasku</string>
     <string name="clock_time">Godzina</string>
@@ -267,7 +268,7 @@
     <string name="dialog_cancel">Anuluj</string>
     <string name="security_pin_rules">Kod PIN musi mieć od 4 do 8 cyfr.</string>
     <string name="settings_behaviour">Miganie kafelków</string>
-    <string name="blink_explainer">HomeTiles sam zlicza nieodebrane połączenia i nieprzeczytane wiadomości. W przypadku innych aplikacji potrzebuje dostępu do powiadomień. Zlicza je, lecz nie czyta treści.</string>
+    <string name="blink_explainer">HomeTiles zlicza nieodebrane połączenia i SMS-y. Dostęp do powiadomień pozwala zliczać je także w innych aplikacjach. HomeTiles nie czyta ich treści.</string>
     <string name="blink_on">Miganie jest włączone</string>
     <string name="blink_off">Miganie jest wyłączone</string>
     <string name="blink_access_granted">Dostęp do powiadomień jest przyznany</string>
@@ -354,7 +355,7 @@
     <string name="calllog_delete_all">Usuń całą historię połączeń</string>
     <string name="calllog_delete_hint">Przytrzymaj wpis, aby go usunąć</string>
     <string name="calllog_confirm_all">Usunąć wszystkie wpisy? Tej czynności nie można cofnąć.</string>
-    <string name="calllog_confirm_one">Usunąć „%1$s”?</string>
+    <string name="calllog_confirm_one">Na pewno usunąć „%1$s”?</string>
     <string name="calllog_delete_failed">Nie udało się usunąć.</string>
     <string name="calllog_write_permission">Aby usuwać połączenia, HomeTiles potrzebuje uprawnienia do zmiany historii.</string>
     <string name="toggle_wifi">Wi-Fi</string>
@@ -600,8 +601,8 @@
     <string name="signal_weak">Słaby</string>
     <string name="signal_no_permission">Dotknij, aby zezwolić</string>
     <string name="signal_permission_title">Informacja o następnym pytaniu</string>
-    <string name="signal_permission_body">Do pokazania zasięgu potrzebny jest odczyt stanu telefonu. Android nazywa tę grupę uprawnień „Wykonywanie połączeń i zarządzanie nimi”. HomeTiles nie może dzwonić, bo nie ma tego uprawnienia.</string>
-    <string name="signal_permission_body_may_call">Do pokazania zasięgu potrzebny jest odczyt stanu telefonu. Android nazywa tę grupę uprawnień „Wykonywanie połączeń i zarządzanie nimi”. HomeTiles dzwoni tylko wtedy, gdy wybierzesz połączenie.</string>
+    <string name="signal_permission_body">Zasięg wymaga odczytu stanu telefonu. Android nazywa tę grupę uprawnień „Wykonywanie połączeń i zarządzanie nimi”. HomeTiles nie ma uprawnień do dzwonienia.</string>
+    <string name="signal_permission_body_may_call">Zasięg wymaga odczytu stanu telefonu. Android nazywa tę grupę „Wykonywanie połączeń i zarządzanie nimi”. HomeTiles dzwoni tylko na Twoje polecenie.</string>
     <string name="signal_permission_ask">Zapytaj teraz</string>
     <string name="signal_permission_no">Nie teraz</string>
     <string name="toggle_mobile_data">Dane komórkowe</string>
@@ -716,9 +717,9 @@
     <string name="diag_battery_saving_on">Włączone dla HomeTiles. Częste przypomnienia mogą się opóźniać.</string>
     <string name="diag_battery_saving_off">Wyłączone dla HomeTiles</string>
     <string name="sms_no_mms">Wiadomości ze zdjęciami i grupowe (MMS) wymagają dostępu do sieci, którego HomeTiles nie ma. Możesz je otworzyć w systemowej aplikacji do wiadomości.</string>
-    <string name="sms_no_mms_default">Wiadomości ze zdjęciami i grupowe (MMS) wymagają dostępu do sieci, którego HomeTiles nie ma. Dopóki HomeTiles jest domyślną aplikacją do wiadomości, inna aplikacja nie może ich pobrać.</string>
+    <string name="sms_no_mms_default">MMS-y wymagają dostępu do sieci, którego HomeTiles nie ma. Gdy HomeTiles jest domyślną aplikacją do wiadomości, inne aplikacje także ich nie pobiorą.</string>
     <string name="mms_arrived_title">Wiadomość ze zdjęciem</string>
-    <string name="mms_arrived_body">HomeTiles nie może pobierać wiadomości ze zdjęciami ani grupowych. Dopóki jest domyślną aplikacją do wiadomości, inne aplikacje także ich nie pobiorą. Aby je odebrać, zmień domyślną aplikację w ustawieniach.</string>
+    <string name="mms_arrived_body">HomeTiles nie pobiera MMS-ów. Gdy jest domyślną aplikacją do wiadomości, inne aplikacje też ich nie pobiorą. Zmień domyślną aplikację w ustawieniach.</string>
     <string name="screens_add_jump">Dodaj na ekranie startowym kafelek do „%1$s”</string>
     <string name="screens_add_jump_full">Ekran startowy jest pełny. Wyczyść tam jeden kafelek, aby ta opcja znów była dostępna.</string>
     <string name="sos_call_now">Zadzwoń: %1$s</string>
