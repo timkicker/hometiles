@@ -32,7 +32,7 @@ android {
         targetSdk = 35
         versionCode = 23
         versionName = "0.1.22"
-        resourceConfigurations += listOf("en", "de", "fr", "es", "it", "ru", "tr", "cs")
+        resourceConfigurations += listOf("en", "de", "fr", "es", "it", "ru", "tr", "cs", "pl")
     }
 
     buildTypes {

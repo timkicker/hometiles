@@ -1429,6 +1429,7 @@ private fun languageLabel(language: Language): Int = when (language) {
     Language.RUSSIAN -> R.string.language_russian
     Language.TURKISH -> R.string.language_turkish
     Language.CZECH -> R.string.language_czech
+    Language.POLISH -> R.string.language_polish
 }
 
 @Composable

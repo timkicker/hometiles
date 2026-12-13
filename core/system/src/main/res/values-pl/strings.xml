@@ -1,0 +1,15 @@
+<resources>
+    <string name="call_type_incoming">Odebrane połączenia</string>
+    <string name="call_type_outgoing">Połączenia wychodzące</string>
+    <string name="call_type_missed">Nieodebrane połączenia</string>
+    <string name="call_type_rejected">Odrzucone połączenia</string>
+    <string name="call_type_blocked">Zablokowane połączenia</string>
+    <string name="call_type_other">Pozostałe połączenia</string>
+    <string name="call_dir_incoming">odebrane</string>
+    <string name="call_dir_outgoing">wychodzące</string>
+    <string name="call_dir_missed">nieodebrane</string>
+    <string name="call_dir_rejected">odrzucone</string>
+    <string name="call_dir_blocked">zablokowane</string>
+    <string name="call_dir_other">nieznany kierunek</string>
+    <string name="mms_picture">Zdjęcie</string>
+</resources>
