@@ -191,6 +191,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_polish">Polski</string>
     <string name="appearance_font">Police</string>
     <string name="font_hyperlegible">Hyperlegible</string>
@@ -234,7 +236,7 @@
     <string name="appearance_fullscreen_hint">Masque les barres du haut et du bas. Balayez depuis le bord pour les retrouver.</string>
     <string name="appearance_keep_nav_on">La barre du bas reste</string>
     <string name="appearance_keep_nav_off">Garder la barre du bas</string>
-    <string name="appearance_keep_nav_hint">Seule la barre du haut disparaît. Pour la barre de navigation d\'une autre application qui recouvre les tuiles du bas.</string>
+    <string name="appearance_keep_nav_hint">Seule la barre du haut disparaît. Pour la barre de navigation d’une autre application qui recouvre les tuiles du bas.</string>
     <string name="theme_dark">Sombre</string>
     <string name="theme_contrast">Contraste élevé</string>
     <string name="theme_light">Clair</string>
@@ -430,7 +432,7 @@
     <string name="incall_switch">Basculer</string>
     <string name="incall_merge">Fusionner</string>
     <string name="incall_members">Participants</string>
-    <string name="incall_member_hangup">Terminer l\'appel avec %1$s</string>
+    <string name="incall_member_hangup">Terminer l’appel avec %1$s</string>
     <string name="incall_other_active">En communication avec %1$s</string>
     <string name="incall_keypad_hide">Fermer</string>
     <string name="incall_ringing">appelle</string>
@@ -459,7 +461,7 @@
     <string name="sms_copied">Texte copié</string>
     <string name="sms_delete">Supprimer le message</string>
     <string name="sms_delete_confirm">Vraiment supprimer ? Touchez encore</string>
-    <string name="sms_delete_failed">Le message n\'a pas pu être supprimé</string>
+    <string name="sms_delete_failed">Le message n’a pas pu être supprimé</string>
     <string name="sms_send_confirm">Vraiment envoyer ?</string>
     <string name="sms_send_confirm_hint">Touchez encore. Il n’y a pas de retour.</string>
     <string name="sms_sent">Envoyé.</string>
@@ -619,6 +621,10 @@
     <string name="favourites_none">Aucun favori. Ouvrez un contact et touchez l’étoile.</string>
     <string name="favourites_show_all">Voir tous les contacts</string>
     <string name="editor_pick_link">Choisir une page web</string>
+    <string name="editor_pick_note">Afficher un texte</string>
+    <string name="note_example">Mon numéro :\n+44 7700 900123</string>
+    <string name="note_hint">Toucher cette tuile ne fait rien, un appui par erreur est donc sans risque.</string>
+    <string name="note_needs_text">Saisissez d’abord un texte</string>
     <string name="editor_pick_icon">Choisir un symbole</string>
     <string name="editor_pick_icon_off">Les symboles sont désactivés. Votre choix s’appliquera dès qu’ils reviendront.</string>
     <string name="icon_automatic">Automatique</string>
@@ -721,5 +727,5 @@
     <string name="incall_reject_with_text">Écrire plutôt</string>
     <string name="incall_reply_busy">Je ne peux pas parler maintenant.</string>
     <string name="incall_reply_later">Je vous rappelle plus tard.</string>
-    <string name="incall_reply_who">Qui est à l\'appareil, s\'il vous plaît ?</string>
+    <string name="incall_reply_who">Qui est à l’appareil, s’il vous plaît ?</string>
 </resources>

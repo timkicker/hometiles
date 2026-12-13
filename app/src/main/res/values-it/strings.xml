@@ -191,6 +191,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_polish">Polski</string>
     <string name="appearance_font">Carattere</string>
     <string name="font_hyperlegible">Hyperlegible</string>
@@ -619,6 +621,10 @@
     <string name="favourites_none">Nessun preferito. Apra un contatto e tocchi la stella.</string>
     <string name="favourites_show_all">Vedere tutti i contatti</string>
     <string name="editor_pick_link">Scegliere una pagina web</string>
+    <string name="editor_pick_note">Mostrare un testo</string>
+    <string name="note_example">Il mio numero:\n+44 7700 900123</string>
+    <string name="note_hint">Toccare questo riquadro non fa nulla, quindi premerlo per sbaglio non crea problemi.</string>
+    <string name="note_needs_text">Scrivi prima un testo</string>
     <string name="editor_pick_icon">Scegliere un simbolo</string>
     <string name="editor_pick_icon_off">I simboli sono spenti adesso. La sua scelta vale quando torneranno.</string>
     <string name="icon_automatic">Automatico</string>

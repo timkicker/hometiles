@@ -30,9 +30,9 @@ android {
         applicationId = "dev.kicker.hometiles"
         minSdk = 26
         targetSdk = 35
-        versionCode = 22
-        versionName = "0.1.21"
-        resourceConfigurations += listOf("en", "de", "fr", "es", "it", "ru", "pl")
+        versionCode = 23
+        versionName = "0.1.22"
+        resourceConfigurations += listOf("en", "de", "fr", "es", "it", "ru", "tr", "cs", "pl")
     }
 
     buildTypes {

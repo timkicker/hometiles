@@ -1,0 +1,1 @@
+HomeTiles existe désormais en turc et en tchèque. Un nouveau type de tuile affiche quelques lignes de texte, par exemple votre nom et votre numéro. La toucher ne fait rien. Une tuile de contact qui demande avant d’appeler ne propose plus de message à un fixe quand les messages ne vont qu’aux mobiles.

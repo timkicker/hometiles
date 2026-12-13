@@ -187,6 +187,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_polish">Polski</string>
     <string name="appearance_font">Шрифт</string>
     <string name="font_hyperlegible">Сверхчеткий</string>
@@ -615,6 +617,10 @@
     <string name="favourites_none">Пока нет избранного. Откройте контакт и нажмите на звёздочку.</string>
     <string name="favourites_show_all">Показать все контакты</string>
     <string name="editor_pick_link">Выбрать веб-страницу</string>
+    <string name="editor_pick_note">Показать текст</string>
+    <string name="note_example">Мой номер:\n+44 7700 900123</string>
+    <string name="note_hint">Нажатие на эту плитку ничего не делает, поэтому случайное нажатие не страшно.</string>
+    <string name="note_needs_text">Сначала введите текст</string>
     <string name="editor_pick_icon">Выбрать значок</string>
     <string name="editor_pick_icon_off">Значки сейчас отключены. Ваш выбор вступит в силу, как только они будут снова включены.</string>
     <string name="icon_automatic">Автоматически</string>

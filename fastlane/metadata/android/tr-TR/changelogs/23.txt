@@ -1,0 +1,1 @@
+HomeTiles artık Türkçe ve Çekçe de var. Yeni bir karo türü, örneğin kendi adınız ve numaranız gibi birkaç satır metin gösterir ve dokunulduğunda hiçbir şey yapmaz. Aramadan önce soran bir kişi karosu, mesajlar yalnızca cep numaralarına gidiyorsa sabit hatta artık mesaj önermez.

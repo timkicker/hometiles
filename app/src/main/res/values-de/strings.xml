@@ -186,6 +186,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_polish">Polski</string>
     <string name="appearance_font">Schrift</string>
     <string name="font_hyperlegible">Hyperlegible</string>
@@ -614,6 +616,10 @@
     <string name="favourites_none">Noch keine Favoriten. Einen Kontakt öffnen und den Stern antippen.</string>
     <string name="favourites_show_all">Alle Kontakte zeigen</string>
     <string name="editor_pick_link">Webseite wählen</string>
+    <string name="editor_pick_note">Einen Text zeigen</string>
+    <string name="note_example">Meine Nummer:\n+44 7700 900123</string>
+    <string name="note_hint">Ein Tippen auf diese Kachel tut nichts, ein versehentlicher Druck schadet also nicht.</string>
+    <string name="note_needs_text">Zuerst einen Text eingeben</string>
     <string name="editor_pick_icon">Symbol wählen</string>
     <string name="editor_pick_icon_off">Symbole sind gerade ausgeschaltet. Die Wahl gilt, sobald sie wieder an sind.</string>
     <string name="icon_automatic">Automatisch</string>

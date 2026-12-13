@@ -1,0 +1,18 @@
+HomeTiles je domovská obrazovka z velkých, jasně popsaných dlaždic. Ve stejném balíčku najdete i telefonní číselník a aplikaci pro zprávy. Je určená pro malé displeje, nejisté ruce a oči, které nechtějí mhouřit.
+
+Každá dlaždice může být čímkoli: aplikací, kontaktem, zkratkou, widgetem, funkcí jako svítilna nebo Wi-Fi, případně přechodem na jinou obrazovku. Velikost mřížky a dlaždic, barvy i popisky si nastavíte sami.
+
+Co dostanete:
+
+• Domovskou obrazovku z velkých dlaždic, které obsadíte podle sebe. Nahoře může být čas, datum a stav baterie.
+• Číselník s klávesnicí, rychlou volbu na 2 až 9, seskupený seznam hovorů a vlastní obrazovku hovoru. Role telefonu se nabízí, nikdy nevnucuje.
+• Zprávy: seznam konverzací, konverzaci a psaní.
+• Kontakty s hledáním, řazením podle jména nebo příjmení a oblíbenými.
+• Tlačítko SOS s odpočtem, které postupně volá několik čísel a může poslat nouzovou zprávu s vaší polohou.
+• Pomoc se čtením: podržením se dlaždice přečte nahlas nebo ukáže velká. Dlouhými seznamy se listuje tlačítky místo tažení.
+• Nastavení uložíte do souboru a v příštím telefonu ho načtete zpět.
+• Kdyby se spouštěč někdy nespustil, místo černého displeje se objeví jednoduchá náhradní obrazovka s telefonem, kontakty a nastavením.
+
+Žádný účet, žádná reklama, žádné sledování a vůbec žádné oprávnění k internetu.
+
+HomeTiles je bezplatná náhrada za BIG Launcher, jehož funkce jsou dnes rozdělené do tří placených aplikací.

@@ -1,0 +1,1 @@
+HomeTiles gibt es jetzt auch auf Türkisch und Tschechisch. Eine neue Art von Kachel zeigt ein paar Zeilen Text, etwa den eigenen Namen und die eigene Nummer. Ein Tippen darauf tut nichts. Eine Kontaktkachel, die vor dem Anruf fragt, bietet einer Festnetznummer keine Nachricht mehr an, wenn Nachrichten nur an Handynummern gehen.

@@ -84,6 +84,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.TextStyle
@@ -141,7 +142,7 @@ import dev.kicker.hometiles.ui.theme.FreeTileColor
 import dev.kicker.hometiles.ui.theme.toArgbLong
 import dev.kicker.hometiles.ui.theme.LocalBigPalette
 
-private enum class Mode { MENU, MOVE, EDIT_LINK, PICK_LONG_PRESS, PICK_BUILTIN, PICK_APP, PICK_CONTACT, PICK_NUMBER, PICK_MODE, EDIT_LABEL, PICK_COLOR, PICK_HUE, PICK_ICON, RESIZE, PICK_SCREEN, EDIT_NUMBER, PICK_SHORTCUT_APP, PICK_SHORTCUT, PICK_WIDGET }
+private enum class Mode { MENU, MOVE, EDIT_LINK, EDIT_NOTE, PICK_LONG_PRESS, PICK_BUILTIN, PICK_APP, PICK_CONTACT, PICK_NUMBER, PICK_MODE, EDIT_LABEL, PICK_COLOR, PICK_HUE, PICK_ICON, RESIZE, PICK_SCREEN, EDIT_NUMBER, PICK_SHORTCUT_APP, PICK_SHORTCUT, PICK_WIDGET }
 
 /**
  * assigns a single tile. writes straight into the ConfigStore; the home screen watches the
@@ -508,6 +509,7 @@ var contactsGranted by remember(resumes.intValue) { mutableStateOf(contacts.hasP
                             onPickWidget = { mode = Mode.PICK_WIDGET },
                             onPickScreen = { mode = Mode.PICK_SCREEN },
                             onPickLink = { mode = Mode.EDIT_LINK },
+                            onPickNote = { mode = Mode.EDIT_NOTE },
                             onPickMessage = { mode = Mode.EDIT_NUMBER },
                             onToggleBlink = { write(button.copy(blink = !button.blink)) },
                             onPickLongPress = { mode = Mode.PICK_LONG_PRESS },
@@ -690,6 +692,17 @@ var contactsGranted by remember(resumes.intValue) { mutableStateOf(contacts.hasP
                             }
                         }
 
+                        Mode.EDIT_NOTE -> NoteEditor(
+                            initial = (button.action as? ButtonAction.Note)?.text.orEmpty(),
+                        ) { entered ->
+                            val text = entered.trim()
+                            if (text.isEmpty()) {
+                                Notice.show(this@TileEditorActivity, R.string.note_needs_text)
+                            } else {
+                                assignAction(ButtonAction.Note(text))
+                            }
+                        }
+
                         // the kind first, then the thing: a list mixing apps and functions
                         // would be too long to scan on this screen.
                         Mode.PICK_LONG_PRESS -> LongPressKindList(
@@ -819,6 +832,7 @@ private fun MenuList(
     onPickWidget: () -> Unit,
     onPickScreen: () -> Unit,
     onPickLink: () -> Unit,
+    onPickNote: () -> Unit,
     onPickMessage: () -> Unit,
     onToggleBlink: () -> Unit,
     onPickLongPress: () -> Unit,
@@ -875,6 +889,13 @@ private fun MenuList(
                 stringResource(R.string.editor_pick_link),
                 icon = Icons.Filled.Public,
                 onClick = onPickLink,
+            )
+        }
+        item {
+            BigRow(
+                stringResource(R.string.editor_pick_note),
+                icon = Icons.Filled.Info,
+                onClick = onPickNote,
             )
         }
         if (mayAddFolder) {
@@ -1948,6 +1969,39 @@ private fun NumberEditor(initial: String, onDone: (String) -> Unit) {
         )
     }
 }
+
+/** several lines, so a name and a number can stand one under the other (issue #33). */
+@Composable
+private fun NoteEditor(initial: String, onDone: (String) -> Unit) {
+    var text by remember { mutableStateOf(initial) }
+    val palette = LocalBigPalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BigHeading(stringResource(R.string.editor_pick_note))
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it.take(NOTE_MAX_LENGTH) },
+            minLines = 3,
+            maxLines = 6,
+            textStyle = TextStyle(fontSize = bigSp(22f), fontWeight = FontWeight.Bold),
+            placeholder = { Text(stringResource(R.string.note_example), fontSize = bigSp(18f)) },
+            modifier = Modifier.fillMaxWidth().focusBorder(RoundedCornerShape(LocalCornerRadius.current)),
+        )
+        Text(
+            text = stringResource(R.string.note_hint),
+            color = palette.onBackground,
+            fontSize = bigSp(15f),
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+        BigRow(
+            label = stringResource(R.string.editor_done),
+            surface = palette.surfaceAccent,
+            onClick = { onDone(text) },
+        )
+    }
+}
+
+/** enough for a name, two numbers and an address; more would not fit a tile anyway. */
+private const val NOTE_MAX_LENGTH = 200
 
 /**
  * type the address of a web tile.

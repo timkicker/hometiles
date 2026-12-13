@@ -220,6 +220,8 @@ class TranslationsTest {
             Language.SPANISH to "values-es",
             Language.ITALIAN to "values-it",
             Language.RUSSIAN to "values-ru",
+            Language.TURKISH to "values-tr",
+            Language.CZECH to "values-cs",
             Language.POLISH to "values-pl",
         )
         val offered = Language.entries.filter { it != Language.SYSTEM }

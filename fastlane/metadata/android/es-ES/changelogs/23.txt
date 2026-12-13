@@ -1,0 +1,1 @@
+HomeTiles ya está en turco y checo. Un nuevo tipo de mosaico muestra unas líneas de texto, por ejemplo tu nombre y tu número. Tocarlo no hace nada. Un mosaico de contacto que pregunta antes de llamar ya no ofrece un mensaje a un número fijo cuando los mensajes van solo a móviles.

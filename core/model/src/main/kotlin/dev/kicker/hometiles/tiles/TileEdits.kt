@@ -56,6 +56,7 @@ object TileEdits {
         is ButtonAction.GoToScreen -> b is ButtonAction.GoToScreen
         is ButtonAction.Folder -> b is ButtonAction.Folder
         is ButtonAction.Link -> b is ButtonAction.Link
+        is ButtonAction.Note -> b is ButtonAction.Note
         is ButtonAction.Shortcut -> b is ButtonAction.Shortcut
         is ButtonAction.Widget -> b is ButtonAction.Widget
         is ButtonAction.Action -> b is ButtonAction.Action

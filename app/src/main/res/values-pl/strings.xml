@@ -187,6 +187,8 @@
     <string name="language_spanish">Español</string>
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_czech">Čeština</string>
     <string name="language_polish">Polski</string>
     <string name="appearance_font">Krój pisma</string>
     <string name="font_hyperlegible">Hyperlegible</string>
@@ -615,6 +617,10 @@
     <string name="favourites_none">Brak ulubionych. Otwórz kontakt i dotknij gwiazdki.</string>
     <string name="favourites_show_all">Pokaż wszystkie kontakty</string>
     <string name="editor_pick_link">Wybierz stronę internetową</string>
+    <string name="editor_pick_note">Pokaż tekst</string>
+    <string name="note_example">Mój numer:\n+44 7700 900123</string>
+    <string name="note_hint">Dotknięcie tego kafelka nie uruchamia żadnej czynności.</string>
+    <string name="note_needs_text">Najpierw wpisz tekst</string>
     <string name="editor_pick_icon">Wybierz ikonę</string>
     <string name="editor_pick_icon_off">Ikony są teraz wyłączone. Wybrana ikona pojawi się po ich włączeniu.</string>
     <string name="icon_automatic">Automatycznie</string>

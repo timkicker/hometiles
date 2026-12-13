@@ -297,3 +297,26 @@ fun SignalContent(
         }
     }
 }
+
+/** the text of a note tile, as large as the tile allows (issue #33). */
+@Composable
+fun NoteContent(text: String, modifier: Modifier = Modifier) {
+    val palette = LocalBigPalette.current
+    val style = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold)
+    BoxWithConstraints(modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.CenterStart) {
+        val size = dev.kicker.hometiles.ui.fittedBlockDp(
+            text = text,
+            style = style,
+            desiredDp = 40f,
+            maxWidth = maxWidth,
+            maxHeight = maxHeight,
+        )
+        Text(
+            text = text,
+            style = style,
+            color = palette.onTile,
+            fontSize = dpSp(size),
+            lineHeight = dpSp(size * 1.15f),
+        )
+    }
+}

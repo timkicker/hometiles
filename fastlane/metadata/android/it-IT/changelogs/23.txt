@@ -1,0 +1,1 @@
+HomeTiles ora parla anche turco e ceco. Un nuovo tipo di riquadro mostra alcune righe di testo, per esempio il proprio nome e numero. Toccarlo non fa nulla. Un riquadro di contatto che chiede prima di chiamare non propone più un messaggio a un numero fisso quando i messaggi vanno solo ai cellulari.

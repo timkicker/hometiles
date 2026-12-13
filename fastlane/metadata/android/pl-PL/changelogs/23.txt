@@ -1,0 +1,1 @@
+HomeTiles jest dostępny po turecku i czesku. Nowy kafelek pokazuje kilka wierszy tekstu, na przykład Twoje imię i numer telefonu. Dotknięcie tego kafelka niczego nie uruchamia. Gdy wiadomości są dozwolone tylko na numery komórkowe, kafelek kontaktu z pytaniem o działanie nie proponuje wysłania wiadomości na numer stacjonarny.

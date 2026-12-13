@@ -76,7 +76,7 @@ A fifth setting follows the phone and switches between Dark and Light. Every col
 - **Phones with keys:** every screen works with a keypad.
 - **Safety net:** if the launcher crashes twice while starting, a plain screen offers the system phone and contacts apps.
 - **Backup:** the whole setup exports to a file and reads back on the next phone.
-- **Languages:** English, German, Spanish, French, Italian, Russian.
+- **Languages:** English, German, Spanish, French, Italian, Russian, Turkish, Czech.
 
 ## Install
 
@@ -99,10 +99,10 @@ Most tests are rules that read the source: every permission must be used, colour
 **Reproducible:** two builds with `./gradlew --no-build-cache clean assembleRelease` give the same unsigned APK. Checked on 23 November 2026 with AGP 8.7.3, Gradle 8.11.1 and JDK 21:
 
 ```
-7f9723414ffb06825f21e24b8c21177a0b6ab30bcb40eac1ade97e2517a09543   2 099 851 bytes
+21683f98f47878a0d4929ddb4973fe2441e9f323bcbd397b11c8429334529836   2 202 807 bytes
 ```
 
-for **Commit `994041c`**. `tools/rebuild.sh` builds twice and compares.
+for **Commit `2a7b29a`**. `tools/rebuild.sh` builds twice and compares.
 
 ## Permissions
 
