@@ -1,0 +1,1 @@
+Przy kafelkach na pełnym ekranie można teraz pozostawić dolny pasek, na przykład gdy nakłada się na niego pasek nawigacji innej aplikacji. Kontakty obok klawiatury są dostępne także na tabletach z największym ustawieniem rozmiaru wyświetlania. Na liście kontaktów pojawiła się opcja „Klawiatura”, która otwiera wybieranie numeru.

@@ -1,0 +1,8 @@
+<resources>
+    <plurals name="a11y_pin_digits">
+        <item quantity="one">Wpisano jedną cyfrę</item>
+        <item quantity="few">Wpisano %1$d cyfry</item>
+        <item quantity="many">Wpisano %1$d cyfr</item>
+        <item quantity="other">Wpisano %1$d cyfr</item>
+    </plurals>
+</resources>

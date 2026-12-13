@@ -222,6 +222,7 @@ class TranslationsTest {
             Language.RUSSIAN to "values-ru",
             Language.TURKISH to "values-tr",
             Language.CZECH to "values-cs",
+            Language.POLISH to "values-pl",
         )
         val offered = Language.entries.filter { it != Language.SYSTEM }
         assertEquals("a new language needs its folder here", offered.toSet(), codes.keys)
@@ -259,6 +260,13 @@ class PluralsTest {
         Quelltext.shipped().filter { it != "values" }.forEach { language ->
             assertEquals("plural forms in $language", plurals("values").keys, plurals(language).keys)
         }
+    }
+
+    @Test
+    fun `Polish counts use every required plural form`() {
+        val required = setOf("one", "few", "many", "other")
+        val incomplete = plurals("values-pl").filterValues { !it.containsAll(required) }.keys
+        assertTrue("Missing Polish plural forms: $incomplete", incomplete.isEmpty())
     }
 
     @Test

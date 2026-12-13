@@ -179,6 +179,7 @@
     <string name="language_italian">Italiano</string>
     <string name="language_russian">Русский</string>
     <string name="language_czech">Čeština</string>
+    <string name="language_polish">Polski</string>
     <string name="language_turkish">Türkçe</string>
     <string name="appearance_font">Yazı tipi</string>
     <string name="font_hyperlegible">Hyperlegible</string>
