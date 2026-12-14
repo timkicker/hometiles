@@ -39,4 +39,11 @@ class CallRowsTest {
         val actions = CallActions.availableFor(view(CallStatus.RINGING))
         assertEquals(actions.map { listOf(it) }, CallActions.inRows(actions))
     }
+
+    @Test
+    fun `a call ringing in while the keypad is open still offers answer and reject`() {
+        val ringing = view(CallStatus.RINGING)
+        assertEquals(CallActions.availableFor(ringing), CallActions.whileKeypad(ringing))
+        assertEquals(false, CallActions.keypadFits(ringing))
+    }
 }

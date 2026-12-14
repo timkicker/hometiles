@@ -35,6 +35,6 @@ class CallPhotoBesideTest {
 
     @Test
     fun `beside the buttons the keypad does not take the photo away`() {
-        assertTrue(screen.contains("if (showKeypad && !beside) 0f"))
+        assertTrue(screen.contains("if (keypad && !beside) 0f"))
     }
 }

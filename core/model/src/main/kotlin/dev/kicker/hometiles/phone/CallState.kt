@@ -179,6 +179,9 @@ object CallActions {
         return (rows - halved.toSet()) + halved
     }
 
+    /** only a running call takes digits; a ringing one needs its own rows. */
+    fun keypadFits(view: CallView): Boolean = view.status == CallStatus.ACTIVE
+
     private val MUTE_ROW = setOf(CallAction.MUTE, CallAction.UNMUTE)
     private val SOUND_ROW = setOf(CallAction.SPEAKER, CallAction.SPEAKER_OFF, CallAction.AUDIO)
 
@@ -188,7 +191,11 @@ object CallActions {
      * matters most, and the keypad itself, so the way back stays visible.
      */
     fun whileKeypad(view: CallView): List<CallAction> =
-        availableFor(view).filter { it == CallAction.HANG_UP || it == CallAction.KEYPAD }
+        if (!keypadFits(view)) {
+            availableFor(view)
+        } else {
+            availableFor(view).filter { it == CallAction.HANG_UP || it == CallAction.KEYPAD }
+        }
 
     private fun audioRow(view: CallView): CallAction = when {
         view.bluetoothAvailable -> CallAction.AUDIO

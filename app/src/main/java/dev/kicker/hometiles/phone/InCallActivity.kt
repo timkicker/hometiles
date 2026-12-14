@@ -136,6 +136,11 @@ class InCallActivity : HomeTilesActivity() {
             val view by InCallRepository.call.collectAsStateWithLifecycle()
             val recording by CallRecorder.recording.collectAsStateWithLifecycle()
             var showKeypad by remember { mutableStateOf(false) }
+            // closed once the call in front is no longer running, so an answered second call
+            // does not open on the digits of the first.
+            LaunchedEffect(view?.status) {
+                if (view?.status != CallStatus.ACTIVE) showKeypad = false
+            }
             // a phone with keys sends the tone at once and opens the keypad with it, so the
             // rest goes there and what was sent can be seen. before, the keys only reached a
             // call once "keypad" had been chosen, and a mailbox pin went nowhere (issue #2).
@@ -249,10 +254,15 @@ class InCallActivity : HomeTilesActivity() {
                         return@BoxWithConstraints
                     }
 
+                    // the keypad belongs to a running call. a second call ringing in while it
+                    // was open kept the digits and showed neither answer nor reject (emulator,
+                    // 14.12.2026).
+                    val keypad = showKeypad && CallActions.keypadFits(current)
+
                     // with the keypad open only two rows stay, or nothing is left for the
                     // digits. see CallActions.whileKeypad.
                     val rows =
-                        if (showKeypad) CallActions.whileKeypad(current)
+                        if (keypad) CallActions.whileKeypad(current)
                         else CallActions.availableFor(current)
 
                     // landscape, as on a tablet lying on its side (issue #21): stacked, the
@@ -277,7 +287,7 @@ class InCallActivity : HomeTilesActivity() {
                                 // ringing (emulator at its size, 23.11.2026, issue #21).
                                 val usableHeightDp = boxHeight.value
                                 val photoHeight =
-                                    if (showKeypad && !beside) 0f
+                                    if (keypad && !beside) 0f
                                     else CallerPhotoSize.heightDp(
                                         size = config.phone.callerPhoto,
                                         availableDp = usableHeightDp,
@@ -344,7 +354,7 @@ class InCallActivity : HomeTilesActivity() {
                             }
                     }
                     val controls: @Composable ColumnScope.() -> Unit = {
-                            if (showKeypad) {
+                            if (keypad) {
                                 Box(Modifier.weight(1f)) {
                                     BigKeypad(
                                         onDigit = { InCallRepository.playDigit(it) },
@@ -363,7 +373,7 @@ class InCallActivity : HomeTilesActivity() {
                                 val row: @Composable (CallAction, Modifier, Boolean) -> Unit = { action, place, half ->
                                     ActionRow(
                                         action = action,
-                                        keypadOpen = showKeypad,
+                                        keypadOpen = keypad,
                                         route = current.audioRoute,
                                         modifier = place,
                                         half = half,
