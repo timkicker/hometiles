@@ -158,6 +158,28 @@ object CallActions {
     }
 
     /**
+     * the actions as rows on the screen. mute and the sound route share one row, mute on the
+     * left; hold shares its row with record (see `CallRecording.SHARES_ROW_WITH`). full width
+     * stay hang up and what closes the list, so the screen reads full, two halves, two halves,
+     * full: with one halved row among full ones it looked lopsided (tim, 14.12.2026).
+     */
+    fun inRows(actions: List<CallAction>): List<List<CallAction>> {
+        val mute = actions.firstOrNull { it in MUTE_ROW }
+        val sound = actions.firstOrNull { it in SOUND_ROW }
+        return actions.mapNotNull { action ->
+            when {
+                mute == null || sound == null -> listOf(action)
+                action == mute -> listOf(mute, sound)
+                action == sound -> null
+                else -> listOf(action)
+            }
+        }
+    }
+
+    private val MUTE_ROW = setOf(CallAction.MUTE, CallAction.UNMUTE)
+    private val SOUND_ROW = setOf(CallAction.SPEAKER, CallAction.SPEAKER_OFF, CallAction.AUDIO)
+
+    /**
      * with all five rows the keypad was left a strip of five dp, so entering a number during
      * a call ("press 1 for english") was impossible. two rows stay: hang up, because it
      * matters most, and the keypad itself, so the way back stays visible.

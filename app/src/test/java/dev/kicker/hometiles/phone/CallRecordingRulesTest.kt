@@ -59,15 +59,17 @@ class CallRecordingRulesTest {
 
     @Test
     fun `record shares the hold row instead of adding one`() {
-        val rows = Quelltext.cut(screen, "rows.forEach { action ->", "if (beside)")
-        assertTrue("record is not beside hold.", "action in CallRecording.SHARES_ROW_WITH" in rows && "RecordRow(" in rows)
+        val rows = Quelltext.cut(screen, "CallActions.inRows(rows).forEach { line ->", "if (beside)")
+        assertTrue("record is not beside hold.", "line.single() in CallRecording.SHARES_ROW_WITH" in rows && "RecordRow(" in rows)
         assertFalse("record became a row of its own.", "CallAction.RECORD" in screen)
         assertTrue("hold is not in the shared row.", CallAction.HOLD in CallRecording.SHARES_ROW_WITH)
     }
 
     @Test
-    fun `a running recording is not red, red is hanging up`() {
+    fun `a running recording has its own colour, not hang up or the accent`() {
         val record = Quelltext.cut(screen, "private fun RecordRow(", "private fun HalfRow(")
+        assertTrue("recording has no colour of its own.", "palette.surfaceRecord" in record)
         assertFalse("recording looks like hang up.", "surfaceDanger" in record)
+        assertFalse("recording takes the accent, which can read as green.", "surfaceAccent" in record)
     }
 }

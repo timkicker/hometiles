@@ -135,8 +135,8 @@ class SurfaceContrastTest {
     @Test
     fun `every theme offers all surfaces`() {
         themesAndSystem().forEach { (theme, systemIsDark) ->
-            // three named surfaces plus six tile colours
-            assertTrue(paletteFor(theme, systemIsDark).allSurfaces().size == 9)
+            // four named surfaces plus six tile colours
+            assertTrue(paletteFor(theme, systemIsDark).allSurfaces().size == 10)
         }
     }
 

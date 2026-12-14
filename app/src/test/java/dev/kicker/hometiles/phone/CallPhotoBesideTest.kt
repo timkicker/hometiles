@@ -22,7 +22,7 @@ class CallPhotoBesideTest {
 
     @Test
     fun `beside the buttons the photo reserves none of their rows`() {
-        assertTrue(screen.contains("buttons = if (beside) 0 else rows.size"))
+        assertTrue(screen.contains("buttons = if (beside) 0 else CallActions.inRows(rows).size"))
     }
 
     @Test

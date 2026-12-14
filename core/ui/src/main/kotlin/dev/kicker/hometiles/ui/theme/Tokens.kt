@@ -32,6 +32,13 @@ object Tokens {
      */
     const val DARK_DANGER_TEXT = 0xFFFF8080L
 
+    /**
+     * a call being recorded. amber: red is hanging up, green is answering and the accent may be
+     * either (tim, 14.12.2026).
+     */
+    const val DARK_RECORD = 0xFFFFB300L
+    const val DARK_ON_RECORD = 0xFF0A0A0AL
+
     /** six tile hues on one contrast level, so none weighs more than another. */
     val DARK_TILES = listOf(
         0xFF2763CBL, // blue
@@ -58,6 +65,10 @@ object Tokens {
     /** warning text on a light ground, see [DARK_DANGER_TEXT]. */
     const val LIGHT_DANGER_TEXT = 0xFF8A1A1AL
     const val LIGHT_ON_DANGER = 0xFFFFFFFFL
+
+    /** see [DARK_RECORD]; darker, so it stands out from the light ground. */
+    const val LIGHT_RECORD = 0xFFB45309L
+    const val LIGHT_ON_RECORD = 0xFFFFFFFFL
 
     val LIGHT_TILES = listOf(
         0xFF1B4FA8L,

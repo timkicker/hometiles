@@ -50,15 +50,19 @@ data class BigPalette(
      * [onDanger] and misses its own threshold as text; see `Tokens.DARK_DANGER_TEXT`.
      */
     val dangerText: Color,
+    /** a call being recorded, see `Tokens.DARK_RECORD`. */
+    val record: Color,
+    val onRecord: Color,
 ) {
     val surfaceDefault: BigSurface get() = BigSurface(emptyTile, onBackground)
     val surfaceAccent: BigSurface get() = BigSurface(accent, onAccent)
     val surfaceDanger: BigSurface get() = BigSurface(danger, onDanger)
+    val surfaceRecord: BigSurface get() = BigSurface(record, onRecord)
     fun surfaceTile(index: Int): BigSurface = BigSurface(tiles[index.mod(tiles.size)], onTile)
 
     /** every pair there is; the contrast test runs over exactly this list. */
     fun allSurfaces(): List<BigSurface> =
-        listOf(surfaceDefault, surfaceAccent, surfaceDanger) + tiles.indices.map(::surfaceTile)
+        listOf(surfaceDefault, surfaceAccent, surfaceDanger, surfaceRecord) + tiles.indices.map(::surfaceTile)
 }
 
 private fun c(argb: Long) = Color(argb.toInt())
@@ -76,6 +80,8 @@ private val Dark = BigPalette(
     danger = c(Tokens.DARK_DANGER),
     onDanger = c(Tokens.DARK_ON_DANGER),
     dangerText = c(Tokens.DARK_DANGER_TEXT),
+    record = c(Tokens.DARK_RECORD),
+    onRecord = c(Tokens.DARK_ON_RECORD),
 )
 
 private val Light = BigPalette(
@@ -90,6 +96,8 @@ private val Light = BigPalette(
     danger = c(Tokens.LIGHT_DANGER),
     onDanger = c(Tokens.LIGHT_ON_DANGER),
     dangerText = c(Tokens.LIGHT_DANGER_TEXT),
+    record = c(Tokens.LIGHT_RECORD),
+    onRecord = c(Tokens.LIGHT_ON_RECORD),
 )
 
 private val HighContrast = BigPalette(
@@ -104,6 +112,9 @@ private val HighContrast = BigPalette(
     danger = c(Tokens.CONTRAST_DANGER),
     onDanger = c(Tokens.CONTRAST_ON_DANGER),
     dangerText = c(Tokens.CONTRAST_DANGER_TEXT),
+    // no colour of its own here: the yellow ink is already the strongest mark there is.
+    record = c(Tokens.CONTRAST_INK),
+    onRecord = c(Tokens.CONTRAST_ON_ACCENT),
 )
 
 /**
@@ -122,6 +133,9 @@ private val Paper = BigPalette(
     danger = c(Tokens.PAPER_DANGER),
     onDanger = c(Tokens.PAPER_ON_DANGER),
     dangerText = c(Tokens.PAPER_DANGER),
+    // no colour on e-ink, see the paper theme above.
+    record = c(Tokens.PAPER_INK),
+    onRecord = c(Tokens.PAPER_ON_ACCENT),
 )
 
 /**

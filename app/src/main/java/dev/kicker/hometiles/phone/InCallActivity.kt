@@ -282,7 +282,7 @@ class InCallActivity : HomeTilesActivity() {
                                         size = config.phone.callerPhoto,
                                         availableDp = usableHeightDp,
                                         // beside the buttons nothing of theirs is below it.
-                                        buttons = if (beside) 0 else rows.size,
+                                        buttons = if (beside) 0 else CallActions.inRows(rows).size,
                                         notice = current.otherName != null &&
                                             current.status == CallStatus.RINGING,
                                     )
@@ -359,8 +359,8 @@ class InCallActivity : HomeTilesActivity() {
                                 Box(Modifier.weight(1f))
                             }
 
-                            rows.forEach { action ->
-                                val row: @Composable (Modifier, Boolean) -> Unit = { place, half ->
+                            CallActions.inRows(rows).forEach { line ->
+                                val row: @Composable (CallAction, Modifier, Boolean) -> Unit = { action, place, half ->
                                     ActionRow(
                                         action = action,
                                         keypadOpen = showKeypad,
@@ -380,9 +380,12 @@ class InCallActivity : HomeTilesActivity() {
                                 // record shares the hold row: a sixth row does not fit three
                                 // inches, and a button of its own up top stood apart (tim,
                                 // 14.12.2026).
-                                if (action in CallRecording.SHARES_ROW_WITH && CallRecording.offeredFor(current.status)) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        row(Modifier.weight(1f), true)
+                                val withRecord = line.size == 1 &&
+                                    line.single() in CallRecording.SHARES_ROW_WITH &&
+                                    CallRecording.offeredFor(current.status)
+                                when {
+                                    withRecord -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        row(line.single(), Modifier.weight(1f), true)
                                         RecordRow(
                                             recording = recording,
                                             modifier = Modifier.weight(1f),
@@ -395,8 +398,10 @@ class InCallActivity : HomeTilesActivity() {
                                             },
                                         )
                                     }
-                                } else {
-                                    row(Modifier, false)
+                                    line.size > 1 -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        line.forEach { row(it, Modifier.weight(1f), true) }
+                                    }
+                                    else -> row(line.single(), Modifier, false)
                                 }
                             }
                     }
@@ -462,8 +467,8 @@ class InCallActivity : HomeTilesActivity() {
 }
 
 /**
- * the right half of the hold row. while it records it takes the accent colour and a tap
- * stops it. not red: red is hanging up (tim, 14.12.2026).
+ * the right half of the hold row. amber while it records and a tap stops it. not red, which
+ * is hanging up, and not the accent, which can read as green (tim, 14.12.2026).
  */
 @Composable
 private fun RecordRow(recording: Boolean, modifier: Modifier, onClick: () -> Unit) {
@@ -471,7 +476,7 @@ private fun RecordRow(recording: Boolean, modifier: Modifier, onClick: () -> Uni
     HalfRow(
         label = stringResource(if (recording) R.string.call_record_stop else R.string.call_record),
         icon = if (recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord,
-        surface = if (recording) palette.surfaceAccent else palette.surfaceDefault,
+        surface = if (recording) palette.surfaceRecord else palette.surfaceDefault,
         modifier = modifier,
         onClick = onClick,
     )
