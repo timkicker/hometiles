@@ -46,8 +46,15 @@ object CallNotifications {
      * taken, and after that leaving the call screen left nothing to come back by: no way to
      * hang up, mute or reach the keypad (user mail 14.11.2026, emulator probe call the same
      * day). the prefix must not be `sms-`, see [CHANNEL].
+     *
+     * a new id with importance default: the old `call-ongoing` was low, so the notice lay
+     * folded among the silent ones and only a small icon stood in the bar (emulator,
+     * 14.12.2026). a channel keeps its importance on the device, so only a new id raises it.
      */
-    const val CHANNEL_ONGOING = "call-ongoing"
+    const val CHANNEL_ONGOING = "call-running"
+
+    /** the low channel before 14.12.2026, deleted so the settings do not list it twice. */
+    private const val CHANNEL_ONGOING_OLD = "call-ongoing"
 
     const val ONGOING_ID = 2
 
@@ -132,12 +139,18 @@ object CallNotifications {
     fun showOngoing(context: Context, name: String?, number: String, status: String, startedAtMillis: Long?) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         val texts = AppLocale.forApp(context)
+        manager.deleteNotificationChannel(CHANNEL_ONGOING_OLD)
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ONGOING,
                 texts.getString(R.string.call_ongoing_channel),
-                NotificationManager.IMPORTANCE_LOW,
-            ),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                // default would ring and buzz on every new call. the call itself is sound
+                // enough.
+                setSound(null, null)
+                enableVibration(false)
+            },
         )
         val screen = PendingIntent.getActivity(
             context,

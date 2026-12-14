@@ -84,6 +84,15 @@ import dev.kicker.hometiles.data.ButtonAction
 import dev.kicker.hometiles.data.PressMode
 import dev.kicker.hometiles.data.Cell
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableLongStateOf
+import dev.kicker.hometiles.phone.CallActions
+import dev.kicker.hometiles.phone.CallView
+import dev.kicker.hometiles.phone.InCallActivity
+import dev.kicker.hometiles.phone.InCallRepository
+import kotlinx.coroutines.delay
 import androidx.core.content.ContextCompat
 import android.content.pm.PackageManager
 import dev.kicker.hometiles.data.ConfigStore
@@ -529,6 +538,17 @@ class MainActivity : HomeTilesActivity() {
                         .safeDrawingPadding()
                         .then(if (covered) Modifier.clearAndSetSemantics {} else Modifier),
                 ) {
+                    // the way back to a running call, first and large. the notice alone sat
+                    // quiet in the shade and the home screen showed nothing (Tim, 14.12.2026).
+                    val runningCall by InCallRepository.call.collectAsStateWithLifecycle()
+                    runningCall?.takeIf { CallActions.offersWayBack(it.status) }?.let { call ->
+                        ReturnToCallBar(call) {
+                            startActivity(
+                                Intent(this@MainActivity, InCallActivity::class.java)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                            )
+                        }
+                    }
                     // ask again on every return: tapping the banner picks HomeTiles in the
                     // system dialog and comes back, and a banner still standing there reads
                     // as a failure.
@@ -986,6 +1006,53 @@ class MainActivity : HomeTilesActivity() {
         return filters.indices.any { i ->
             filters[i].hasCategory(Intent.CATEGORY_HOME) &&
                 activities.getOrNull(i)?.packageName == packageName
+        }
+    }
+}
+
+/** a running call, with who and how long, and a tap goes back to the call screen. */
+@Composable
+private fun ReturnToCallBar(call: CallView, onClick: () -> Unit) {
+    val palette = LocalBigPalette.current
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(call.startedAtMillis) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(1000L)
+        }
+    }
+    val who = CallActions.headline(call, stringResource(R.string.call_unknown))
+    val seconds = CallActions.durationSeconds(call, now)
+    val detail = if (seconds != null) "$who · ${CallActions.formatDuration(seconds)}" else who
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(palette.surfaceAccent.fill)
+            .focusBorder(RectangleShape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Icon(
+            Icons.Filled.Call,
+            contentDescription = null,
+            tint = palette.surfaceAccent.ink,
+            modifier = Modifier.size(32.dp),
+        )
+        Column(Modifier.padding(start = 12.dp)) {
+            Text(
+                text = stringResource(R.string.call_return),
+                color = palette.surfaceAccent.ink,
+                fontSize = bigSp(20f),
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = detail,
+                color = palette.surfaceAccent.ink,
+                fontSize = bigSp(16f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

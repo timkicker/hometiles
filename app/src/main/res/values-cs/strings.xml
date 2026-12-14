@@ -439,6 +439,7 @@
     <string name="incall_ended">Hovor ukončen</string>
     <string name="call_ongoing">Probíhá hovor. Klepnutím se k němu vrátíte</string>
     <string name="call_ongoing_channel">Probíhající hovor</string>
+    <string name="call_return">Zpět k hovoru</string>
     <string name="set_as_dialer">Použít jako telefonní aplikaci</string>
     <string name="set_as_dialer_hint">HomeTiles pak bude zobrazovat vlastní obrazovku hovoru</string>
     <string name="is_sms">HomeTiles je vaše aplikace pro zprávy</string>

@@ -443,6 +443,7 @@
     <string name="incall_ended">Звонок завершён</string>
     <string name="call_ongoing">Идёт разговор. Нажмите, чтобы вернуться к нему</string>
     <string name="call_ongoing_channel">Текущий звонок</string>
+    <string name="call_return">Вернуться к звонку</string>
     <string name="set_as_dialer">Использовать в качестве приложения для звонков</string>
     <string name="set_as_dialer_hint">HomeTiles будет отображать экран звонка самостоятельно</string>
     <string name="is_sms">HomeTiles - ваше приложение для обмена сообщениями</string>

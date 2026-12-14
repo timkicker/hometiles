@@ -115,6 +115,16 @@ object CallForeground {
  */
 object CallActions {
 
+    /**
+     * whether the home screen offers the way back to the call. the quiet notice alone was not
+     * enough: on the home screen nothing showed that a call still ran (Tim, 14.12.2026).
+     * ringing has its own full screen notice, an ending call is gone a moment later.
+     */
+    fun offersWayBack(status: CallStatus): Boolean = when (status) {
+        CallStatus.ACTIVE, CallStatus.HOLDING, CallStatus.DIALING, CallStatus.CONNECTING -> true
+        CallStatus.RINGING, CallStatus.DISCONNECTING, CallStatus.DISCONNECTED, CallStatus.OTHER -> false
+    }
+
     fun availableFor(view: CallView): List<CallAction> = when (view.status) {
         // a withheld number cannot be written to, and a button that promises a message and
         // then sends none is worse than no button. see `PhoneNumbers.isDialable`.

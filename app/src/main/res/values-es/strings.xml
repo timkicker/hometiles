@@ -448,6 +448,7 @@
     <string name="incall_ended">Llamada terminada</string>
     <string name="call_ongoing">Llamada en curso. Toque para volver a ella</string>
     <string name="call_ongoing_channel">Llamada en curso</string>
+    <string name="call_return">Volver a la llamada</string>
     <string name="set_as_dialer">Usar como aplicación de teléfono</string>
     <string name="set_as_dialer_hint">HomeTiles muestra entonces la pantalla de llamada</string>
     <string name="is_sms">HomeTiles es su aplicación de mensajes</string>

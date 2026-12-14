@@ -43,6 +43,22 @@ class CallWayBackTest {
         assertTrue("the running notice outlives the call.", "CallNotifications.clearOngoing(this)" in removed)
     }
 
+    /** the quiet notice alone was missed: nothing on the home screen said a call ran (14.12.2026). */
+    @Test
+    fun `the home screen leads back to a running call`() {
+        val main = Quelltext.withoutComments("dev/kicker/hometiles/MainActivity.kt")
+        val bar = Quelltext.cut(main, "InCallRepository.call.collectAsStateWithLifecycle()", "HomeRolePrompt {")
+        assertTrue("the home screen does not ask which calls get the way back.", "CallActions.offersWayBack(" in bar)
+        assertTrue("the bar does not open the call screen.", "InCallActivity::class.java" in bar)
+    }
+
+    @Test
+    fun `the running notice is not folded away`() {
+        val show = Quelltext.cut(notices, "fun showOngoing(", "fun clearOngoing(")
+        assertTrue("the running notice sits on a low channel again.", "NotificationManager.IMPORTANCE_DEFAULT" in show)
+        assertTrue("the running notice channel would ring.", "setSound(null, null)" in show)
+    }
+
     @Test
     fun `the channel survives the sms clean up`() {
         assertFalse(

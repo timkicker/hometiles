@@ -447,6 +447,7 @@
     <string name="incall_ended">Appel terminé</string>
     <string name="call_ongoing">Appel en cours. Touchez pour y revenir</string>
     <string name="call_ongoing_channel">Appel en cours</string>
+    <string name="call_return">Revenir à l’appel</string>
     <string name="set_as_dialer">Utiliser comme application téléphone</string>
     <string name="set_as_dialer_hint">HomeTiles affiche alors lui-même l’écran d’appel</string>
     <string name="is_sms">HomeTiles est votre application de messages</string>

@@ -422,6 +422,7 @@
     <string name="incall_ended">Arama bitti</string>
     <string name="call_ongoing">Arama sürüyor. Geri dönmek için dokunun</string>
     <string name="call_ongoing_channel">Süren arama</string>
+    <string name="call_return">Aramaya dön</string>
     <string name="set_as_dialer">Telefon uygulaması yap</string>
     <string name="set_as_dialer_hint">HomeTiles arama ekranını kendisi gösterir</string>
     <string name="is_sms">HomeTiles mesaj uygulamanız</string>
