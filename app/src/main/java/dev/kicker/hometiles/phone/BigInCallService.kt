@@ -42,6 +42,7 @@ class BigInCallService : InCallService() {
             // key - the call ran with no screen and no notice, and nothing to hang up with
             // (issue #2, probe call on the emulator 25.10.2026).
             if (state == Call.STATE_ACTIVE && ringing.remove(call)) openCallScreen()
+            recordByItself(call)
         }
         override fun onDetailsChanged(call: Call, details: Call.Details) = publish(call)
     }
@@ -98,6 +99,19 @@ class BigInCallService : InCallService() {
         runCatching { setAudioRoute(AudioRoutes.toTelecom(route)) }
     }
 
+    /** "record every call": once taken, and only the first call starts it. */
+    private fun recordByItself(call: Call) {
+        val always = ConfigStore.get(this).current.phone.recordCalls
+        if (!CallRecording.startsByItself(always, statusOf(call.state))) return
+        CallRecorder.start(this, whoIs(call))
+    }
+
+    /** the name from the phone book, or the number. */
+    private fun whoIs(call: Call): String {
+        val number = call.details?.handle?.schemeSpecificPart.orEmpty()
+        return CallerName.lookup(this, number) ?: number
+    }
+
     /**
      * [Call.Details.getCallDirection] arrived with android 10. the state a call carries when
      * it turns up says the same thing: one that was dialled starts out connecting, one that
@@ -126,6 +140,8 @@ class BigInCallService : InCallService() {
         call.unregisterCallback(callback)
         CallNotifications.clear(this)
         if (calls.isEmpty()) {
+            // the last call is gone, so is the recording; it would otherwise run on.
+            CallRecorder.stop(this)
             CallNotifications.clearOngoing(this)
             proximity.hold(false)
             InCallRepository.detach()
@@ -136,6 +152,7 @@ class BigInCallService : InCallService() {
 
     /** telecom can unbind with a call still listed; the screen must not stay off without us. */
     override fun onDestroy() {
+        CallRecorder.stop(this)
         CallNotifications.clearOngoing(this)
         proximity.hold(false)
         super.onDestroy()

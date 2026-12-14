@@ -98,11 +98,11 @@ class PermissionsTest {
 
     /** and the number itself is a reminder: it should not grow unnoticed. */
     @Test
-    fun `there are seventeen permissions`() {
+    fun `there are eighteen permissions`() {
         assertEquals(
             "the number of permissions has changed. each one is a promise outwards - that " +
                 "belongs seen, not only translated.",
-            17,
+            18,
             permissions().size,
         )
     }

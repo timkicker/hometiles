@@ -457,6 +457,8 @@ data class PhoneConfig(
      * clears the number here too.
      */
     val lastSeenMissedAt: Long = 0L,
+    /** record every call once it is taken. off: recording a call is a choice made per call. */
+    val recordCalls: Boolean = false,
 )
 
 @Serializable

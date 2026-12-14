@@ -17,8 +17,14 @@ object CallerPhotoSize {
     /** the same `spacedBy(8.dp)` as in the layout. */
     const val ROW_GAP_DP = 8f
 
-    /** name (up to two lines) and state above it. */
-    const val HEADER_DP = 120f
+    /** name (up to two lines) and the state line below it. */
+    const val HEADER_DP = 140f
+
+    /**
+     * the duration line, as high as a finger needs for the record button beside it, in every
+     * state so that taking a call moves nothing.
+     */
+    const val STATE_LINE_DP = 48f
 
     /**
      * empty space above the buttons, `PLAN.md` 4.6 ("against mis-taps with the ear").

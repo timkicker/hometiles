@@ -83,6 +83,11 @@ object Intents {
             .setData(android.net.Uri.fromParts("package", context.packageName, null))
     }
 
+    /** where the accessibility part of call recording is switched on. */
+    fun accessibilitySettings(context: Context) = start(context) {
+        Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+    }
+
     fun notificationListenerSettings(context: Context) = start(context) {
         Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     }

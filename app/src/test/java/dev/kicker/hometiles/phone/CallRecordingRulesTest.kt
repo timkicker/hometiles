@@ -1,0 +1,66 @@
+package dev.kicker.hometiles.phone
+
+import dev.kicker.hometiles.Quelltext
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * call recording (Tim, 14.12.2026). android hands a normal app silence during a call; only
+ * an app with an accessibility service gets `VOICE_RECOGNITION`. see `CallRecording`.
+ */
+class CallRecordingRulesTest {
+
+    private val recorder = Quelltext.withoutComments("dev/kicker/hometiles/phone/CallRecorder.kt")
+    private val service = Quelltext.withoutComments("dev/kicker/hometiles/phone/BigInCallService.kt")
+    private val screen = Quelltext.withoutComments("dev/kicker/hometiles/phone/InCallActivity.kt")
+
+    @Test
+    fun `the recorder uses the one source android allows during a call`() {
+        assertTrue("not VOICE_RECOGNITION.", "AudioSource.VOICE_RECOGNITION" in recorder)
+        listOf("AudioSource.MIC", "AudioSource.VOICE_CALL", "AudioSource.VOICE_COMMUNICATION").forEach {
+            assertFalse("$it records silence or needs a system app.", it in recorder)
+        }
+    }
+
+    @Test
+    fun `the accessibility part sees nothing`() {
+        val xml = File("src/main/res/xml/call_record_access.xml").readText()
+        assertTrue("it could read the screen.", "android:canRetrieveWindowContent=\"false\"" in xml)
+        assertFalse("it listens to events.", "accessibilityEventTypes" in xml)
+        val access = Quelltext.withoutComments("dev/kicker/hometiles/phone/CallRecordAccess.kt")
+        assertTrue("it reacts to events.", "onAccessibilityEvent(event: AccessibilityEvent?) = Unit" in access)
+    }
+
+    @Test
+    fun `the setup check asks for the real service`() {
+        assertEquals(CallRecordAccess::class.java.name, CallRecordSetup.SERVICE)
+    }
+
+    @Test
+    fun `the recording ends with the last call`() {
+        val removed = Quelltext.cut(service, "override fun onCallRemoved(call: Call)", "override fun onDestroy")
+        val empty = Quelltext.cut(removed, "if (calls.isEmpty())", "} else")
+        assertTrue("the recording runs on after the last call.", "CallRecorder.stop(this)" in empty)
+        val destroy = Quelltext.cut(service, "override fun onDestroy()", "override fun ")
+        assertTrue("the recording runs on after telecom let go.", "CallRecorder.stop(this)" in destroy)
+    }
+
+    @Test
+    fun `record every call follows the setting`() {
+        val changed = Quelltext.cut(service, "override fun onStateChanged(call: Call, state: Int)", "override fun onDetailsChanged")
+        assertTrue("a call that is taken is never checked.", "recordByItself(call)" in changed)
+        val byItself = Quelltext.cut(service, "private fun recordByItself(call: Call)", "private fun ")
+        assertTrue("the setting is not read.", "phone.recordCalls" in byItself)
+        assertTrue("the decision is not CallRecording's.", "CallRecording.startsByItself(" in byItself)
+    }
+
+    @Test
+    fun `the record button keeps the button rows where they are`() {
+        val line = Quelltext.cut(screen, "Modifier.height(CallerPhotoSize.STATE_LINE_DP.dp)", "val other = current.otherName")
+        assertTrue("the record button is not beside the duration.", "RecordButton(" in line)
+        assertFalse("the record button became a row of its own.", "CallAction.RECORD" in screen)
+    }
+}

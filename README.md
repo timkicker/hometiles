@@ -121,6 +121,9 @@ All optional, asked for only when a feature needs them.
 | `USE_FULL_SCREEN_INTENT` | an incoming call on a sleeping screen |
 | `VIBRATE` | feedback on a press |
 | `WAKE_LOCK` | the screen off at the ear during a call |
+| `RECORD_AUDIO` | recording a call, only when you ask for it |
+
+Recording a call also needs HomeTiles call recording switched on under Accessibility, because Android hands every other app silence during a call. That service reads nothing on the screen and presses nothing.
 
 No `INTERNET` and no `QUERY_ALL_PACKAGES`.
 

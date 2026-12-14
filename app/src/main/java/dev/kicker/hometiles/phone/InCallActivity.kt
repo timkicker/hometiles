@@ -1,6 +1,15 @@
 package dev.kicker.hometiles.phone
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.Icon
+import dev.kicker.hometiles.ui.focusBorder
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -86,6 +95,33 @@ import dev.kicker.hometiles.ui.theme.LocalBigPalette
  */
 class InCallActivity : HomeTilesActivity() {
 
+    /** who the waiting recording is for, while android asks for the microphone. */
+    private var recordFor: String? = null
+
+    private val askMicrophone =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val who = recordFor ?: return@registerForActivityResult
+            recordFor = null
+            if (granted) record(who)
+        }
+
+    /**
+     * the microphone first, then the accessibility part, which only the settings can switch
+     * on: in the middle of a call a notice says where, the call screen stays.
+     */
+    private fun record(who: String) {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            recordFor = who
+            askMicrophone.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        if (!CallRecordSetup.enabled(this)) {
+            Notice.show(this, R.string.call_record_not_ready)
+            return
+        }
+        if (!CallRecorder.start(this, who)) Notice.show(this, R.string.call_record_failed)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -94,6 +130,7 @@ class InCallActivity : HomeTilesActivity() {
         setContent {
             val config by store.config.collectAsStateWithLifecycle()
             val view by InCallRepository.call.collectAsStateWithLifecycle()
+            val recording by CallRecorder.recording.collectAsStateWithLifecycle()
             var showKeypad by remember { mutableStateOf(false) }
             // a phone with keys sends the tone at once and opens the keypad with it, so the
             // rest goes there and what was sent can be seen. before, the keys only reached a
@@ -277,16 +314,35 @@ class InCallActivity : HomeTilesActivity() {
                                     textAlign = TextAlign.Center,
                                     maxLines = 2,
                                 )
-                                Text(
-                                    text = CallActions.durationSeconds(current, now)
-                                        ?.let(CallActions::formatDuration)
-                                        ?: stringResource(statusLabel(current.status)),
-                                    color = palette.onBackground,
-                                    fontSize = dpSp(20f),
-                                    // the duration ticks every second and would wobble without
-                                    // tabular figures. `PLAN.md` 3.7.
-                                    style = tabularFigures(),
-                                )
+                                // one height in every state, with or without the record button:
+                                // taking the call must not move anything below.
+                                Row(
+                                    modifier = Modifier.height(CallerPhotoSize.STATE_LINE_DP.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = CallActions.durationSeconds(current, now)
+                                            ?.let(CallActions::formatDuration)
+                                            ?: stringResource(statusLabel(current.status)),
+                                        color = palette.onBackground,
+                                        fontSize = dpSp(20f),
+                                        // the duration ticks every second and would wobble
+                                        // without tabular figures. `PLAN.md` 3.7.
+                                        style = tabularFigures(),
+                                    )
+                                    if (CallRecording.offeredFor(current.status)) {
+                                        RecordButton(
+                                            recording = recording,
+                                            onClick = {
+                                                if (recording) {
+                                                    CallRecorder.stop(this@InCallActivity)
+                                                } else {
+                                                    record(current.name ?: current.number)
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
                                 // a second call while one is running: without this row only the
                                 // new caller would stand here and the one still on the line would
                                 // be nowhere to be seen.
@@ -392,6 +448,31 @@ class InCallActivity : HomeTilesActivity() {
             CallAction.REJECT_WITH_TEXT -> { openReplies(); null }
         }
         if (outcome?.isFailure == true) Notice.show(this, R.string.call_action_failed)
+    }
+}
+
+/** an icon beside the duration, so the button rows stay as they are (tim, 14.12.2026). */
+@Composable
+private fun RecordButton(recording: Boolean, onClick: () -> Unit) {
+    val palette = LocalBigPalette.current
+    val surface = if (recording) palette.surfaceDanger else palette.surfaceDefault
+    Box(
+        modifier = Modifier
+            .padding(start = 16.dp)
+            .size(CallerPhotoSize.STATE_LINE_DP.dp)
+            .clip(CircleShape)
+            .background(surface.fill)
+            .focusBorder(CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = if (recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord,
+            // the name a screen reader says; the icon alone carries no words.
+            contentDescription = stringResource(if (recording) R.string.call_record_stop else R.string.call_record),
+            tint = if (recording) surface.ink else palette.danger,
+            modifier = Modifier.size(28.dp),
+        )
     }
 }
 

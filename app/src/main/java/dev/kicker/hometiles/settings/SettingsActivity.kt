@@ -128,6 +128,7 @@ import dev.kicker.hometiles.data.FontChoice
 import dev.kicker.hometiles.data.ContactsConfig
 import androidx.compose.material.icons.filled.Person
 import dev.kicker.hometiles.phone.CallBlocking
+import dev.kicker.hometiles.phone.CallRecordSetup
 import dev.kicker.hometiles.phone.DialerRole
 import dev.kicker.hometiles.phone.SpeedDial
 import dev.kicker.hometiles.sms.MessagesSettingsList
@@ -322,6 +323,14 @@ class SettingsActivity : HomeTilesActivity() {
             val askDialerRole = rememberLauncherForActivityResult(
                 ActivityResultContracts.StartActivityForResult(),
             ) { }
+
+            // "record every call" goes on only with the microphone, or every call would be
+            // recorded as nothing.
+            val askMicrophone = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission(),
+            ) { granted ->
+                if (granted) store.update { it.copy(phone = it.phone.copy(recordCalls = true)) }
+            }
 
             // the battery text goes out without anyone at the phone, so the right to send has
             // to be there beforehand. asked when the switch goes on, like the location above.
@@ -878,6 +887,21 @@ class SettingsActivity : HomeTilesActivity() {
                             onChange = { updated -> store.update { it.copy(phone = updated) } },
                             hasPhoneRole = remember(resumes.intValue) {
                                 DialerRole.held(this@SettingsActivity)
+                            },
+                            recordReady = remember(resumes.intValue) {
+                                CallRecordSetup.enabled(this@SettingsActivity)
+                            },
+                            onRecordSetup = {
+                                Intents.accessibilitySettings(this@SettingsActivity)
+                            },
+                            onRecordAlways = { on ->
+                                val granted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
+                                    PackageManager.PERMISSION_GRANTED
+                                if (on && !granted) {
+                                    askMicrophone.launch(Manifest.permission.RECORD_AUDIO)
+                                } else {
+                                    store.update { it.copy(phone = it.phone.copy(recordCalls = on)) }
+                                }
                             },
                             onDialerApp = {
                                 val roleIntent = Intents.dialerRoleIntent(this@SettingsActivity)
@@ -2600,6 +2624,11 @@ private fun CallTypesList(
      * see `HomeTilesActivity.resumes`.
      */
     hasPhoneRole: Boolean,
+    /** the accessibility part is on, see `CallRecordSetup`. from outside, like the role. */
+    recordReady: Boolean = false,
+    onRecordSetup: () -> Unit = {},
+    /** switching "record every call" on asks for the microphone first. */
+    onRecordAlways: (Boolean) -> Unit = {},
 ) {
     val palette = LocalBigPalette.current
     var blockedText by remember(phone.blockedNumbers) { mutableStateOf(CallBlocking.format(phone.blockedNumbers)) }
@@ -2736,6 +2765,28 @@ private fun CallTypesList(
                 secondary = stringResource(R.string.call_speaker_out_hint),
                 surface = if (phone.speakerOnOutgoing) palette.surfaceAccent else palette.surfaceDefault,
                 onClick = { onChange(phone.copy(speakerOnOutgoing = !phone.speakerOnOutgoing)) },
+            )
+        }
+        // tim, 14.12.2026. setting up comes first: without it every recording is silence.
+        item { BigHeading(stringResource(R.string.call_record_heading)) }
+        item {
+            BigRow(
+                label = stringResource(
+                    if (recordReady) R.string.call_record_setup_on else R.string.call_record_setup_off,
+                ),
+                secondary = stringResource(R.string.call_record_setup_hint),
+                surface = if (recordReady) palette.surfaceAccent else palette.surfaceDefault,
+                onClick = onRecordSetup,
+            )
+        }
+        item {
+            BigRow(
+                label = stringResource(
+                    if (phone.recordCalls) R.string.call_record_always_on else R.string.call_record_always_off,
+                ),
+                secondary = stringResource(R.string.call_record_always_hint),
+                surface = if (phone.recordCalls) palette.surfaceAccent else palette.surfaceDefault,
+                onClick = { onRecordAlways(!phone.recordCalls) },
             )
         }
         // issue #23. the hint says where it shows, or switching it on a phone looks broken.
