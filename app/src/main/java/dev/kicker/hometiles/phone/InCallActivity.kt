@@ -282,7 +282,7 @@ class InCallActivity : HomeTilesActivity() {
                                         size = config.phone.callerPhoto,
                                         availableDp = usableHeightDp,
                                         // beside the buttons nothing of theirs is below it.
-                                        buttons = if (beside) 0 else CallActions.inRows(rows).size,
+                                        buttons = if (beside) 0 else CallActions.inRows(rows, CallRecording.offeredFor(current.status)).size,
                                         notice = current.otherName != null &&
                                             current.status == CallStatus.RINGING,
                                     )
@@ -359,7 +359,7 @@ class InCallActivity : HomeTilesActivity() {
                                 Box(Modifier.weight(1f))
                             }
 
-                            CallActions.inRows(rows).forEach { line ->
+                            CallActions.inRows(rows, CallRecording.offeredFor(current.status)).forEach { line ->
                                 val row: @Composable (CallAction, Modifier, Boolean) -> Unit = { action, place, half ->
                                     ActionRow(
                                         action = action,

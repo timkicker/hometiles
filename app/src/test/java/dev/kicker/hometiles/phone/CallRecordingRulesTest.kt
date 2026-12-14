@@ -59,7 +59,7 @@ class CallRecordingRulesTest {
 
     @Test
     fun `record shares the hold row instead of adding one`() {
-        val rows = Quelltext.cut(screen, "CallActions.inRows(rows).forEach { line ->", "if (beside)")
+        val rows = Quelltext.cut(screen, "CallActions.inRows(rows, CallRecording.offeredFor(current.status)).forEach { line ->", "if (beside)")
         assertTrue("record is not beside hold.", "line.single() in CallRecording.SHARES_ROW_WITH" in rows && "RecordRow(" in rows)
         assertFalse("record became a row of its own.", "CallAction.RECORD" in screen)
         assertTrue("hold is not in the shared row.", CallAction.HOLD in CallRecording.SHARES_ROW_WITH)

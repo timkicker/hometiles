@@ -159,14 +159,15 @@ object CallActions {
 
     /**
      * the actions as rows on the screen. mute and the sound route share one row, mute on the
-     * left; hold shares its row with record (see `CallRecording.SHARES_ROW_WITH`). full width
-     * stay hang up and what closes the list, so the screen reads full, two halves, two halves,
-     * full: with one halved row among full ones it looked lopsided (tim, 14.12.2026).
+     * left; hold shares its row with record when [recordOffered] (see
+     * `CallRecording.SHARES_ROW_WITH`). full rows come first in their order, the halved ones
+     * after them as one block: one split row between full ones looked lopsided, and so did a
+     * full keypad under the halves (tim, 14.12.2026).
      */
-    fun inRows(actions: List<CallAction>): List<List<CallAction>> {
+    fun inRows(actions: List<CallAction>, recordOffered: Boolean = false): List<List<CallAction>> {
         val mute = actions.firstOrNull { it in MUTE_ROW }
         val sound = actions.firstOrNull { it in SOUND_ROW }
-        return actions.mapNotNull { action ->
+        val rows = actions.mapNotNull { action ->
             when {
                 mute == null || sound == null -> listOf(action)
                 action == mute -> listOf(mute, sound)
@@ -174,6 +175,8 @@ object CallActions {
                 else -> listOf(action)
             }
         }
+        val halved = rows.filter { it.size > 1 || (recordOffered && it.single() in CallRecording.SHARES_ROW_WITH) }
+        return (rows - halved.toSet()) + halved
     }
 
     private val MUTE_ROW = setOf(CallAction.MUTE, CallAction.UNMUTE)

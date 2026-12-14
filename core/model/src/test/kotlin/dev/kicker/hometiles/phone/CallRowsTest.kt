@@ -3,7 +3,7 @@ package dev.kicker.hometiles.phone
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** how the call actions stand on the screen: full, two halves, two halves, full. */
+/** how the call actions stand on the screen: the full rows, then the halves as one block. */
 class CallRowsTest {
 
     private fun view(status: CallStatus, muted: Boolean = false) = CallView(
@@ -15,14 +15,14 @@ class CallRowsTest {
     )
 
     @Test
-    fun `a running call has hang up and keypad wide and two pairs between`() {
-        val rows = CallActions.inRows(CallActions.availableFor(view(CallStatus.ACTIVE)))
+    fun `a running call has hang up and keypad wide on top and the halves below`() {
+        val rows = CallActions.inRows(CallActions.availableFor(view(CallStatus.ACTIVE)), recordOffered = true)
         assertEquals(
             listOf(
                 listOf(CallAction.HANG_UP),
+                listOf(CallAction.KEYPAD),
                 listOf(CallAction.MUTE, CallAction.SPEAKER),
                 listOf(CallAction.HOLD),
-                listOf(CallAction.KEYPAD),
             ),
             rows,
         )
