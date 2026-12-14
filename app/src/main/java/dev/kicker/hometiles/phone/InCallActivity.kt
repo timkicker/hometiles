@@ -3,13 +3,17 @@ package dev.kicker.hometiles.phone
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.LocalTextStyle
+import dev.kicker.hometiles.ui.fittedSingleLineDp
+import dev.kicker.hometiles.ui.focusBorder
+import dev.kicker.hometiles.ui.theme.BigSurface
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.Icon
-import dev.kicker.hometiles.ui.focusBorder
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -314,35 +318,16 @@ class InCallActivity : HomeTilesActivity() {
                                     textAlign = TextAlign.Center,
                                     maxLines = 2,
                                 )
-                                // one height in every state, with or without the record button:
-                                // taking the call must not move anything below.
-                                Row(
-                                    modifier = Modifier.height(CallerPhotoSize.STATE_LINE_DP.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = CallActions.durationSeconds(current, now)
-                                            ?.let(CallActions::formatDuration)
-                                            ?: stringResource(statusLabel(current.status)),
-                                        color = palette.onBackground,
-                                        fontSize = dpSp(20f),
-                                        // the duration ticks every second and would wobble
-                                        // without tabular figures. `PLAN.md` 3.7.
-                                        style = tabularFigures(),
-                                    )
-                                    if (CallRecording.offeredFor(current.status)) {
-                                        RecordButton(
-                                            recording = recording,
-                                            onClick = {
-                                                if (recording) {
-                                                    CallRecorder.stop(this@InCallActivity)
-                                                } else {
-                                                    record(current.name ?: current.number)
-                                                }
-                                            },
-                                        )
-                                    }
-                                }
+                                Text(
+                                    text = CallActions.durationSeconds(current, now)
+                                        ?.let(CallActions::formatDuration)
+                                        ?: stringResource(statusLabel(current.status)),
+                                    color = palette.onBackground,
+                                    fontSize = dpSp(20f),
+                                    // the duration ticks every second and would wobble without
+                                    // tabular figures. `PLAN.md` 3.7.
+                                    style = tabularFigures(),
+                                )
                                 // a second call while one is running: without this row only the
                                 // new caller would stand here and the one still on the line would
                                 // be nowhere to be seen.
@@ -375,18 +360,43 @@ class InCallActivity : HomeTilesActivity() {
                             }
 
                             rows.forEach { action ->
-                                ActionRow(
-                                    action = action,
-                                    keypadOpen = showKeypad,
-                                    route = current.audioRoute,
-                                ) {
-                                    perform(
+                                val row: @Composable (Modifier, Boolean) -> Unit = { place, half ->
+                                    ActionRow(
                                         action = action,
-                                        toggleKeypad = { showKeypad = !showKeypad },
-                                        openAudio = { audioChoice = true },
-                                        openReplies = { replyChoice = true },
-                                        openMembers = { memberChoice = true },
-                                    )
+                                        keypadOpen = showKeypad,
+                                        route = current.audioRoute,
+                                        modifier = place,
+                                        half = half,
+                                    ) {
+                                        perform(
+                                            action = action,
+                                            toggleKeypad = { showKeypad = !showKeypad },
+                                            openAudio = { audioChoice = true },
+                                            openReplies = { replyChoice = true },
+                                            openMembers = { memberChoice = true },
+                                        )
+                                    }
+                                }
+                                // record shares the hold row: a sixth row does not fit three
+                                // inches, and a button of its own up top stood apart (tim,
+                                // 14.12.2026).
+                                if (action in CallRecording.SHARES_ROW_WITH && CallRecording.offeredFor(current.status)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        row(Modifier.weight(1f), true)
+                                        RecordRow(
+                                            recording = recording,
+                                            modifier = Modifier.weight(1f),
+                                            onClick = {
+                                                if (recording) {
+                                                    CallRecorder.stop(this@InCallActivity)
+                                                } else {
+                                                    record(current.name ?: current.number)
+                                                }
+                                            },
+                                        )
+                                    }
+                                } else {
+                                    row(Modifier, false)
                                 }
                             }
                     }
@@ -451,28 +461,60 @@ class InCallActivity : HomeTilesActivity() {
     }
 }
 
-/** an icon beside the duration, so the button rows stay as they are (tim, 14.12.2026). */
+/**
+ * the right half of the hold row. while it records it takes the accent colour and a tap
+ * stops it. not red: red is hanging up (tim, 14.12.2026).
+ */
 @Composable
-private fun RecordButton(recording: Boolean, onClick: () -> Unit) {
+private fun RecordRow(recording: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val palette = LocalBigPalette.current
-    val surface = if (recording) palette.surfaceDanger else palette.surfaceDefault
-    Box(
-        modifier = Modifier
-            .padding(start = 16.dp)
-            .size(CallerPhotoSize.STATE_LINE_DP.dp)
-            .clip(CircleShape)
+    HalfRow(
+        label = stringResource(if (recording) R.string.call_record_stop else R.string.call_record),
+        icon = if (recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord,
+        surface = if (recording) palette.surfaceAccent else palette.surfaceDefault,
+        modifier = modifier,
+        onClick = onClick,
+    )
+}
+
+/**
+ * half a button row: the icon over the word, the word on one line and as large as it fits.
+ * beside each other as in a full row, "Aufnehmen" broke into two lines and "Mettre en
+ * attente" was cut (emulator, 14.12.2026).
+ */
+@Composable
+private fun HalfRow(
+    label: String,
+    icon: ImageVector,
+    surface: BigSurface,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(LocalCornerRadius.current)
+    BoxWithConstraints(
+        modifier = modifier
+            .height(72.dp)
+            .clip(shape)
             .background(surface.fill)
-            .focusBorder(CircleShape)
-            .clickable(onClick = onClick),
+            .focusBorder(shape, surface.fill)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = if (recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord,
-            // the name a screen reader says; the icon alone carries no words.
-            contentDescription = stringResource(if (recording) R.string.call_record_stop else R.string.call_record),
-            tint = if (recording) surface.ink else palette.danger,
-            modifier = Modifier.size(28.dp),
-        )
+        // the theme's face, as in the full rows; a bare TextStyle fell back to the system one.
+        val style = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold)
+        val width = maxWidth
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, contentDescription = null, tint = surface.ink, modifier = Modifier.size(28.dp))
+            Text(
+                text = label,
+                color = surface.ink,
+                fontSize = dpSp(fittedSingleLineDp(label, style, desiredDp = 20f, maxWidth = width, minDp = 12f)),
+                style = style,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 
@@ -481,6 +523,9 @@ private fun ActionRow(
     action: CallAction,
     keypadOpen: Boolean = false,
     route: AudioRoute = AudioRoute.EARPIECE,
+    modifier: Modifier = Modifier,
+    /** the left half of a shared row, see [HalfRow]. */
+    half: Boolean = false,
     onClick: () -> Unit,
 ) {
     val palette = LocalBigPalette.current
@@ -492,38 +537,44 @@ private fun ActionRow(
         CallAction.REJECT_WITH_TEXT -> palette.surfaceDefault
         else -> palette.surfaceDefault
     }
-    BigRow(
-        label = stringResource(
-            when {
-                action == CallAction.KEYPAD && keypadOpen -> R.string.incall_keypad_hide
-                // the audio row says where the sound goes; otherwise one would have to tap
-                // it to find out.
-                action == CallAction.AUDIO -> audioLabel(route)
-                else -> actionLabel(action)
-            },
-        ),
-        icon = when (action) {
-            CallAction.ANSWER -> Icons.Filled.Call
-            CallAction.REJECT, CallAction.HANG_UP -> Icons.Filled.CallEnd
-            CallAction.MUTE -> Icons.Filled.MicOff
-            CallAction.UNMUTE -> Icons.Filled.Mic
-            CallAction.SPEAKER -> Icons.Filled.VolumeUp
-            CallAction.SPEAKER_OFF -> Icons.Filled.VolumeOff
-            CallAction.HOLD -> Icons.Filled.Pause
-            CallAction.UNHOLD -> Icons.Filled.PlayArrow
-            CallAction.SWITCH -> Icons.Filled.SwapCalls
-            CallAction.MERGE -> Icons.Filled.CallMerge
-            CallAction.MEMBERS -> Icons.Filled.People
-            CallAction.AUDIO -> when (route) {
-                AudioRoute.SPEAKER -> Icons.Filled.VolumeUp
-                AudioRoute.BLUETOOTH -> Icons.Filled.Bluetooth
-                AudioRoute.EARPIECE -> Icons.Filled.PhoneInTalk
-            }
-            CallAction.KEYPAD -> Icons.Filled.Dialpad
-            CallAction.REJECT_WITH_TEXT -> Icons.Filled.Message
+    val label = stringResource(
+        when {
+            action == CallAction.KEYPAD && keypadOpen -> R.string.incall_keypad_hide
+            // the audio row says where the sound goes; otherwise one would have to tap
+            // it to find out.
+            action == CallAction.AUDIO -> audioLabel(route)
+            else -> actionLabel(action)
         },
+    )
+    val icon = when (action) {
+        CallAction.ANSWER -> Icons.Filled.Call
+        CallAction.REJECT, CallAction.HANG_UP -> Icons.Filled.CallEnd
+        CallAction.MUTE -> Icons.Filled.MicOff
+        CallAction.UNMUTE -> Icons.Filled.Mic
+        CallAction.SPEAKER -> Icons.Filled.VolumeUp
+        CallAction.SPEAKER_OFF -> Icons.Filled.VolumeOff
+        CallAction.HOLD -> Icons.Filled.Pause
+        CallAction.UNHOLD -> Icons.Filled.PlayArrow
+        CallAction.SWITCH -> Icons.Filled.SwapCalls
+        CallAction.MERGE -> Icons.Filled.CallMerge
+        CallAction.MEMBERS -> Icons.Filled.People
+        CallAction.AUDIO -> when (route) {
+            AudioRoute.SPEAKER -> Icons.Filled.VolumeUp
+            AudioRoute.BLUETOOTH -> Icons.Filled.Bluetooth
+            AudioRoute.EARPIECE -> Icons.Filled.PhoneInTalk
+        }
+        CallAction.KEYPAD -> Icons.Filled.Dialpad
+        CallAction.REJECT_WITH_TEXT -> Icons.Filled.Message
+    }
+    if (half) {
+        HalfRow(label = label, icon = icon, surface = surface, modifier = modifier, onClick = onClick)
+        return
+    }
+    BigRow(
+        label = label,
+        icon = icon,
         surface = surface,
-        modifier = Modifier.height(72.dp),
+        modifier = modifier.height(72.dp),
         onClick = onClick,
     )
 }

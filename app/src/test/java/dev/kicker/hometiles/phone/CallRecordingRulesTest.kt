@@ -58,9 +58,16 @@ class CallRecordingRulesTest {
     }
 
     @Test
-    fun `the record button keeps the button rows where they are`() {
-        val line = Quelltext.cut(screen, "Modifier.height(CallerPhotoSize.STATE_LINE_DP.dp)", "val other = current.otherName")
-        assertTrue("the record button is not beside the duration.", "RecordButton(" in line)
-        assertFalse("the record button became a row of its own.", "CallAction.RECORD" in screen)
+    fun `record shares the hold row instead of adding one`() {
+        val rows = Quelltext.cut(screen, "rows.forEach { action ->", "if (beside)")
+        assertTrue("record is not beside hold.", "action in CallRecording.SHARES_ROW_WITH" in rows && "RecordRow(" in rows)
+        assertFalse("record became a row of its own.", "CallAction.RECORD" in screen)
+        assertTrue("hold is not in the shared row.", CallAction.HOLD in CallRecording.SHARES_ROW_WITH)
+    }
+
+    @Test
+    fun `a running recording is not red, red is hanging up`() {
+        val record = Quelltext.cut(screen, "private fun RecordRow(", "private fun HalfRow(")
+        assertFalse("recording looks like hang up.", "surfaceDanger" in record)
     }
 }

@@ -444,8 +444,8 @@
     <string name="call_ongoing">Идёт разговор. Нажмите, чтобы вернуться к нему</string>
     <string name="call_ongoing_channel">Текущий звонок</string>
     <string name="call_return">Вернуться к звонку</string>
-    <string name="call_record">Записать звонок</string>
-    <string name="call_record_stop">Остановить запись</string>
+    <string name="call_record">Запись</string>
+    <string name="call_record_stop">Стоп</string>
     <string name="call_record_not_ready">Запись ещё не настроена. Настройки, Телефон, Запись звонков</string>
     <string name="call_record_failed">Запись не началась</string>
     <string name="call_record_heading">Запись звонков</string>

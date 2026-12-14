@@ -423,8 +423,8 @@
     <string name="call_ongoing">Arama sürüyor. Geri dönmek için dokunun</string>
     <string name="call_ongoing_channel">Süren arama</string>
     <string name="call_return">Aramaya dön</string>
-    <string name="call_record">Aramayı kaydet</string>
-    <string name="call_record_stop">Kaydı durdur</string>
+    <string name="call_record">Kaydet</string>
+    <string name="call_record_stop">Bitir</string>
     <string name="call_record_not_ready">Kayıt henüz ayarlanmadı. Ayarlar, Telefon, Aramaları kaydet</string>
     <string name="call_record_failed">Kayıt başlamadı</string>
     <string name="call_record_heading">Aramaları kaydet</string>

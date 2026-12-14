@@ -443,8 +443,8 @@
     <string name="call_ongoing">Gespräch läuft. Tippen führt zurück</string>
     <string name="call_ongoing_channel">Laufendes Gespräch</string>
     <string name="call_return">Zurück zum Anruf</string>
-    <string name="call_record">Anruf aufnehmen</string>
-    <string name="call_record_stop">Aufnahme beenden</string>
+    <string name="call_record">Aufnehmen</string>
+    <string name="call_record_stop">Stopp</string>
     <string name="call_record_not_ready">Die Aufnahme ist noch nicht eingerichtet. Einstellungen, Telefon, Anrufe aufnehmen</string>
     <string name="call_record_failed">Die Aufnahme hat nicht begonnen</string>
     <string name="call_record_heading">Anrufe aufnehmen</string>

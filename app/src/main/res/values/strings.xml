@@ -444,8 +444,8 @@
     <string name="call_ongoing">Call in progress. Tap to go back to it</string>
     <string name="call_ongoing_channel">Running call</string>
     <string name="call_return">Back to the call</string>
-    <string name="call_record">Record the call</string>
-    <string name="call_record_stop">Stop recording</string>
+    <string name="call_record">Record</string>
+    <string name="call_record_stop">Stop</string>
     <string name="call_record_not_ready">Recording is not set up yet. Settings, Phone, Record calls</string>
     <string name="call_record_failed">The recording did not start</string>
     <string name="call_record_heading">Record calls</string>

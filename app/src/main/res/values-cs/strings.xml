@@ -440,8 +440,8 @@
     <string name="call_ongoing">Probíhá hovor. Klepnutím se k němu vrátíte</string>
     <string name="call_ongoing_channel">Probíhající hovor</string>
     <string name="call_return">Zpět k hovoru</string>
-    <string name="call_record">Nahrát hovor</string>
-    <string name="call_record_stop">Zastavit nahrávání</string>
+    <string name="call_record">Nahrávat</string>
+    <string name="call_record_stop">Stop</string>
     <string name="call_record_not_ready">Nahrávání ještě není nastavené. Nastavení, Telefon, Nahrávat hovory</string>
     <string name="call_record_failed">Nahrávání se nespustilo</string>
     <string name="call_record_heading">Nahrávat hovory</string>

@@ -448,8 +448,8 @@
     <string name="call_ongoing">Chiamata in corso. Tocchi per tornarci</string>
     <string name="call_ongoing_channel">Chiamata in corso</string>
     <string name="call_return">Torna alla chiamata</string>
-    <string name="call_record">Registra la chiamata</string>
-    <string name="call_record_stop">Ferma la registrazione</string>
+    <string name="call_record">Registra</string>
+    <string name="call_record_stop">Ferma</string>
     <string name="call_record_not_ready">La registrazione non è ancora attiva. Impostazioni, Telefono, Registra chiamate</string>
     <string name="call_record_failed">La registrazione non è partita</string>
     <string name="call_record_heading">Registra chiamate</string>

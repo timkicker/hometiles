@@ -21,7 +21,10 @@ object CallRecording {
     /** the folder under Music, where any player and file app finds the recordings. */
     const val FOLDER = "HomeTiles"
 
-    /** a held call keeps its button, or a running recording could not be stopped. */
+    /** the row record shares, halved: hold, or what stands in its place. */
+    val SHARES_ROW_WITH = setOf(CallAction.HOLD, CallAction.UNHOLD, CallAction.SWITCH)
+
+    /** a held call keeps record, or a running recording could not be stopped. */
     fun offeredFor(status: CallStatus): Boolean =
         status == CallStatus.ACTIVE || status == CallStatus.HOLDING
 
