@@ -47,9 +47,15 @@ class CallWayBackTest {
     @Test
     fun `the home screen leads back to a running call`() {
         val main = Quelltext.withoutComments("dev/kicker/hometiles/MainActivity.kt")
-        val bar = Quelltext.cut(main, "InCallRepository.call.collectAsStateWithLifecycle()", "HomeRolePrompt {")
+        val bar = Quelltext.cut(main, "InCallRepository.call.collectAsStateWithLifecycle()", "battery = battery,")
         assertTrue("the home screen does not ask which calls get the way back.", "CallActions.offersWayBack(" in bar)
-        assertTrue("the bar does not open the call screen.", "InCallActivity::class.java" in bar)
+        assertTrue("the call does not reach the header.", "call = wayBack" in bar)
+        assertTrue("the header does not open the call screen.", "InCallActivity::class.java" in bar)
+        // a bar of its own above the header squeezed the grid (Tim, 14.12.2026).
+        assertTrue(
+            "a header switched off hides the running call.",
+            "config.appearance.showHeader || wayBack != null" in bar,
+        )
     }
 
     @Test

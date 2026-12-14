@@ -40,6 +40,17 @@ import java.text.SimpleDateFormat
 import dev.kicker.hometiles.data.ClockDisplay
 import java.util.Date
 import java.util.Locale
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextStyle
+import dev.kicker.hometiles.phone.CallActions
+import dev.kicker.hometiles.phone.CallView
+import kotlinx.coroutines.delay
 
 /**
  * a bar over the grid with time, date and battery.
@@ -54,6 +65,8 @@ fun HomeHeader(
     clock: ClockDisplay,
     clockScale: Float = 1.0f,
     modifier: Modifier = Modifier,
+    call: CallView? = null,
+    onCall: () -> Unit = {},
 ) {
     val palette = LocalBigPalette.current
     val scale = LocalTextScale.current
@@ -95,10 +108,25 @@ fun HomeHeader(
                 ).dp,
             )
             .clip(RoundedCornerShape(LocalCornerRadius.current))
-            .background(palette.emptyTile)
+            // a running call takes the header's place and size. a bar of its own above it
+            // squeezed the whole grid (Tim, 14.12.2026).
+            .then(
+                if (call == null) {
+                    Modifier.background(palette.emptyTile)
+                } else {
+                    Modifier
+                        .background(palette.surfaceAccent.fill)
+                        .focusBorder(RoundedCornerShape(LocalCornerRadius.current))
+                        .clickable(onClick = onCall)
+                },
+            )
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (call != null) {
+            CallInHeader(call, leftWidth, scale, fraction)
+            return@Row
+        }
         Column(modifier = Modifier.weight(1f)) {
             if (ClockFormat.showsTime(clock, onTile = false)) {
                 val time = timeFormat.format(Date(now))
@@ -193,6 +221,96 @@ fun HomeHeader(
                             .background(if (low) palette.danger else palette.onBackground),
                     )
                 }
+            }
+        }
+    }
+}
+
+/** who is on the line and for how long, where the clock and the battery stand otherwise. */
+@Composable
+private fun RowScope.CallInHeader(call: CallView, leftWidth: Float, scale: Float, fraction: Float?) {
+    val palette = LocalBigPalette.current
+    val ink = palette.surfaceAccent.ink
+    // the clock above ticks by the minute, a call is counted in seconds.
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(call.startedAtMillis) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(1000L)
+        }
+    }
+    Icon(
+        imageVector = Icons.Filled.Call,
+        contentDescription = null,
+        tint = ink,
+        modifier = Modifier.padding(end = 12.dp).size(dpSp(32f * scale).value.dp),
+    )
+    Column(modifier = Modifier.weight(1f)) {
+        val title = stringResource(R.string.call_return)
+        val titleStyle = TextStyle(fontWeight = FontWeight.Bold)
+        Text(
+            text = title,
+            color = ink,
+            fontSize = dpSp(
+                fittedSingleLineDp(
+                    text = title,
+                    style = titleStyle,
+                    desiredDp = 22f * scale,
+                    maxWidth = (leftWidth - 44f * scale).coerceAtLeast(40f).dp,
+                    minDp = 14f,
+                ),
+            ),
+            style = titleStyle,
+            maxLines = 1,
+            softWrap = false,
+        )
+        Text(
+            text = CallActions.headline(call, stringResource(R.string.call_unknown)),
+            color = ink,
+            fontSize = dpSp(16f * scale),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    Column(horizontalAlignment = Alignment.End) {
+        val seconds = CallActions.durationSeconds(call, now)
+        if (seconds != null) {
+            val duration = CallActions.formatDuration(seconds)
+            val durationStyle = tabularFigures().copy(fontWeight = FontWeight.Bold)
+            Text(
+                text = duration,
+                color = ink,
+                // the battery's room on the right, measured like the percent that stands there.
+                fontSize = dpSp(
+                    fittedSingleLineDp(
+                        text = duration,
+                        style = durationStyle,
+                        desiredDp = 20f * scale,
+                        maxWidth = ClockFormat.batteryWidthDp(scale).dp,
+                    ),
+                ),
+                style = durationStyle,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+        // the battery stays in sight during a long call, as a bar only.
+        if (fraction != null) {
+            Box(
+                Modifier
+                    .padding(top = 4.dp)
+                    .width(72.dp)
+                    .height(8.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(ink.copy(alpha = 0.25f)),
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(fraction)
+                        .clip(RoundedCornerShape(50))
+                        .background(ink),
+                )
             }
         }
     }
