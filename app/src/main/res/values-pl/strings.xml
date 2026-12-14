@@ -443,6 +443,7 @@
     <string name="incall_ended">Połączenie zakończone</string>
     <string name="call_ongoing">Trwa połączenie. Dotknij, aby do niego wrócić</string>
     <string name="call_ongoing_channel">Trwające połączenie</string>
+    <string name="call_return">Wróć do rozmowy</string>
     <string name="set_as_dialer">Używaj jako aplikacji Telefon</string>
     <string name="set_as_dialer_hint">HomeTiles sam wyświetli ekran połączenia</string>
     <string name="is_sms">HomeTiles jest Twoją aplikacją do wiadomości</string>
