@@ -210,10 +210,21 @@ fun BigRow(
                     )
                     if (fontFamily != null) step.copy(fontFamily = fontFamily) else step
                 }
-                val style = remember(label, scale, widthPx, fontFamily) {
+                // where the height is fixed the whole label has to fit it too: in landscape on
+                // the call screen "Send a message" broke into two lines of which only one had
+                // room, and read "Send a mess..." (emulator, 14.12.2026).
+                val style = remember(label, scale, widthPx, maxHeightPx, fontFamily) {
                     val word = AnnotatedString(longestWord(label))
-                    steps.firstOrNull { measurer.measure(word, it).size.width <= widthPx }
-                        ?: steps.last()
+                    val heightFixed = maxHeightPx != Constraints.Infinity
+                    steps.firstOrNull { step ->
+                        measurer.measure(word, step).size.width <= widthPx &&
+                            (!heightFixed || measurer.measure(
+                                text = AnnotatedString(label),
+                                style = step,
+                                maxLines = 2,
+                                constraints = Constraints(maxWidth = widthPx),
+                            ).let { !it.hasVisualOverflow && it.size.height <= maxHeightPx })
+                    } ?: steps.last()
                 }
                 // three lines when three lines have room, measured and not guessed: in a
                 // list the height is open, on the call screen it is fixed at 72 dp, and a
