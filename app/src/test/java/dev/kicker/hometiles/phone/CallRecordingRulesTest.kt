@@ -72,4 +72,19 @@ class CallRecordingRulesTest {
         assertFalse("recording looks like hang up.", "surfaceDanger" in record)
         assertFalse("recording takes the accent, which can read as green.", "surfaceAccent" in record)
     }
+
+    @Test
+    fun `stop names the recording`() {
+        // a bare "Stop" beside hold read as ending the call (tim, 14.12.2026).
+        val bare = java.io.File("src/main/res").listFiles()!!
+            .filter { it.name.startsWith("values") }
+            .mapNotNull { dir ->
+                val strings = java.io.File(dir, "strings.xml").takeIf { it.exists() }?.readText()
+                val stop = strings?.let {
+                    Regex("<string name=\"call_record_stop\">([^<]*)</string>").find(it)?.groupValues?.get(1)
+                }
+                stop?.takeIf { ' ' !in it.trim() }?.let { "${dir.name}: $it" }
+            }
+        assertEquals("one word cannot say what it stops.", emptyList<String>(), bare)
+    }
 }

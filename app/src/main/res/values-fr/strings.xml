@@ -449,7 +449,7 @@
     <string name="call_ongoing_channel">Appel en cours</string>
     <string name="call_return">Revenir à l’appel</string>
     <string name="call_record">Enregistrer</string>
-    <string name="call_record_stop">Stop</string>
+    <string name="call_record_stop">Arrêt enreg.</string>
     <string name="call_record_not_ready">L’enregistrement n’est pas encore configuré. Réglages, Téléphone, Enregistrer les appels</string>
     <string name="call_record_failed">L’enregistrement n’a pas démarré</string>
     <string name="call_record_heading">Enregistrer les appels</string>

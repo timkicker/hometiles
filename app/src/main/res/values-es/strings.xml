@@ -450,7 +450,7 @@
     <string name="call_ongoing_channel">Llamada en curso</string>
     <string name="call_return">Volver a la llamada</string>
     <string name="call_record">Grabar</string>
-    <string name="call_record_stop">Detener</string>
+    <string name="call_record_stop">Parar grab.</string>
     <string name="call_record_not_ready">La grabación aún no está configurada. Ajustes, Teléfono, Grabar llamadas</string>
     <string name="call_record_failed">La grabación no se ha iniciado</string>
     <string name="call_record_heading">Grabar llamadas</string>

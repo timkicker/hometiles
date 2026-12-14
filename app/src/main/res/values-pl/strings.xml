@@ -445,7 +445,7 @@
     <string name="call_ongoing_channel">Trwające połączenie</string>
     <string name="call_return">Wróć do rozmowy</string>
     <string name="call_record">Nagrywaj</string>
-    <string name="call_record_stop">Zakończ</string>
+    <string name="call_record_stop">Stop nagr.</string>
     <string name="call_record_not_ready">Nagrywanie nie jest jeszcze ustawione. Ustawienia, Telefon, Nagrywaj rozmowy</string>
     <string name="call_record_failed">Nagrywanie się nie rozpoczęło</string>
     <string name="call_record_heading">Nagrywaj rozmowy</string>
