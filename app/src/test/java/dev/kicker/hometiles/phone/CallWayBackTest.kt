@@ -51,10 +51,11 @@ class CallWayBackTest {
         assertTrue("the home screen does not ask which calls get the way back.", "CallActions.offersWayBack(" in bar)
         assertTrue("the call does not reach the header.", "call = wayBack" in bar)
         assertTrue("the header does not open the call screen.", "InCallActivity::class.java" in bar)
-        // a bar of its own above the header squeezed the grid (Tim, 14.12.2026).
+        // a bar of its own, or a header that only shows up for the call, squeezed the grid
+        // (Tim, 14.12.2026).
         assertTrue(
-            "a header switched off hides the running call.",
-            "config.appearance.showHeader || wayBack != null" in bar,
+            "a running call changes whether the header is there and squeezes the grid.",
+            "if (config.appearance.showHeader) {" in bar && "wayBack != null" !in bar,
         )
     }
 

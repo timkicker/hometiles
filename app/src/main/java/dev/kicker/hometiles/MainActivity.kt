@@ -553,9 +553,9 @@ class MainActivity : HomeTilesActivity() {
                     if (editMode) {
                         EditModeBanner { editMode = false }
                     }
-                    // a running call shows in the header, and with the header switched off it
-                    // takes the header's place for as long as the call runs (Tim, 14.12.2026).
-                    if (config.appearance.showHeader || wayBack != null) {
+                    // a running call shows in the header. with the header switched off the
+                    // notice is the way back: nothing may push the grid around (Tim, 14.12.2026).
+                    if (config.appearance.showHeader) {
                         HomeHeader(
                             call = wayBack,
                             onCall = {
