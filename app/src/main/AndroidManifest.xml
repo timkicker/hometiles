@@ -206,6 +206,21 @@
                 android:resource="@xml/call_record_access" />
         </service>
 
+        <!-- the lock tile (issue #38). a service of its own, apart from the recording one:
+             switching on the one does not hand over the other. -->
+        <service
+            android:name=".safety.ScreenLockAccess"
+            android:exported="true"
+            android:label="@string/screen_lock_access_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/screen_lock_access" />
+        </service>
+
         <!-- phone, messages, contacts and settings each have a task of their own, so they
              stand in recent apps and one can switch away and back (user mail 02.12.2026).
              in the home screen's task they were never listed and home cleared them. -->

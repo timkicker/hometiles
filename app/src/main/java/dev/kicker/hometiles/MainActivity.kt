@@ -1,5 +1,6 @@
 package dev.kicker.hometiles
 
+import dev.kicker.hometiles.safety.ScreenLock
 import android.app.role.RoleManager
 import android.content.ComponentName
 import android.Manifest
@@ -959,6 +960,7 @@ class MainActivity : HomeTilesActivity() {
                         .putExtra(ContactsActivity.EXTRA_FAVOURITES, true)
                         .ownTask(),
                 )
+                Builtin.LOCK_SCREEN -> ScreenLock.lock(this)
                 Builtin.RECENT_APPS -> startActivity(
                     Intent(this, AppDrawerActivity::class.java)
                         .putExtra(AppDrawerActivity.EXTRA_RECENT, true),

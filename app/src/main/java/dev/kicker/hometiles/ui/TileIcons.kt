@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tune
@@ -60,6 +61,7 @@ fun Builtin.icon(): ImageVector = when (this) {
     Builtin.CALL_LOG -> Icons.Filled.History
     Builtin.FAVOURITES -> Icons.Filled.Star
     Builtin.RECENT_APPS -> Icons.Filled.Restore
+    Builtin.LOCK_SCREEN -> Icons.Filled.Lock
 }
 
 fun Builtin.labelRes(): Int = when (this) {
@@ -90,4 +92,5 @@ fun Builtin.labelRes(): Int = when (this) {
     Builtin.CALL_LOG -> R.string.calllog
     Builtin.FAVOURITES -> R.string.favourites
     Builtin.RECENT_APPS -> R.string.apps_recent
+    Builtin.LOCK_SCREEN -> R.string.lock_screen
 }

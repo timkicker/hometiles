@@ -16,6 +16,8 @@ enum class Builtin {
     WIFI, BLUETOOTH, AIRPLANE, RINGER, SIGNAL,
     MOBILE_DATA, LOCATION, BRIGHTNESS, ANDROID_SETTINGS, CALL_LOG,
     FAVOURITES, RECENT_APPS,
+    /** issue #38. last, so no stored tile changes its meaning. */
+    LOCK_SCREEN,
 }
 
 @Serializable
