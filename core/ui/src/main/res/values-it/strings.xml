@@ -9,6 +9,7 @@
     <string name="intent_no_app">Nessuna app di questo telefono può farlo</string>
     <string name="intent_no_permission">HomeTiles non ha il permesso di farlo</string>
     <string name="keypad_backspace">Cancella l’ultima cifra</string>
+    <string name="keypad_clear">Cancella tutte le cifre</string>
     <string name="search_clear">Cancella la ricerca</string>
     <string name="permission_allow">Consenti l’accesso</string>
     <string name="permission_blocked">Android non chiede più. Può ancora consentirlo nelle impostazioni di sistema.</string>

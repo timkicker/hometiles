@@ -180,6 +180,7 @@ fun PinGate(
                     if (acceptOnComplete && onCheck(entered)) onAccept(entered)
                 },
                 onBackspace = { entered = entered.dropLast(1); wrong = false },
+                onClear = { entered = ""; wrong = false },
             )
         }
 

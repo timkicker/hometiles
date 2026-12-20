@@ -8,6 +8,7 @@
     <string name="intent_no_app">No app on this phone can do that</string>
     <string name="intent_no_permission">HomeTiles is not allowed to do that</string>
     <string name="keypad_backspace">Delete last digit</string>
+    <string name="keypad_clear">Delete all digits</string>
     <string name="search_clear">Clear the search</string>
     <string name="permission_allow">Allow access</string>
     <string name="permission_blocked">Android no longer asks. You can still allow it in the system settings.</string>

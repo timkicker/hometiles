@@ -3,6 +3,7 @@
     <string name="intent_no_app">Tohle neumí žádná aplikace v tomto telefonu</string>
     <string name="intent_no_permission">HomeTiles to nemá povoleno</string>
     <string name="keypad_backspace">Smazat poslední číslici</string>
+    <string name="keypad_clear">Smazat všechny číslice</string>
     <string name="search_clear">Vymazat hledání</string>
     <string name="permission_allow">Povolit přístup</string>
     <string name="permission_blocked">Android se už neptá. Povolit to můžete v nastavení systému.</string>

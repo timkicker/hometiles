@@ -8,6 +8,7 @@
     <string name="intent_no_app">Bu telefondaki hiçbir uygulama bunu yapamaz</string>
     <string name="intent_no_permission">HomeTiles’ın buna izni yok</string>
     <string name="keypad_backspace">Son rakamı sil</string>
+    <string name="keypad_clear">Tüm rakamları sil</string>
     <string name="search_clear">Aramayı temizle</string>
     <string name="permission_allow">Erişime izin ver</string>
     <string name="permission_blocked">Android artık sormuyor. Yine de sistem ayarlarından izin verebilirsiniz.</string>

@@ -3,6 +3,7 @@
     <string name="intent_no_app">На этом телефоне нет приложения, которое это умеет</string>
     <string name="intent_no_permission">HomeTiles не разрешено это делать</string>
     <string name="keypad_backspace">Стереть последнюю цифру</string>
+    <string name="keypad_clear">Стереть все цифры</string>
     <string name="search_clear">Очистить поиск</string>
     <string name="permission_allow">Разрешить доступ</string>
     <string name="permission_blocked">Android больше не спрашивает. Разрешить можно в системных настройках.</string>

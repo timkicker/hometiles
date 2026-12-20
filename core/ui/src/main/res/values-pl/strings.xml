@@ -8,6 +8,7 @@
     <string name="intent_no_app">Żadna aplikacja na tym telefonie nie może tego zrobić</string>
     <string name="intent_no_permission">HomeTiles nie ma uprawnień do tej czynności</string>
     <string name="keypad_backspace">Usuń ostatnią cyfrę</string>
+    <string name="keypad_clear">Usuń wszystkie cyfry</string>
     <string name="search_clear">Wyczyść wyszukiwanie</string>
     <string name="permission_allow">Zezwól na dostęp</string>
     <string name="permission_blocked">Android nie pyta już o dostęp. Nadal możesz go przyznać w ustawieniach systemu.</string>

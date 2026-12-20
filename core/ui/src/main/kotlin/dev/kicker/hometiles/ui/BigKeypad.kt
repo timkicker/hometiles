@@ -58,6 +58,8 @@ fun BigKeypad(
     onDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
     modifier: Modifier = Modifier,
+    /** holding delete empties the whole entry (issue #36), instead of one tap per digit. */
+    onClear: (() -> Unit)? = null,
     onLongDigit: ((Char) -> Unit)? = null,
     /** short hint under the digit, such as the speed-dial name. */
     hintFor: (Char) -> String? = { null },
@@ -213,6 +215,8 @@ fun BigKeypad(
                         "⌫" -> KeypadKey(
                             Modifier.weight(1f).then(slot),
                             onClick = onBackspace,
+                            onLongClick = onClear,
+                            longClickLabel = onClear?.let { stringResource(R.string.keypad_clear) },
                             // without a description the key is silent to TalkBack and not
                             // findable in the tree at all.
                             description = stringResource(R.string.keypad_backspace),
@@ -261,6 +265,8 @@ private fun KeypadKey(
     onClick: () -> Unit,
     description: String,
     onLongClick: (() -> Unit)? = null,
+    /** what holding does, said by TalkBack; without it holding is a secret. */
+    longClickLabel: String? = null,
     content: @Composable () -> Unit,
 ) {
     val palette = LocalBigPalette.current
@@ -272,7 +278,7 @@ private fun KeypadKey(
             .background(palette.emptyTile)
             .then(if (border != null) Modifier.border(3.dp, border, RoundedCornerShape(LocalCornerRadius.current)) else Modifier)
             .focusBorder(RoundedCornerShape(LocalCornerRadius.current))
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick, onLongClickLabel = longClickLabel)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
         content = { content() },

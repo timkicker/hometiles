@@ -8,6 +8,7 @@
     <string name="intent_no_app">Keine App auf diesem Telefon kann das</string>
     <string name="intent_no_permission">HomeTiles darf das nicht</string>
     <string name="keypad_backspace">Letzte Ziffer löschen</string>
+    <string name="keypad_clear">Alle Ziffern löschen</string>
     <string name="search_clear">Suche löschen</string>
     <string name="permission_allow">Zugriff erlauben</string>
     <string name="permission_blocked">Android fragt nicht mehr. In den Systemeinstellungen lässt es sich trotzdem erlauben.</string>
