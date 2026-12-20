@@ -1,0 +1,1 @@
+In the dialler a button next to the number copies or pastes it and holding the delete key clears it. With no number typed, the last number you dialled is offered and a tap puts it in without calling. In the call log you can now also write a message. A new tile locks the screen. When a second call rings during a call, you can hold the first one or end it and answer.

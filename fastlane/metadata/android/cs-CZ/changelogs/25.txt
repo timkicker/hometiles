@@ -1,0 +1,1 @@
+Tlačítko vedle čísla ho zkopíruje nebo vloží jiné. Podržením klávesy mazání se smaže celé číslo. Když ještě nic není napsané, nabídne se naposledy volané číslo; klepnutí ho jen vepíše a nevolá. Z historie hovorů teď jde i napsat zprávu. Nová dlaždice zamyká obrazovku. Když během hovoru zazvoní druhý, můžete první podržet nebo ukončit a přijmout.
