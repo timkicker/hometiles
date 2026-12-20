@@ -25,6 +25,30 @@ class CallLogRepository(context: Context) {
         CallLogGrouping.group(readEntries(limit), mode)
     }
 
+    /**
+     * the number dialled last, for the call row on an empty keypad (issue #39). null without
+     * the read permission or with no outgoing call that can be dialled again.
+     */
+    suspend fun lastDialed(): String? = withContext(Dispatchers.IO) {
+        if (!hasPermission()) return@withContext null
+        runCatching {
+            appContext.contentResolver.query(
+                CallLog.Calls.CONTENT_URI,
+                arrayOf(CallLog.Calls.NUMBER),
+                "${CallLog.Calls.TYPE} = ?",
+                arrayOf(CallLog.Calls.OUTGOING_TYPE.toString()),
+                "${CallLog.Calls.DATE} DESC",
+            )?.use { cursor ->
+                var found: String? = null
+                while (found == null && cursor.moveToNext()) {
+                    found = cursor.getString(0)?.let(PhoneNumbers::clean)
+                        ?.takeIf(PhoneNumbers::isDialable)
+                }
+                found
+            }
+        }.getOrNull()
+    }
+
     private fun readEntries(limit: Int): List<CallEntry> {
         val projection = arrayOf(
             CallLog.Calls._ID,

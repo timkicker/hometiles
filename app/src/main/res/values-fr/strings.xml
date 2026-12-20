@@ -339,6 +339,12 @@
     <string name="transfer_confirm_folders">Cette sauvegarde contient %1$s avec %2$s et %3$s. La charger remplace votre configuration actuelle.</string>
     <string name="transfer_confirm_yes">Charger</string>
     <string name="dialer_hint">Saisissez un numéro</string>
+    <string name="dialer_copy">Copier le numéro</string>
+    <string name="dialer_copied">Numéro copié</string>
+    <string name="dialer_paste">Coller un numéro</string>
+    <string name="dialer_paste_none">Aucun numéro à coller</string>
+    <string name="dialer_number_choice">Copier ou coller</string>
+    <string name="dialer_last_number">Dernier numéro</string>
     <string name="dialer_call">Appeler</string>
     <string name="dialer_emergency_handover">Les numéros d’urgence sont confiés au téléphone du système. Appuyez sur appeler là-bas.</string>
     <string name="calllog_permission">HomeTiles a besoin du journal d’appels pour l’afficher.</string>
@@ -417,6 +423,8 @@
     <string name="sos_location_on">La position est ajoutée</string>
     <string name="sos_location_off">La position n’est pas ajoutée</string>
     <string name="incall_answer">Répondre</string>
+    <string name="incall_hold_and_answer">Mettre en attente et répondre</string>
+    <string name="incall_end_and_answer">Raccrocher et répondre</string>
     <string name="incall_reject">Refuser</string>
     <string name="incall_hangup">Raccrocher</string>
     <string name="incall_mute">Couper le micro</string>
@@ -461,6 +469,11 @@
     <string name="call_record_always_hint">Rangé dans Musique, dossier HomeTiles</string>
     <string name="call_record_access_label">Enregistrement d’appels HomeTiles</string>
     <string name="call_record_access_description">Permet à HomeTiles d’enregistrer les appels. Il ne lit rien à l’écran et n’appuie sur rien.</string>
+    <string name="lock_screen">Verrouiller l’écran</string>
+    <string name="screen_lock_access_label">Verrouillage d’écran HomeTiles</string>
+    <string name="screen_lock_access_description">Permet à la tuile de verrouillage d’éteindre et de verrouiller l’écran. Il ne lit rien à l’écran et n’appuie sur rien d’autre.</string>
+    <string name="lock_screen_switch_on">Activez ici « Verrouillage d’écran HomeTiles » puis touchez à nouveau la tuile</string>
+    <string name="lock_screen_needs_android_9">Verrouiller depuis une tuile nécessite Android 9 ou plus récent</string>
     <string name="set_as_dialer">Utiliser comme application téléphone</string>
     <string name="set_as_dialer_hint">HomeTiles affiche alors lui-même l’écran d’appel</string>
     <string name="is_sms">HomeTiles est votre application de messages</string>

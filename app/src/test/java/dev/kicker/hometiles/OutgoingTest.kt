@@ -93,6 +93,9 @@ class OutgoingTest {
     private val mayGoOutThroughIntents = mapOf(
         "ContactsActivity.kt" to "a tap on a contact in the list",
         "MainActivity.kt" to "a contact tile, and the pin flow before it",
+        "DialerActivity.kt" to
+            "the \"write a message\" row under the call log question; it only opens the " +
+                "messages app on that number",
     )
 
     /**

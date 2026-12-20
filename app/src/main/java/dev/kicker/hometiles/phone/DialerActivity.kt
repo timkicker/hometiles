@@ -1,5 +1,15 @@
 package dev.kicker.hometiles.phone
 
+import androidx.compose.material.icons.automirrored.filled.Message
+import androidx.compose.material.icons.automirrored.filled.CallMade
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.ui.semantics.Role
+import dev.kicker.hometiles.ui.theme.LocalCornerRadius
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.size
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -130,6 +140,14 @@ class DialerActivity : HomeTilesActivity() {
             // people into the app settings, and nothing comes back from there.
 var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermission()) }
             var assigningKey by remember { mutableStateOf<Char?>(null) }
+            var numberChoice by remember { mutableStateOf(false) }
+            var lastDialed by remember { mutableStateOf<String?>(null) }
+            LaunchedEffect(logGranted, resumes.intValue) {
+                lastDialed = callLog.lastDialed()
+            }
+            var canPaste by remember(resumes.intValue) {
+                mutableStateOf(NumberClipboard.hasText(this@DialerActivity))
+            }
             var missedOnly by rememberSaveable { mutableStateOf(intent?.getBooleanExtra(EXTRA_MISSED, false) == true) }
             val openedOnLog = remember {
                 intent?.getBooleanExtra(EXTRA_MISSED, false) == true ||
@@ -328,6 +346,18 @@ var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermiss
                         )
                         return@Box
                     }
+                    if (numberChoice) {
+                        NumberChoice(
+                            typed = typed,
+                            canPaste = canPaste,
+                            onPaste = { typed = it },
+                            onClose = {
+                                numberChoice = false
+                                canPaste = NumberClipboard.hasText(this@DialerActivity)
+                            },
+                        )
+                        return@Box
+                    }
                     when (tab) {
                         Tab.KEYPAD -> {
                             // issue #23: on a tablet the people stand beside the keys. a tap
@@ -371,6 +401,12 @@ var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermiss
                                     }
                                 },
                                 onBackspace = { typed = typed.dropLast(1) },
+                                onClear = { typed = "" },
+                                canPaste = canPaste,
+                                onNumberChoice = { numberChoice = true },
+                                onPasteNow = { pasteInto(this@DialerActivity) { typed = it } },
+                                lastDialed = lastDialed,
+                                onRedial = { typed = it },
                                 onCall = { dial(typed) { askCall.launch(Manifest.permission.CALL_PHONE) } },
                                 onLog = { tab = Tab.LOG },
                                 above = if (side == KeypadSide.ABOVE) listEntry else null,
@@ -484,6 +520,11 @@ var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermiss
                                     dial(chosen) { askCall.launch(Manifest.permission.CALL_PHONE) }
                                 }
                             },
+                            onMessage = {
+                                val chosen = pendingCall?.second
+                                pendingCall = null
+                                if (chosen != null) Intents.sms(this@DialerActivity, chosen)
+                            },
                             onAskDelete = { label, ids -> pendingDelete = label to ids },
                             onCancelDelete = { pendingDelete = null },
                             onConfirmDelete = {
@@ -552,6 +593,9 @@ var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermiss
     }
 }
 
+/** the copy and paste button beside the number: a tile corner, not a full row. */
+private val CHOICE_BUTTON = 56.dp
+
 @Composable
 private fun Keypad(
     typed: String,
@@ -565,6 +609,15 @@ private fun Keypad(
     onDigit: (Char) -> Unit,
     onLongDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
+    onClear: () -> Unit,
+    /** something to paste, judged without reading it. see NumberClipboard.hasText. */
+    canPaste: Boolean,
+    /** the button beside the number: copy and paste (issue #36). */
+    onNumberChoice: () -> Unit,
+    onPasteNow: () -> Unit,
+    /** the number dialled last, offered by the call row while nothing is typed (issue #39). */
+    lastDialed: String?,
+    onRedial: (String) -> Unit,
     onCall: () -> Unit,
     onLog: () -> Unit,
     /** the contacts above the keys, if they stand there (issue #23). */
@@ -574,6 +627,7 @@ private fun Keypad(
 ) {
     val palette = LocalBigPalette.current
     val dialable = PhoneNumbers.isDialable(typed)
+    val offersRedial = typed.isEmpty() && lastDialed != null
     // the keypad leads the focus itself and lets it out only towards a named anchor. without
     // one the call row, the change line and the contacts were unreachable by key (emulator,
     // 23.11.2026; in 0.1.16 already for the call row).
@@ -596,10 +650,13 @@ private fun Keypad(
                 .padding(horizontal = 4.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
+            // the button stands over the right end of the row and the text keeps clear of it.
+            val choiceShown = typed.isNotEmpty() || canPaste
+            val clear = if (choiceShown) Modifier.padding(end = CHOICE_BUTTON + 8.dp) else Modifier
             // the row is measured for a phone number: a whole sentence in the same size ran
             // off the right edge, so it stands small below instead.
             if (typed.isEmpty()) {
-                Column {
+                Column(clear) {
                     Text(
                         text = stringResource(R.string.dialer_hint),
                         color = palette.onBackground,
@@ -633,7 +690,7 @@ private fun Keypad(
                 // 330 dp instead of the real width. both cut the number without a mark.
                 val shown = PhoneNumbers.forTyping(typed)
                 val numberStyle = tabularFigures().copy(fontWeight = FontWeight.Bold)
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                BoxWithConstraints(Modifier.fillMaxWidth().then(clear)) {
                     Text(
                         text = shown,
                         color = palette.onBackground,
@@ -652,17 +709,44 @@ private fun Keypad(
                     )
                 }
             }
+            if (choiceShown) {
+                // empty, there is only one thing to do and it is done at once.
+                val choiceLabel = stringResource(
+                    if (typed.isEmpty()) R.string.dialer_paste else R.string.dialer_number_choice,
+                )
+                Box(
+                    modifier = Modifier.align(Alignment.CenterEnd).size(CHOICE_BUTTON)
+                        .clip(RoundedCornerShape(LocalCornerRadius.current))
+                        .background(palette.emptyTile)
+                        .focusBorder(RoundedCornerShape(LocalCornerRadius.current))
+                        .clickable(
+                            onClickLabel = choiceLabel,
+                            role = Role.Button,
+                            onClick = if (typed.isEmpty()) onPasteNow else onNumberChoice,
+                        )
+                        .semantics { contentDescription = choiceLabel },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (typed.isEmpty()) Icons.Filled.ContentPaste else Icons.Filled.ContentCopy,
+                        contentDescription = null,
+                        tint = palette.onBackground,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+            }
         }
         Box(Modifier.weight(1f)) {
             BigKeypad(
                 onDigit = onDigit,
                 onBackspace = onBackspace,
+                onClear = onClear,
                 onLongDigit = onLongDigit,
                 hintFor = hintFor,
                 extraKey = '+',
                 alsoTyped = setOf('*', '#'),
                 // without a number the call row is not a button and takes no focus.
-                below = if (dialable) callRow else logButton,
+                below = if (dialable || offersRedial) callRow else logButton,
                 above = if (changeable) changeRow else above,
                 before = before,
             )
@@ -677,7 +761,17 @@ private fun Keypad(
             true
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigRow(
+            // empty, the row offers the number dialled last. a tap puts it in and the same
+            // row dials it: two steps, as for anything typed, never a call from one touch.
+            val redial = lastDialed?.takeIf { typed.isEmpty() }
+            if (redial != null) BigRow(
+                label = stringResource(R.string.dialer_last_number),
+                secondary = PhoneNumbers.forDisplay(redial),
+                // the outgoing arrow, not a clock: the log button beside it is the clock.
+                icon = Icons.AutoMirrored.Filled.CallMade,
+                modifier = Modifier.weight(1f).focusRequester(callRow),
+                onClick = { onRedial(redial) },
+            ) else BigRow(
                 label = stringResource(R.string.dialer_call),
                 icon = Icons.Filled.Call,
                 // without a number this is not a button.
@@ -717,6 +811,8 @@ private fun CallList(
     onAskCall: (String, String) -> Unit,
     onCancelCall: () -> Unit,
     onConfirmCall: () -> Unit,
+    /** opens the messages app on this number; nothing is sent from here (issue #39). */
+    onMessage: () -> Unit,
     onAskDelete: (String, List<Long>) -> Unit,
     onCancelDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
@@ -829,6 +925,14 @@ private fun CallList(
                     icon = Icons.Filled.Call,
                     surface = palette.surfaceAccent,
                     onClick = onConfirmCall,
+                )
+            }
+            // writing instead of calling, the way the contact screen offers it (issue #39).
+            item {
+                BigRow(
+                    label = stringResource(R.string.contacts_action_sms),
+                    icon = Icons.AutoMirrored.Filled.Message,
+                    onClick = onMessage,
                 )
             }
             item { BigRow(label = stringResource(R.string.calllog_call_no), onClick = onCancelCall) }

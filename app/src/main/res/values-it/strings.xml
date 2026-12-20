@@ -339,6 +339,12 @@
     <string name="transfer_confirm_folders">Questa copia contiene %1$s con %2$s e %3$s. Caricarla sostituisce la sua configurazione attuale.</string>
     <string name="transfer_confirm_yes">Caricare</string>
     <string name="dialer_hint">Inserisca un numero</string>
+    <string name="dialer_copy">Copia il numero</string>
+    <string name="dialer_copied">Numero copiato</string>
+    <string name="dialer_paste">Incolla un numero</string>
+    <string name="dialer_paste_none">Nessun numero da incollare</string>
+    <string name="dialer_number_choice">Copia o incolla</string>
+    <string name="dialer_last_number">Ultimo numero</string>
     <string name="dialer_call">Chiamare</string>
     <string name="dialer_emergency_handover">I numeri di emergenza passano al telefono di sistema. Prema chiamare là.</string>
     <string name="calllog_permission">HomeTiles ha bisogno del registro chiamate per mostrarlo.</string>
@@ -417,6 +423,8 @@
     <string name="sos_location_on">La posizione viene aggiunta</string>
     <string name="sos_location_off">La posizione non viene aggiunta</string>
     <string name="incall_answer">Rispondere</string>
+    <string name="incall_hold_and_answer">Metti in attesa e rispondi</string>
+    <string name="incall_end_and_answer">Chiudi e rispondi</string>
     <string name="incall_reject">Rifiutare</string>
     <string name="incall_hangup">Riagganciare</string>
     <string name="incall_mute">Muto</string>
@@ -461,6 +469,11 @@
     <string name="call_record_always_hint">Salvate in Musica, cartella HomeTiles</string>
     <string name="call_record_access_label">Registrazione chiamate HomeTiles</string>
     <string name="call_record_access_description">Permette a HomeTiles di registrare le chiamate. Non legge nulla sullo schermo e non preme nulla.</string>
+    <string name="lock_screen">Blocca schermo</string>
+    <string name="screen_lock_access_label">Blocco schermo HomeTiles</string>
+    <string name="screen_lock_access_description">Permette al riquadro di blocco di spegnere e bloccare lo schermo. Non legge nulla sullo schermo e non preme nient’altro.</string>
+    <string name="lock_screen_switch_on">Attiva qui «Blocco schermo HomeTiles» e tocca di nuovo il riquadro</string>
+    <string name="lock_screen_needs_android_9">Bloccare da un riquadro richiede Android 9 o successivo</string>
     <string name="set_as_dialer">Usare come app telefono</string>
     <string name="set_as_dialer_hint">HomeTiles mostra allora da solo la schermata di chiamata</string>
     <string name="is_sms">HomeTiles è la sua app messaggi</string>

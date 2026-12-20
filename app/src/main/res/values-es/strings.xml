@@ -340,6 +340,12 @@
     <string name="transfer_confirm_folders">Esta copia tiene %1$s con %2$s y %3$s. Cargarla sustituye su configuración actual.</string>
     <string name="transfer_confirm_yes">Cargar</string>
     <string name="dialer_hint">Introduzca un número</string>
+    <string name="dialer_copy">Copiar el número</string>
+    <string name="dialer_copied">Número copiado</string>
+    <string name="dialer_paste">Pegar un número</string>
+    <string name="dialer_paste_none">No hay ningún número para pegar</string>
+    <string name="dialer_number_choice">Copiar o pegar</string>
+    <string name="dialer_last_number">Último número</string>
     <string name="dialer_call">Llamar</string>
     <string name="dialer_emergency_handover">Los números de emergencia pasan al teléfono del sistema. Pulse llamar allí.</string>
     <string name="calllog_permission">HomeTiles necesita el registro de llamadas para mostrarlo.</string>
@@ -418,6 +424,8 @@
     <string name="sos_location_on">La posición se añade</string>
     <string name="sos_location_off">La posición no se añade</string>
     <string name="incall_answer">Responder</string>
+    <string name="incall_hold_and_answer">Retener y contestar</string>
+    <string name="incall_end_and_answer">Colgar y contestar</string>
     <string name="incall_reject">Rechazar</string>
     <string name="incall_hangup">Colgar</string>
     <string name="incall_mute">Silenciar</string>
@@ -462,6 +470,11 @@
     <string name="call_record_always_hint">Se guarda en Música, carpeta HomeTiles</string>
     <string name="call_record_access_label">Grabación de llamadas de HomeTiles</string>
     <string name="call_record_access_description">Permite a HomeTiles grabar llamadas. No lee nada de la pantalla ni pulsa nada.</string>
+    <string name="lock_screen">Bloquear pantalla</string>
+    <string name="screen_lock_access_label">Bloqueo de pantalla de HomeTiles</string>
+    <string name="screen_lock_access_description">Permite que el mosaico de bloqueo apague y bloquee la pantalla. No lee nada de la pantalla ni pulsa nada más.</string>
+    <string name="lock_screen_switch_on">Activa aquí «Bloqueo de pantalla de HomeTiles» y vuelve a tocar el mosaico</string>
+    <string name="lock_screen_needs_android_9">Bloquear desde un mosaico requiere Android 9 o posterior</string>
     <string name="set_as_dialer">Usar como aplicación de teléfono</string>
     <string name="set_as_dialer_hint">HomeTiles muestra entonces la pantalla de llamada</string>
     <string name="is_sms">HomeTiles es su aplicación de mensajes</string>

@@ -335,6 +335,12 @@
     <string name="transfer_confirm_folders">В этой резервной копии: %1$s, %2$s и %3$s. Её загрузка заменит ваши текущие настройки.</string>
     <string name="transfer_confirm_yes">Загрузить</string>
     <string name="dialer_hint">Введите номер</string>
+    <string name="dialer_copy">Скопировать номер</string>
+    <string name="dialer_copied">Номер скопирован</string>
+    <string name="dialer_paste">Вставить номер</string>
+    <string name="dialer_paste_none">Нет номера для вставки</string>
+    <string name="dialer_number_choice">Копировать или вставить</string>
+    <string name="dialer_last_number">Последний номер</string>
     <string name="dialer_call">Позвонить</string>
     <string name="dialer_emergency_handover">Экстренные номера передаются системному приложению «Телефон». Нажмите там «Позвонить».</string>
     <string name="calllog_permission">HomeTiles нужен доступ к журналу звонков, чтобы показать его.</string>
@@ -413,6 +419,8 @@
     <string name="sos_location_on">Местоположение добавляется</string>
     <string name="sos_location_off">Местоположение не добавляется</string>
     <string name="incall_answer">Ответить</string>
+    <string name="incall_hold_and_answer">Удержать и ответить</string>
+    <string name="incall_end_and_answer">Завершить и ответить</string>
     <string name="incall_reject">Отклонить</string>
     <string name="incall_hangup">Повесить трубку</string>
     <string name="incall_mute">Выкл. микрофон</string>
@@ -457,6 +465,11 @@
     <string name="call_record_always_hint">Сохраняется в Музыке, в папке HomeTiles</string>
     <string name="call_record_access_label">Запись звонков HomeTiles</string>
     <string name="call_record_access_description">Позволяет HomeTiles записывать звонки. Ничего не читает с экрана и ничего не нажимает.</string>
+    <string name="lock_screen">Заблокировать экран</string>
+    <string name="screen_lock_access_label">Блокировка экрана HomeTiles</string>
+    <string name="screen_lock_access_description">Позволяет плитке блокировки выключить и заблокировать экран. Ничего не читает с экрана и больше ничего не нажимает.</string>
+    <string name="lock_screen_switch_on">Включите здесь «Блокировка экрана HomeTiles» и снова нажмите на плитку</string>
+    <string name="lock_screen_needs_android_9">Для блокировки с плитки нужен Android 9 или новее</string>
     <string name="set_as_dialer">Использовать в качестве приложения для звонков</string>
     <string name="set_as_dialer_hint">HomeTiles будет отображать экран звонка самостоятельно</string>
     <string name="is_sms">HomeTiles - ваше приложение для обмена сообщениями</string>

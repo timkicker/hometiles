@@ -335,6 +335,12 @@
     <string name="transfer_confirm_folders">Kopia zawiera %1$s, %2$s i %3$s. Jej wczytanie zastąpi obecną konfigurację.</string>
     <string name="transfer_confirm_yes">Wczytaj</string>
     <string name="dialer_hint">Wpisz numer</string>
+    <string name="dialer_copy">Kopiuj numer</string>
+    <string name="dialer_copied">Numer skopiowany</string>
+    <string name="dialer_paste">Wklej numer</string>
+    <string name="dialer_paste_none">Brak numeru do wklejenia</string>
+    <string name="dialer_number_choice">Kopiuj lub wklej</string>
+    <string name="dialer_last_number">Ostatni numer</string>
     <string name="dialer_call">Zadzwoń</string>
     <string name="dialer_emergency_handover">Numery alarmowe otwiera systemowa aplikacja Telefon. Naciśnij w niej przycisk połączenia.</string>
     <string name="calllog_permission">HomeTiles potrzebuje dostępu do historii połączeń, aby ją pokazać.</string>
@@ -413,6 +419,8 @@
     <string name="sos_location_on">Lokalizacja jest dołączana</string>
     <string name="sos_location_off">Lokalizacja nie jest dołączana</string>
     <string name="incall_answer">Odbierz</string>
+    <string name="incall_hold_and_answer">Zawieś i odbierz</string>
+    <string name="incall_end_and_answer">Rozłącz i odbierz</string>
     <string name="incall_reject">Odrzuć</string>
     <string name="incall_hangup">Rozłącz</string>
     <string name="incall_mute">Wycisz mikrofon</string>
@@ -457,6 +465,11 @@
     <string name="call_record_always_hint">Zapisywane w Muzyce, w folderze HomeTiles</string>
     <string name="call_record_access_label">Nagrywanie rozmów HomeTiles</string>
     <string name="call_record_access_description">Pozwala HomeTiles nagrywać rozmowy. Niczego nie czyta z ekranu i niczego nie naciska.</string>
+    <string name="lock_screen">Zablokuj ekran</string>
+    <string name="screen_lock_access_label">Blokada ekranu HomeTiles</string>
+    <string name="screen_lock_access_description">Pozwala kafelkowi blokady wyłączyć i zablokować ekran. Niczego nie odczytuje z ekranu ani niczego więcej nie naciska.</string>
+    <string name="lock_screen_switch_on">Włącz tutaj „Blokada ekranu HomeTiles”, a potem dotknij kafelka jeszcze raz</string>
+    <string name="lock_screen_needs_android_9">Blokowanie z kafelka wymaga Androida 9 lub nowszego</string>
     <string name="set_as_dialer">Używaj jako aplikacji Telefon</string>
     <string name="set_as_dialer_hint">HomeTiles sam wyświetli ekran połączenia</string>
     <string name="is_sms">HomeTiles jest Twoją aplikacją do wiadomości</string>

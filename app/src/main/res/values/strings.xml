@@ -335,6 +335,12 @@
     <string name="transfer_confirm_folders">This backup holds %1$s with %2$s and %3$s. Loading it replaces your current setup.</string>
     <string name="transfer_confirm_yes">Load it</string>
     <string name="dialer_hint">Enter a number</string>
+    <string name="dialer_copy">Copy the number</string>
+    <string name="dialer_copied">Number copied</string>
+    <string name="dialer_paste">Paste a number</string>
+    <string name="dialer_paste_none">No number to paste</string>
+    <string name="dialer_number_choice">Copy or paste</string>
+    <string name="dialer_last_number">Last number</string>
     <string name="dialer_call">Call</string>
     <string name="dialer_emergency_handover">Emergency numbers are handed to the system dialler. Press call there.</string>
     <string name="calllog_permission">HomeTiles needs access to the call log to show it.</string>
@@ -413,6 +419,8 @@
     <string name="sos_location_on">Location is added</string>
     <string name="sos_location_off">Location is not added</string>
     <string name="incall_answer">Answer</string>
+    <string name="incall_hold_and_answer">Hold and answer</string>
+    <string name="incall_end_and_answer">End call and answer</string>
     <string name="incall_reject">Reject</string>
     <string name="incall_hangup">Hang up</string>
     <string name="incall_mute">Mute</string>
@@ -457,6 +465,11 @@
     <string name="call_record_always_hint">Saved in Music, folder HomeTiles</string>
     <string name="call_record_access_label">HomeTiles call recording</string>
     <string name="call_record_access_description">Lets HomeTiles record calls. It reads nothing on the screen and presses nothing.</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="screen_lock_access_label">HomeTiles screen lock</string>
+    <string name="screen_lock_access_description">Lets the lock tile turn the screen off and lock it. It reads nothing on the screen and presses nothing else.</string>
+    <string name="lock_screen_switch_on">Switch on “HomeTiles screen lock” here, then tap the tile again</string>
+    <string name="lock_screen_needs_android_9">Locking from a tile needs Android 9 or newer</string>
     <string name="set_as_dialer">Use as phone app</string>
     <string name="set_as_dialer_hint">HomeTiles then shows the call screen itself</string>
     <string name="is_sms">HomeTiles is your messaging app</string>

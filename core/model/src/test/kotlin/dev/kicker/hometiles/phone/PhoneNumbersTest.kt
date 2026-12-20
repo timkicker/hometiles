@@ -100,4 +100,19 @@ class PhoneNumbersTest {
         assertEquals("+436 641 110 01", PhoneNumbers.forDisplay("+43664111001"))
         assertEquals("112", PhoneNumbers.forDisplay("112"))
     }
+
+    @Test
+    fun `a pasted number keeps its digits and loses its separators`() {
+        assertEquals("+447700900123", PhoneNumbers.fromPasted(" +44 7700 900-123 "))
+        assertEquals("15550100", PhoneNumbers.fromPasted("(1555) 0100"))
+        assertEquals("+15550101", PhoneNumbers.fromPasted("tel:+15550101"))
+        assertEquals("*100#", PhoneNumbers.fromPasted("*100#"))
+    }
+
+    @Test
+    fun `pasted text that is not a number gives nothing`() {
+        listOf("at 10:30 on 5.12", "call 0664 123", "12", "", "44+7700", "hello").forEach {
+            assertEquals("\"$it\" should not have pasted as a number", null, PhoneNumbers.fromPasted(it))
+        }
+    }
 }

@@ -20,6 +20,20 @@ object PhoneNumbers {
     fun clean(number: String): String =
         number.filter { it.isDigit() || it == '+' || it == '*' || it == '#' }
 
+    /**
+     * the number in pasted text, or null (issue #36). only text that *is* a number counts,
+     * with the usual separators and a tel: link: pulling the digits out of any sentence
+     * turned "at 10:30 on 5.12" into a number that rings somebody.
+     */
+    fun fromPasted(text: String): String? {
+        val bare = text.trim().removePrefix("tel:").filterNot { it.isWhitespace() || it in PASTE_SEPARATORS }
+        if (bare.isEmpty() || bare.any { !(it.isDigit() || it == '+' || it == '*' || it == '#') }) return null
+        if (bare.lastIndexOf('+') > 0) return null
+        return bare.takeIf { it.count(Char::isDigit) >= 3 }
+    }
+
+    private const val PASTE_SEPARATORS = "-/.()"
+
     /** a false positive costs a keypress in the system dialler, a false negative can cost a call. */
     fun looksLikeEmergency(number: String, platformSaysYes: Boolean = false): Boolean {
         if (platformSaysYes) return true

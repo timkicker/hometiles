@@ -25,7 +25,8 @@ class KeypadExitsTest {
 
     @Test
     fun `down leads to the call row or without a number to the call log`() {
-        assertTrue(dialer.contains("below = if (dialable) callRow else logButton"))
+        // with nothing typed the row may still offer the last number (issue #39).
+        assertTrue(dialer.contains("below = if (dialable || offersRedial) callRow else logButton"))
         assertTrue(dialer.contains("Modifier.focusRequester(logButton)"))
     }
 

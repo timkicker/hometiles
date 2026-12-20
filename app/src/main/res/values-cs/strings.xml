@@ -331,6 +331,12 @@
     <string name="transfer_confirm_folders">Tato záloha obsahuje %1$s s %2$s a %3$s. Jejím načtením se nahradí aktuální nastavení.</string>
     <string name="transfer_confirm_yes">Načíst</string>
     <string name="dialer_hint">Zadejte číslo</string>
+    <string name="dialer_copy">Zkopírovat číslo</string>
+    <string name="dialer_copied">Číslo zkopírováno</string>
+    <string name="dialer_paste">Vložit číslo</string>
+    <string name="dialer_paste_none">Žádné číslo k vložení</string>
+    <string name="dialer_number_choice">Kopírovat nebo vložit</string>
+    <string name="dialer_last_number">Poslední číslo</string>
     <string name="dialer_call">Volat</string>
     <string name="dialer_emergency_handover">Tísňová čísla se předávají systémové aplikaci Telefon. Hovor zahajte v ní.</string>
     <string name="calllog_permission">HomeTiles potřebuje přístup k seznamu hovorů, aby ho mohl zobrazit.</string>
@@ -409,6 +415,8 @@
     <string name="sos_location_on">Poloha se přidává</string>
     <string name="sos_location_off">Poloha se nepřidává</string>
     <string name="incall_answer">Přijmout</string>
+    <string name="incall_hold_and_answer">Podržet a přijmout</string>
+    <string name="incall_end_and_answer">Ukončit a přijmout</string>
     <string name="incall_reject">Odmítnout</string>
     <string name="incall_hangup">Ukončit</string>
     <string name="incall_mute">Ztlumit mikrofon</string>
@@ -453,6 +461,11 @@
     <string name="call_record_always_hint">Uloženo v Hudbě ve složce HomeTiles</string>
     <string name="call_record_access_label">Nahrávání hovorů HomeTiles</string>
     <string name="call_record_access_description">Umožní HomeTiles nahrávat hovory. Nic nečte z obrazovky a nic nemačká.</string>
+    <string name="lock_screen">Zamknout obrazovku</string>
+    <string name="screen_lock_access_label">Zámek obrazovky HomeTiles</string>
+    <string name="screen_lock_access_description">Umožní dlaždici zámku vypnout a zamknout obrazovku. Nic z obrazovky nečte a nic jiného nemačká.</string>
+    <string name="lock_screen_switch_on">Zde zapněte „Zámek obrazovky HomeTiles“ a pak znovu klepněte na dlaždici</string>
+    <string name="lock_screen_needs_android_9">Zamykání z dlaždice vyžaduje Android 9 nebo novější</string>
     <string name="set_as_dialer">Použít jako telefonní aplikaci</string>
     <string name="set_as_dialer_hint">HomeTiles pak bude zobrazovat vlastní obrazovku hovoru</string>
     <string name="is_sms">HomeTiles je vaše aplikace pro zprávy</string>
