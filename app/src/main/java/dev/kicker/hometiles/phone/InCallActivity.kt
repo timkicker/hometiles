@@ -37,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.PhoneCallback
 import androidx.compose.material.icons.filled.CallEnd
 import androidx.compose.material.icons.filled.CallMerge
 import androidx.compose.material.icons.filled.Dialpad
@@ -456,7 +457,8 @@ class InCallActivity : HomeTilesActivity() {
         // `InCallRepository` catches that and returns a `Result`; throwing it away leaves a
         // dead button standing, and that button is answer, while it rings.
         val outcome: Result<*>? = when (action) {
-            CallAction.ANSWER -> InCallRepository.answer()
+            CallAction.ANSWER, CallAction.HOLD_AND_ANSWER -> InCallRepository.answer()
+            CallAction.END_AND_ANSWER -> InCallRepository.endAndAnswer()
             CallAction.REJECT -> InCallRepository.reject()
             CallAction.HANG_UP -> InCallRepository.hangUp()
             CallAction.HOLD -> InCallRepository.hold()
@@ -545,7 +547,7 @@ private fun ActionRow(
 ) {
     val palette = LocalBigPalette.current
     val surface = when (action) {
-        CallAction.ANSWER -> palette.surfaceTile(1)
+        CallAction.ANSWER, CallAction.HOLD_AND_ANSWER -> palette.surfaceTile(1)
         CallAction.REJECT, CallAction.HANG_UP -> palette.surfaceDanger
         // turning down with a word is not the same danger as turning down flat: it stays a
         // plain row, so the eye does not read two red buttons under the answer one.
@@ -562,7 +564,8 @@ private fun ActionRow(
         },
     )
     val icon = when (action) {
-        CallAction.ANSWER -> Icons.Filled.Call
+        CallAction.ANSWER, CallAction.HOLD_AND_ANSWER -> Icons.Filled.Call
+        CallAction.END_AND_ANSWER -> Icons.Filled.PhoneCallback
         CallAction.REJECT, CallAction.HANG_UP -> Icons.Filled.CallEnd
         CallAction.MUTE -> Icons.Filled.MicOff
         CallAction.UNMUTE -> Icons.Filled.Mic
@@ -686,6 +689,8 @@ const val INCALL_MAX_TEXT_SCALE = 1.25f
 
 private fun actionLabel(action: CallAction) = when (action) {
     CallAction.ANSWER -> R.string.incall_answer
+    CallAction.HOLD_AND_ANSWER -> R.string.incall_hold_and_answer
+    CallAction.END_AND_ANSWER -> R.string.incall_end_and_answer
     CallAction.REJECT_WITH_TEXT -> R.string.incall_reject_with_text
     CallAction.REJECT -> R.string.incall_reject
     CallAction.HANG_UP -> R.string.incall_hangup

@@ -52,6 +52,28 @@ object InCallRepository {
     fun reject() = runCatching { current?.reject(false, null) }
 
     /**
+     * end the call that runs, then answer the one that rings (issue #37). the answer waits
+     * for the first call to be gone: answered at once, telecom would put the first one on
+     * hold instead of ending it.
+     */
+    fun endAndAnswer() = runCatching {
+        val ringing = current ?: return@runCatching
+        val running = other
+        if (running == null || running.state == Call.STATE_DISCONNECTED) {
+            ringing.answer(0)
+            return@runCatching
+        }
+        running.registerCallback(object : Call.Callback() {
+            override fun onStateChanged(call: Call, state: Int) {
+                if (state != Call.STATE_DISCONNECTED) return
+                call.unregisterCallback(this)
+                ringing.answer(0)
+            }
+        })
+        running.disconnect()
+    }
+
+    /**
      * turn the call down and hand a short text to telecom.
      *
      * **telecom sends it itself.** it does not go to the default sms app - tried at the

@@ -46,6 +46,16 @@ enum class CallAction {
 
     /** turn the call down and say why in a short message. */
     REJECT_WITH_TEXT,
+
+    /**
+     * a second call rings while one runs: answer it and keep the first one waiting. this is
+     * what [ANSWER] does there anyway; the label says so, because "answer" alone left open
+     * what happens to the first caller (issue #37).
+     */
+    HOLD_AND_ANSWER,
+
+    /** a second call rings while one runs: end the first one, then answer (issue #37). */
+    END_AND_ANSWER,
 }
 
 data class CallView(
@@ -67,6 +77,8 @@ data class CallView(
      */
     val otherName: String? = null,
     val otherHeld: Boolean = false,
+    /** a second call is there at all, even one without name or number. */
+    val hasOther: Boolean = false,
     /** telecom says the two calls can become one; only the network knows, so it is asked. */
     val canMerge: Boolean = false,
     /** who is in the conference, in telecom's order; empty without one. */
@@ -128,7 +140,14 @@ object CallActions {
     fun availableFor(view: CallView): List<CallAction> = when (view.status) {
         // a withheld number cannot be written to, and a button that promises a message and
         // then sends none is worse than no button. see `PhoneNumbers.isDialable`.
-        CallStatus.RINGING -> listOfNotNull(
+        // a second call while one runs: hold or end the first one, the choice phones offer
+        // there (issue #37). end and answer sits second, under the safer one, and is not red.
+        CallStatus.RINGING -> if (view.hasOther) listOfNotNull(
+            CallAction.HOLD_AND_ANSWER,
+            CallAction.END_AND_ANSWER,
+            CallAction.REJECT,
+            CallAction.REJECT_WITH_TEXT.takeIf { PhoneNumbers.isDialable(view.number) },
+        ) else listOfNotNull(
             CallAction.ANSWER,
             CallAction.REJECT,
             CallAction.REJECT_WITH_TEXT.takeIf { PhoneNumbers.isDialable(view.number) },
