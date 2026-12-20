@@ -1,5 +1,6 @@
 package dev.kicker.hometiles.phone
 
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.automirrored.filled.CallMade
 import androidx.compose.material3.Icon
@@ -55,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -122,6 +124,18 @@ private enum class Tab { KEYPAD, LOG, ASSIGN }
  */
 class DialerActivity : HomeTilesActivity() {
 
+    /**
+     * android 10 and later answer clipboard questions only once the window has focus. on
+     * resume it does not have it yet, so a number copied elsewhere showed no paste button
+     * (emulator, 20.12.2026).
+     */
+    private val focusGains = mutableIntStateOf(0)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) focusGains.intValue++
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -145,7 +159,7 @@ var logGranted by remember(resumes.intValue) { mutableStateOf(callLog.hasPermiss
             LaunchedEffect(logGranted, resumes.intValue) {
                 lastDialed = callLog.lastDialed()
             }
-            var canPaste by remember(resumes.intValue) {
+            var canPaste by remember(resumes.intValue, focusGains.intValue) {
                 mutableStateOf(NumberClipboard.hasText(this@DialerActivity))
             }
             var missedOnly by rememberSaveable { mutableStateOf(intent?.getBooleanExtra(EXTRA_MISSED, false) == true) }
@@ -656,33 +670,40 @@ private fun Keypad(
             // the row is measured for a phone number: a whole sentence in the same size ran
             // off the right edge, so it stands small below instead.
             if (typed.isEmpty()) {
-                Column(clear) {
-                    Text(
-                        text = stringResource(R.string.dialer_hint),
-                        color = palette.onBackground,
-                        // deliberately without the text size setting: this head sits in a
-                        // fixed layout over the keypad and its 28 dp come from the area. at
-                        // 200 % only the first word was on screen.
-                        fontSize = dpSp(28f),
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Text(
-                        // what holding does *now*, not what the feature is called: on an
-                        // empty key it leads to assigning, on an assigned one it dials at
-                        // once. one sentence covered both, the harmless and the dangerous.
-                        text = stringResource(
-                            if (anySpeedDial) {
-                                R.string.dialer_speeddial_hint_change
-                            } else {
-                                R.string.dialer_speeddial_hint_assign
-                            },
-                        ),
-                        color = palette.onBackground,
-                        fontSize = dpSp(14f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                BoxWithConstraints(clear) {
+                    val room = maxWidth
+                    Column {
+                        val hint = stringResource(R.string.dialer_hint)
+                        val hintStyle = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold)
+                        Text(
+                            text = hint,
+                            color = palette.onBackground,
+                            // deliberately without the text size setting: this head sits in a
+                            // fixed layout over the keypad and its 28 dp come from the area. at
+                            // 200 % only the first word was on screen. smaller where the paste
+                            // button takes its share: "saisissez un" stood there alone
+                            // (emulator, 20.12.2026).
+                            fontSize = dpSp(fittedSingleLineDp(hint, hintStyle, 28f, room, minDp = 20f)),
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        Text(
+                            // what holding does *now*, not what the feature is called: on an
+                            // empty key it leads to assigning, on an assigned one it dials at
+                            // once. one sentence covered both, the harmless and the dangerous.
+                            text = stringResource(
+                                if (anySpeedDial) {
+                                    R.string.dialer_speeddial_hint_change
+                                } else {
+                                    R.string.dialer_speeddial_hint_assign
+                                },
+                            ),
+                            color = palette.onBackground,
+                            fontSize = dpSp(14f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             } else {
                 // measure the text that is actually drawn: the computation used `typed`

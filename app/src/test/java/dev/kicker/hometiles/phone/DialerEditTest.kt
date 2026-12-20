@@ -43,4 +43,12 @@ class DialerEditTest {
         assertTrue("Intents.sms(this@DialerActivity, chosen)" in wiring)
         assertFalse("SmsManager" in wiring || "sendTextMessage" in wiring)
     }
+
+    /** asked before the window has focus, android says the clipboard is empty. */
+    @Test
+    fun `the paste button asks again once the window has focus`() {
+        val dialer = Quelltext.withoutComments("dev/kicker/hometiles/phone/DialerActivity.kt")
+        assertTrue("var canPaste by remember(resumes.intValue, focusGains.intValue)" in dialer)
+        assertTrue("if (hasFocus) focusGains.intValue++" in dialer)
+    }
 }
