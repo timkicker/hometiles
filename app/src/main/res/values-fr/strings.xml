@@ -423,7 +423,7 @@
     <string name="sos_location_on">La position est ajoutée</string>
     <string name="sos_location_off">La position n’est pas ajoutée</string>
     <string name="incall_answer">Répondre</string>
-    <string name="incall_hold_and_answer">Mettre en attente et répondre</string>
+    <string name="incall_hold_and_answer">Suspendre et répondre</string>
     <string name="incall_end_and_answer">Raccrocher et répondre</string>
     <string name="incall_reject">Refuser</string>
     <string name="incall_hangup">Raccrocher</string>
