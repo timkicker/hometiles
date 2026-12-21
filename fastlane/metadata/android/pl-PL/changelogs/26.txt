@@ -1,0 +1,1 @@
+Poprawki dla drugiego połączenia i klawiatury. Zawieś i odbierz pojawia się tylko wtedy, gdy trwającą rozmowę naprawdę da się wstrzymać, bo inaczej odebranie by ją zakończyło. Dwukrotne dotknięcie Rozłącz i odbierz nie odbiera już dwa razy. Klawisze nie przesuwają się po wpisaniu pierwszej cyfry.

@@ -1,0 +1,1 @@
+Fixes for the second call and the dialler. Hold and answer now only shows when the running call can really be held, otherwise answering would end it. Tapping End call and answer twice no longer answers twice. The dialler keys stay where they are when you type the first digit.

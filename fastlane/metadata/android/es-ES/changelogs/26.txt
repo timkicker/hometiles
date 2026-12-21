@@ -1,0 +1,1 @@
+Correcciones en la segunda llamada y en el teclado. Retener y contestar solo aparece si la llamada en curso se puede retener de verdad, porque si no contestar la cortaría. Pulsar dos veces Colgar y contestar ya no contesta dos veces. Las teclas no se mueven al escribir la primera cifra.

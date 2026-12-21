@@ -1,0 +1,1 @@
+Fehlerbehebungen beim zweiten Anruf und in der Wähltastatur. Halten und annehmen erscheint nur noch, wenn sich das laufende Gespräch wirklich halten lässt, sonst würde es beim Annehmen enden. Wer zweimal auf Beenden und annehmen tippt, nimmt trotzdem nur einmal an. Die Tasten bleiben stehen, wenn man die erste Ziffer tippt.

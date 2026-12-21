@@ -1,0 +1,1 @@
+Corrections pour le deuxième appel et le clavier. Suspendre et répondre ne s'affiche plus que si l'appel en cours peut vraiment être mis en attente, sinon répondre y mettrait fin. Toucher deux fois Raccrocher et répondre ne répond plus deux fois. Les touches ne bougent plus quand on tape le premier chiffre.

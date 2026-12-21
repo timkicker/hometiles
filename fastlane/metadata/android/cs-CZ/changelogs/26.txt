@@ -1,0 +1,1 @@
+Opravy u druhého hovoru a číselníku. Podržet a přijmout se zobrazí jen tehdy, když jde probíhající hovor opravdu přidržet, jinak by ho přijetí ukončilo. Dvojí klepnutí na Ukončit a přijmout už nepřijme dvakrát. Klávesy zůstanou na místě, když napíšete první číslici.

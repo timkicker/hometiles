@@ -1,0 +1,1 @@
+İkinci arama ve tuş takımı için düzeltmeler. Beklet ve cevapla yalnızca süren arama gerçekten bekletilebiliyorsa görünür, yoksa yanıtlamak onu sonlandırırdı. Kapat ve cevapla düğmesine iki kez dokunmak artık iki kez yanıtlamaz. İlk rakam yazıldığında tuşlar yerinde kalır.

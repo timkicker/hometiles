@@ -1,0 +1,1 @@
+Correzioni per la seconda chiamata e la tastiera. Sospendi e rispondi compare solo se la chiamata in corso si può davvero mettere in attesa, altrimenti rispondere la chiuderebbe. Toccare due volte Chiudi e rispondi non risponde più due volte. I tasti restano fermi quando si digita la prima cifra.
