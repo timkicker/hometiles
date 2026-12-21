@@ -99,10 +99,10 @@ Most tests are rules that read the source: every permission must be used, colour
 **Reproducible:** two builds with `./gradlew --no-build-cache clean assembleRelease` give the same unsigned APK. Checked on 23 November 2026 with AGP 8.7.3, Gradle 8.11.1 and JDK 21:
 
 ```
-511fa44699307aa988826f23d0c923615a453181e9ca522a27cdd09b18a508fc   2 290 919 bytes
+6e23785109e9d23043d469887d2119f839023e242f05bf8a25b87bf58d1fb4ef   2 290 915 bytes
 ```
 
-for **Commit `e91d78c`**. `tools/rebuild.sh` builds twice and compares.
+for **Commit `ab390cf`**. `tools/rebuild.sh` builds twice and compares.
 
 ## Permissions
 
