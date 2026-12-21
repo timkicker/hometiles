@@ -79,6 +79,11 @@ data class CallView(
     val otherHeld: Boolean = false,
     /** a second call is there at all, even one without name or number. */
     val hasOther: Boolean = false,
+    /**
+     * the running call can be put on hold. one that cannot is ended by telecom when the new
+     * one is answered, so "hold and answer" would say the opposite of what happens.
+     */
+    val otherCanHold: Boolean = true,
     /** telecom says the two calls can become one; only the network knows, so it is asked. */
     val canMerge: Boolean = false,
     /** who is in the conference, in telecom's order; empty without one. */
@@ -143,7 +148,7 @@ object CallActions {
         // a second call while one runs: hold or end the first one, the choice phones offer
         // there (issue #37). end and answer sits second, under the safer one, and is not red.
         CallStatus.RINGING -> if (view.hasOther) listOfNotNull(
-            CallAction.HOLD_AND_ANSWER,
+            CallAction.HOLD_AND_ANSWER.takeIf { view.otherCanHold },
             CallAction.END_AND_ANSWER,
             CallAction.REJECT,
             CallAction.REJECT_WITH_TEXT.takeIf { PhoneNumbers.isDialable(view.number) },

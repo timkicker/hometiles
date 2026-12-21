@@ -220,7 +220,11 @@ class BigInCallService : InCallService() {
                     CallerName.lookup(this, other) ?: other.takeIf { n -> n.isNotBlank() }
                 },
                 otherHeld = second?.state == Call.STATE_HOLDING,
-                hasOther = second != null,
+                // a call on its way out still sits in the list for a moment and would show
+                // the two-call rows on an ordinary ringing call.
+                hasOther = second != null && second.state != Call.STATE_DISCONNECTING &&
+                    second.state != Call.STATE_DISCONNECTED,
+                otherCanHold = second?.details?.can(Call.Details.CAPABILITY_HOLD) != false,
                 canMerge = second != null && (
                     second in call.conferenceableCalls ||
                         call.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true

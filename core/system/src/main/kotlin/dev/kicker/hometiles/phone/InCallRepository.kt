@@ -58,6 +58,8 @@ object InCallRepository {
      */
     fun endAndAnswer() = runCatching {
         val ringing = current ?: return@runCatching
+        // a second tap while the first call is still ending would answer twice.
+        if (answerAfterEnd === ringing) return@runCatching
         val running = other
         if (running == null || running.state == Call.STATE_DISCONNECTED) {
             ringing.answer(0)
@@ -67,11 +69,16 @@ object InCallRepository {
             override fun onStateChanged(call: Call, state: Int) {
                 if (state != Call.STATE_DISCONNECTED) return
                 call.unregisterCallback(this)
+                answerAfterEnd = null
                 ringing.answer(0)
             }
         })
+        answerAfterEnd = ringing
         running.disconnect()
     }
+
+    @Volatile
+    private var answerAfterEnd: Call? = null
 
     /**
      * turn the call down and hand a short text to telecom.
