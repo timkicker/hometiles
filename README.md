@@ -125,6 +125,8 @@ All optional, asked for only when a feature needs them.
 
 Recording a call also needs HomeTiles call recording switched on under Accessibility, because Android hands every other app silence during a call. That service reads nothing on the screen and presses nothing.
 
+The Lock screen tile needs a second service of its own, HomeTiles screen lock, switched on under Accessibility. It reads nothing on the screen either and only locks it when the tile is tapped.
+
 No `INTERNET` and no `QUERY_ALL_PACKAGES`.
 
 ## Contributing
