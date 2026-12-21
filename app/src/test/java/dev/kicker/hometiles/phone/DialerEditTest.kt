@@ -1,6 +1,7 @@
 package dev.kicker.hometiles.phone
 
 import dev.kicker.hometiles.Quelltext
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -50,5 +51,12 @@ class DialerEditTest {
         val dialer = Quelltext.withoutComments("dev/kicker/hometiles/phone/DialerActivity.kt")
         assertTrue("var canPaste by remember(resumes.intValue, focusGains.intValue)" in dialer)
         assertTrue("if (hasFocus) focusGains.intValue++" in dialer)
+    }
+
+    /** the keypad must not move between the first and the second key (emulator, 21.12.2026). */
+    @Test
+    fun `the call row keeps the height of the last number row`() {
+        assertEquals(2, Regex("""weight\(1f\)\.then\(keepHeight\)""").findAll(dialer).count())
+        assertTrue("if (seen > rowHeight) rowHeight = seen" in dialer)
     }
 }

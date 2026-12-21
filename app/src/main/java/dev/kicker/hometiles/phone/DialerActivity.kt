@@ -1,16 +1,5 @@
 package dev.kicker.hometiles.phone
 
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material.icons.automirrored.filled.Message
-import androidx.compose.material.icons.automirrored.filled.CallMade
-import androidx.compose.material3.Icon
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.ui.semantics.Role
-import dev.kicker.hometiles.ui.theme.LocalCornerRadius
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.size
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -25,8 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
-import dev.kicker.hometiles.ui.focusBorder
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,23 +22,33 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.automirrored.filled.CallMade
+import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CallEnd
-import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.CallMade
 import androidx.compose.material.icons.filled.CallMissed
 import androidx.compose.material.icons.filled.CallReceived
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.QuestionMark
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,60 +56,66 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.kicker.hometiles.ui.bestDatePattern
-import dev.kicker.hometiles.ui.bigSp
-import dev.kicker.hometiles.ui.HomeTilesActivity
-import dev.kicker.hometiles.ui.currentLocale
 import dev.kicker.hometiles.R
-import kotlinx.coroutines.launch
-import dev.kicker.hometiles.contacts.ContactRepository
+import dev.kicker.hometiles.actions.Intents
 import dev.kicker.hometiles.contacts.ContactOrder
+import dev.kicker.hometiles.contacts.ContactRepository
 import dev.kicker.hometiles.contacts.ContactSort
 import dev.kicker.hometiles.contacts.PhoneContact
 import dev.kicker.hometiles.data.ConfigStore
 import dev.kicker.hometiles.data.SpeedDialTarget
-import dev.kicker.hometiles.ui.ContactAvatar
-import dev.kicker.hometiles.ui.BigHeading
-import dev.kicker.hometiles.ui.firstEntryFocus
-import dev.kicker.hometiles.ui.keyFirstOn
-import dev.kicker.hometiles.ui.BigKeypad
-import dev.kicker.hometiles.ui.ScreenKeys
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import dev.kicker.hometiles.actions.Intents
 import dev.kicker.hometiles.security.Pin
-import dev.kicker.hometiles.ui.PinGate
+import dev.kicker.hometiles.ui.BigHeading
+import dev.kicker.hometiles.ui.BigIconButton
+import dev.kicker.hometiles.ui.BigKeypad
+import dev.kicker.hometiles.ui.BigRow
+import dev.kicker.hometiles.ui.ContactAvatar
+import dev.kicker.hometiles.ui.HomeTilesActivity
 import dev.kicker.hometiles.ui.Notice
 import dev.kicker.hometiles.ui.PermissionGate
 import dev.kicker.hometiles.ui.PermissionState
-import androidx.compose.material.icons.filled.History
-import dev.kicker.hometiles.ui.BigIconButton
-import dev.kicker.hometiles.ui.BigRow
-import dev.kicker.hometiles.ui.SettingsLink
+import dev.kicker.hometiles.ui.PinGate
+import dev.kicker.hometiles.ui.ScreenKeys
 import dev.kicker.hometiles.ui.ScrollButtons
-import dev.kicker.hometiles.ui.tabularFigures
+import dev.kicker.hometiles.ui.SettingsLink
+import dev.kicker.hometiles.ui.bestDatePattern
+import dev.kicker.hometiles.ui.bigSp
+import dev.kicker.hometiles.ui.currentLocale
 import dev.kicker.hometiles.ui.dpSp
+import dev.kicker.hometiles.ui.firstEntryFocus
 import dev.kicker.hometiles.ui.fittedSingleLineDp
-import dev.kicker.hometiles.ui.theme.LocalTextScale
+import dev.kicker.hometiles.ui.focusBorder
+import dev.kicker.hometiles.ui.keyFirstOn
+import dev.kicker.hometiles.ui.tabularFigures
 import dev.kicker.hometiles.ui.theme.HomeTilesTheme
 import dev.kicker.hometiles.ui.theme.LocalBigPalette
+import dev.kicker.hometiles.ui.theme.LocalCornerRadius
+import dev.kicker.hometiles.ui.theme.LocalTextScale
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 private enum class Tab { KEYPAD, LOG, ASSIGN }
 
@@ -781,7 +784,19 @@ private fun Keypad(
             }
             true
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // the two-line "last number" row is taller than the call row. it keeps its height
+        // once the first digit turns it into the call row, or the whole keypad above moves
+        // between the first and the second key (emulator, 21.12.2026).
+        val density = LocalDensity.current
+        var rowHeight by remember { mutableStateOf(0.dp) }
+        val keepHeight = Modifier.heightIn(min = rowHeight)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.onSizeChanged { size ->
+                val seen = with(density) { size.height.toDp() }
+                if (seen > rowHeight) rowHeight = seen
+            },
+        ) {
             // empty, the row offers the number dialled last. a tap puts it in and the same
             // row dials it: two steps, as for anything typed, never a call from one touch.
             val redial = lastDialed?.takeIf { typed.isEmpty() }
@@ -790,7 +805,7 @@ private fun Keypad(
                 secondary = PhoneNumbers.forDisplay(redial),
                 // the outgoing arrow, not a clock: the log button beside it is the clock.
                 icon = Icons.AutoMirrored.Filled.CallMade,
-                modifier = Modifier.weight(1f).focusRequester(callRow),
+                modifier = Modifier.weight(1f).then(keepHeight).focusRequester(callRow),
                 onClick = { onRedial(redial) },
             ) else BigRow(
                 label = stringResource(R.string.dialer_call),
@@ -801,7 +816,7 @@ private fun Keypad(
                 // invisible: the row stood in full accent colour, one tapped, and nothing
                 // happened silently. on a keypad that is the row one relies on most.
                 surface = if (dialable) palette.surfaceAccent else palette.surfaceDefault,
-                modifier = Modifier.weight(1f).focusRequester(callRow),
+                modifier = Modifier.weight(1f).then(keepHeight).focusRequester(callRow),
                 onClick = if (dialable) onCall else null,
             )
             // an icon instead of a word: the label broke mid-word as soon as a speed dial
